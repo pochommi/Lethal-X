@@ -1,0 +1,1393 @@
+diff --git a/LethalIntelligence.csproj b/LethalIntelligence.csproj
+index 767ac90..095c748 100644
+--- a/LethalIntelligence.csproj
++++ b/LethalIntelligence.csproj
+@@ -1,4 +1,4 @@
+-﻿<Project Sdk="Microsoft.NET.Sdk">
++<Project Sdk="Microsoft.NET.Sdk">
+ 
+     <!-- BepInEx Properties -->
+     <PropertyGroup>
+@@ -58,7 +58,7 @@
+         <PackageReference Include="Tim_Shaw-Wendigos_Voice_Cloning" Version="1.0.9" />
+         <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" IncludeAssets="compile" PrivateAssets="all" />
+         <PackageReference Include="TeamBMX.LobbyCompatibility" Version="1.*" PrivateAssets="all" />
+-        <PackageReference Include="Xilophor.LethalNetworkAPI" Version="3.3.3" />
++        <PackageReference Include="Xilophor.LethalNetworkAPI" Version="3.4.2" />
+     </ItemGroup>
+ 
+     <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+diff --git a/Patches/CrewBehaviour.cs b/Patches/CrewBehaviour.cs
+new file mode 100644
+index 0000000..c5e042d
+--- /dev/null
++++ b/Patches/CrewBehaviour.cs
+@@ -0,0 +1,607 @@
++using System;
++using System.Globalization;
++using GameNetcodeStuff;
++using LethalNetworkAPI;
++using LethalIntelligence.Modules;
++using UnityEngine;
++using UnityEngine.AI;
++
++namespace LethalIntelligence.Patches
++{
++    public partial class MaskedAIRevamp
++    {
++        private enum Act { Approach, Greet, Circle, Follow, Watch, Pass, Notice, Fetch, Lure, Hide, Breaker, Exit, Deliver, Betray, Chase }
++        private Act act;
++        private PlayerControllerB companion;
++        private GrabbableObject wanted;
++        private Vector3 waypoint, gaze, lastDestination;
++        private float until, nextThink, nextChoice, trustUntil, nextLoot, nextRoute, nextExit, nextWitness, nextAttack;
++        private float nextGesture, jumpUntil, danceUntil, nextSabotage, side, nextDoorCheck;
++        private bool met, sawJump, delivered, returning, alone;
++        private int lastPose = -1;
++        private System.Random rng;
++        private EntranceTeleport door;
++        private LNetworkVariable<int> crewPose;
++        private LNetworkVariable<string> cargo;
++        private string appliedCargo = "";
++        private const int Run = 1, Duck = 2, DancePose = 4, Hop = 8;
++        internal bool CrewActive => crewPose != null && crewPose.Value >= 0;
++        private float Now => Time.time;
++        private Vector3 Here => transform.position;
++        private Vector3 Partner => companion.transform.position;
++        private float Range(float min, float max) => min + (float)rng.NextDouble() * (max - min);
++        private bool Valid(PlayerControllerB player) => player && player.isPlayerControlled && !player.isPlayerDead;
++        private bool SameSide(PlayerControllerB player) => player.isInsideFactory != maskedEnemy.isOutside;
++
++        private void InitCrew()
++        {
++            rng = new System.Random(unchecked(StartOfRound.Instance.randomMapSeed + (int)maskedEnemy.NetworkObjectId * 7919));
++            crewPose = LNetworkVariable<int>.Connect("crewPose." + maskedId, -1, LNetworkVariableWritePerms.Server);
++            cargo = LNetworkVariable<string>.Connect("crewCargo." + maskedId, "", LNetworkVariableWritePerms.Server);
++            side = rng.Next(2) == 0 ? -1 : 1;
++            nextThink = Now + Range(0, .18f);
++        }
++
++        private void Change(Act next, float duration)
++        {
++            act = next;
++            until = Now + duration;
++            nextRoute = 0;
++            maskedGoal = "Crew/" + next;
++            if (Plugin.DebugMode) Plugin.mls.LogInfo($"Crew {maskedId} {maskedPersonality} {next}");
++        }
++
++        private PlayerControllerB ChoosePartner()
++        {
++            PlayerControllerB best = null;
++            float score = float.MaxValue;
++            foreach (var player in StartOfRound.Instance.allPlayerScripts)
++            {
++                if (!Valid(player)) continue;
++                float cost = SameSide(player) ? (player.transform.position - Here).sqrMagnitude : 1000000f;
++                if (cost >= score) continue;
++                score = cost;
++                best = player;
++            }
++            return best;
++        }
++
++        private bool CrewTick()
++        {
++            if (crewPose == null) return false;
++            if (!IsServer)
++            {
++                if (cargo.Value != appliedCargo) ApplyCargo(cargo.Value);
++                if (!CrewActive) return false;
++                AnimateCrew();
++                return true;
++            }
++            if (!CrewActive)
++            {
++                if (!maskedEnemy.enemyEnabled || !maskedEnemy.ventAnimationFinished || isUsingTerminal || isUsingBreakerBox ||
++                    maskedEnemy.inSpecialAnimation || Now < nextThink) return false;
++                nextThink = Now + .25f;
++                companion = ChoosePartner();
++                if (!Valid(companion) || !SameSide(companion)) return false;
++                if (useablePersonalities.Count == 0) return false;
++                if (maskedPersonalityInt.Value < 0 || maskedPersonalityInt.Value >= useablePersonalities.Count)
++                    maskedPersonalityInt.Value = rng.Next(useablePersonalities.Count);
++                maskedPersonality = useablePersonalities[maskedPersonalityInt.Value];
++                agent = maskedEnemy.agent;
++                if (!agent || !agent.isOnNavMesh) return false;
++                if (maskedEnemy.currentSearch != null && maskedEnemy.currentSearch.inProgress)
++                    maskedEnemy.StopSearch(maskedEnemy.currentSearch);
++                maskedEnemy.movingTowardsTargetPlayer = false;
++                maskedEnemy.targetPlayer = null;
++                maskedEnemy.moveTowardsDestination = false;
++                maskedEnemy.stareAtTransform = null;
++                if (maskedEnemy.currentBehaviourStateIndex != 0) maskedEnemy.SwitchToBehaviourState(0);
++                crewPose.Value = 0;
++                if (heldGrabbable) PublishPickup(heldGrabbable);
++                Change(Act.Approach, 0);
++                Plugin.mls.LogInfo($"Crew {maskedId} started {maskedPersonality}");
++            }
++            if (!agent || !agent.enabled || !agent.isOnNavMesh || maskedEnemy.inSpecialAnimation ||
++                maskedEnemy.stunNormalizedTimer >= 0 || !maskedEnemy.enemyEnabled) return true;
++            if (Now >= nextThink)
++            {
++                nextThink = Now + Range(.14f, .22f);
++                Think();
++            }
++            AnimateCrew();
++            return true;
++        }
++
++        private void AnimateCrew()
++        {
++            int pose = crewPose.Value;
++            if (pose != lastPose)
++            {
++                if ((pose & Hop) != 0 && (lastPose & Hop) == 0) creatureAnimator.SetTrigger("FakeJump");
++                if ((pose & DancePose) != 0) creatureAnimator.SetTrigger("Dancing");
++                else creatureAnimator.ResetTrigger("Dancing");
++                maskedEnemy.running = (pose & Run) != 0;
++                maskedEnemy.crouching = (pose & Duck) != 0;
++                if (maskedEnemy.running) creatureAnimator.SetTrigger("Running");
++                else creatureAnimator.ResetTrigger("Running");
++                if (maskedEnemy.crouching) creatureAnimator.SetTrigger("Crouching");
++                else creatureAnimator.ResetTrigger("Crouching");
++                lastPose = pose;
++            }
++            if (isHoldingObject || upperBodyAnimationsWeight > .01f) ItemAnimationSelector(creatureAnimator, maskedEnemy);
++        }
++
++        private void Pose(bool run, bool crouch = false)
++        {
++            int pose = run ? Run : 0;
++            if (crouch) pose |= Duck;
++            if (Now < danceUntil && !run) pose |= DancePose;
++            if (Now < jumpUntil) pose |= Hop;
++            if (crewPose.Value != pose) crewPose.Value = pose;
++        }
++
++        private void StopAndLook(Vector3 point, bool crouch = false)
++        {
++            agent.isStopped = true;
++            Pose(false, crouch);
++            maskedEnemy.focusOnPosition = point;
++            maskedEnemy.lookAtPositionTimer = .45f;
++            Vector3 direction = point - Here;
++            direction.y = 0;
++            if (direction.sqrMagnitude > .01f)
++                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction), 52f);
++        }
++
++        private float checkpointTime;
++        private Vector3 checkpoint;
++        private void CheckOutdoorRoute(Vector3 goal)
++        {
++            if (Now < checkpointTime) return;
++            checkpointTime = Now + 4f;
++            bool stalled = (checkpoint - Here).sqrMagnitude < 1;
++            checkpoint = Here;
++            if (!stalled || (goal - Here).sqrMagnitude < 225 || agent.isOnOffMeshLink) return;
++            if (!NavMesh.SamplePosition(goal, out var end, 4, agent.areaMask)) return;
++            for (int step = 4; step <= 20; step += 4)
++            {
++                var point = Vector3.MoveTowards(Here, end.position, step);
++                if (!NavMesh.SamplePosition(point, out var hit, 5, agent.areaMask) ||
++                    (Here-hit.position).sqrMagnitude < 6 ||
++                    !NavMesh.CalculatePath(hit.position, end.position, agent.areaMask, destinationProbe) ||
++                    destinationProbe.status != NavMeshPathStatus.PathComplete) continue;
++                foreach (var player in StartOfRound.Instance.allPlayerScripts)
++                {
++                    if (!Valid(player) || !SameSide(player)) continue;
++                    var eye = player.gameplayCamera.transform;
++                    if ((eye.position-Here).sqrMagnitude < 225 || (eye.position-hit.position).sqrMagnitude < 225 ||
++                        (Vector3.Dot(eye.forward, Here-eye.position)>0 && Visible(eye.position,Here+Vector3.up)) ||
++                        (Vector3.Dot(eye.forward, hit.position-eye.position)>0 && Visible(eye.position,hit.position+Vector3.up))) return;
++                }
++                if (agent.Warp(hit.position))
++                {
++                    nextRoute = 0;
++                    agent.SetDestination(end.position);
++                    Plugin.mls.LogInfo($"Crew {maskedId} recovered outdoor route from {checkpoint} to {hit.position}");
++                }
++                return;
++            }
++        }
++
++        private void Walk(Vector3 point, bool run = false)
++        {
++            Pose(run);
++            agent.isStopped = false;
++            if (maskedEnemy.isOutside && (act == Act.Deliver || act == Act.Follow)) CheckOutdoorRoute(point);
++            if (Now < nextRoute && (point - lastDestination).sqrMagnitude < 1f) return;
++            if (!NavMesh.SamplePosition(point, out var hit, 3f, agent.areaMask)) return;
++            if (!agent.hasPath || (lastDestination - hit.position).sqrMagnitude > .16f)
++                agent.SetDestination(hit.position);
++            nextRoute = Now + .45f;
++            lastDestination = hit.position;
++        }
++
++        private bool Visible(Vector3 from, Vector3 to) =>
++            !Physics.Linecast(from, to, StartOfRound.Instance.collidersAndRoomMaskAndDefault, QueryTriggerInteraction.Ignore);
++
++        private bool HasWitness()
++        {
++            foreach (var player in StartOfRound.Instance.allPlayerScripts)
++            {
++                if (player == companion || !Valid(player) || !SameSide(player)) continue;
++                var eye = player.gameplayCamera.transform;
++                Vector3 delta = Here + Vector3.up - eye.position;
++                if (delta.sqrMagnitude < 16 || (delta.sqrMagnitude < 400 && Vector3.Dot(eye.forward, delta.normalized) > .25f &&
++                    Visible(eye.position, Here + Vector3.up))) return true;
++            }
++            return false;
++        }
++
++        private void Think()
++        {
++            if (!Valid(companion))
++            {
++                companion = ChoosePartner();
++                met = returning = delivered = false;
++                wanted = null;
++                door = null;
++                Change(Act.Approach, 0);
++                if (!Valid(companion)) { StopAndLook(Here + transform.forward); return; }
++            }
++            if (!SameSide(companion))
++            {
++                if (act != Act.Exit)
++                {
++                    door = null;
++                    wanted = null;
++                    nextExit = Now + Range(2.5f, 6);
++                    Change(Act.Exit, 0);
++                }
++                CrossDoor();
++                return;
++            }
++            if (act == Act.Exit) Change(Act.Approach, 0);
++            float distance = Vector3.Distance(Here, Partner);
++            if (!met)
++            {
++                if (distance > 8 || !Visible(maskedEnemy.eye.position, companion.gameplayCamera.transform.position))
++                {
++                    Walk(Partner, distance > 10);
++                    return;
++                }
++                met = true;
++                trustUntil = Now + Range(30, 180);
++                nextChoice = Now + Range(7, 11);
++                nextLoot = Now + Range(4, 6);
++                Change(Act.Greet, Range(1.8f, 2.8f));
++                Plugin.mls.LogInfo($"Crew {maskedId} met player, trust {(trustUntil-Now):F1}s");
++            }
++            if (act == Act.Greet && Now < until) { StopAndLook(Partner + Vector3.up * 1.6f); return; }
++            if (act == Act.Greet) Change(Act.Circle, Range(3, 5));
++            if (act == Act.Circle && Now < until)
++            {
++                var radial = Vector3.ProjectOnPlane(Here - Partner, Vector3.up).normalized;
++                if (radial.sqrMagnitude < .1f) radial = companion.transform.right;
++                Walk(Partner + Quaternion.Euler(0, side * 48, 0) * radial * 3.6f, true);
++                return;
++            }
++            if (act == Act.Circle || act == Act.Approach) Change(Act.Follow, 0);
++            if (Now >= nextWitness)
++            {
++                alone = !HasWitness();
++                nextWitness = Now + .65f;
++            }
++            if (maskedEnemy.isOutside && (returning || companion.isInHangarShipRoom) && isHoldingObject && act != Act.Chase)
++            {
++                Deliver();
++                return;
++            }
++            if (act == Act.Betray && Now < until) { StopAndLook(Partner + Vector3.up); return; }
++            if (act == Act.Betray) Change(Act.Follow, 0);
++            bool late = TimeOfDay.Instance && TimeOfDay.Instance.normalizedTimeOfDay > .72f;
++            bool bold = maskedPersonality == Personality.Aggressive || maskedPersonality == Personality.Insane;
++            bool canStrike = Now >= trustUntil && Now >= nextAttack && (alone || (delivered && late) || (bold && Now > trustUntil + 20));
++            if (act == Act.Chase)
++            {
++                if (!canStrike || Now >= until)
++                {
++                    nextAttack = Now + Range(7, 14);
++                    Change(Act.Follow, 0);
++                }
++                else { Attack(distance); return; }
++            }
++            if (canStrike && distance < (bold ? 8 : 5) && (delivered || act != Act.Hide || distance < 3 || Now >= until))
++            {
++                if (isHoldingObject) ReleaseCargo(false);
++                Change(Act.Chase, Range(4, 7));
++                Attack(distance);
++                return;
++            }
++            if (distance > 13 && act != Act.Follow) { wanted = null; Change(Act.Follow, 0); }
++            if (act == Act.Fetch || act == Act.Notice)
++            {
++                if (Fetch()) return;
++                Change(Act.Follow, 0);
++            }
++            if (act == Act.Breaker && breakerBox && Now < until)
++            {
++                if ((Here - breakerBox.transform.position).sqrMagnitude > 4) { Walk(breakerBox.transform.position); return; }
++                Sabotage();
++                Change(Act.Follow, 0);
++            }
++            if (act == Act.Watch && Now < until) { StopAndLook(gaze); return; }
++            if ((act == Act.Lure || act == Act.Pass || act == Act.Hide) && Now < until)
++            {
++                if ((Here - waypoint).sqrMagnitude < 2 || (act == Act.Lure && distance > 8))
++                    StopAndLook(Partner + Vector3.up, act == Act.Hide);
++                else Walk(waypoint);
++                return;
++            }
++            if (act != Act.Follow) Change(Act.Follow, 0);
++            if (!isHoldingObject && !delivered && Now >= nextLoot && distance < 9)
++            {
++                nextLoot = Now + Range(1.2f, 2.2f);
++                wanted = FindLoot();
++                if (wanted)
++                {
++                    Change(Act.Notice, Range(.55f, 1.1f));
++                    StopAndLook(wanted.transform.position);
++                    return;
++                }
++            }
++            if (Now >= nextChoice && distance < 8)
++            {
++                nextChoice = Now + Range(6, 12);
++                ChooseAction();
++                return;
++            }
++            Follow(distance);
++        }
++
++        private void Follow(float distance)
++        {
++            bool copying = distance < 7 && (maskedPersonality == Personality.Deceiving || rng.Next(4) == 0);
++            bool jumping = companion.isJumping || companion.isFallingFromJump;
++            if (jumping && !sawJump && distance < 7) jumpUntil = Now + .38f;
++            sawJump = jumping;
++            if (copying && companion.performingEmote && Now > nextGesture)
++            {
++                danceUntil = Now + Range(1.6f, 3.2f);
++                nextGesture = Now + 5;
++            }
++            if (Now < danceUntil || (copying && companion.isCrouching))
++            {
++                StopAndLook(Partner + Vector3.up, companion.isCrouching);
++                return;
++            }
++            bool trailing = maskedPersonality == Personality.Stealthy || maskedPersonality == Personality.Aggressive;
++            if (distance >= 2.4f && distance <= 5.3f && Visible(Here + Vector3.up, Partner + Vector3.up))
++            {
++                StopAndLook(Partner + Vector3.up * 1.5f);
++                return;
++            }
++            var offset = companion.transform.right * (side * (trailing ? 1.3f : 2.8f)) -
++                         companion.transform.forward * (trailing ? 4f : 1.4f);
++            if (distance < 2 && distance > .1f) offset = (Here - Partner).normalized * 3;
++            Vector3 destination = Partner + offset;
++            if (distance > 7 || !NavMesh.SamplePosition(destination, out var hit, 1.5f, agent.areaMask) ||
++                !Visible(hit.position + Vector3.up, Partner + Vector3.up)) destination = Partner;
++            Walk(destination, distance > 7);
++        }
++
++        private void ChooseAction()
++        {
++            side = -side;
++            int roll = rng.Next(100);
++            if (maskedPersonality == Personality.Insane && !maskedEnemy.isOutside && breakerBox &&
++                breakerBox.isPowerOn && Now >= nextSabotage && (breakerBox.transform.position - Here).sqrMagnitude < 225)
++            {
++                nextSabotage = Now + 45;
++                Change(Act.Breaker, 9);
++                return;
++            }
++            if (roll < 18)
++            {
++                waypoint = Partner + companion.transform.forward * 5 + companion.transform.right * side * 2;
++                Change(Act.Pass, Range(2, 4));
++                return;
++            }
++            bool cover = maskedPersonality == Personality.Stealthy || maskedPersonality == Personality.Aggressive;
++            if (roll < (cover ? 90 : 68) && PickCorner(cover))
++            {
++                Change(cover ? Act.Hide : Act.Lure, Range(5, 9));
++                return;
++            }
++            gaze = Here + Vector3.up + Quaternion.Euler(0, Range(-120, 120), 0) * transform.forward * 5;
++            Change(Act.Watch, Range(1, 2.4f));
++        }
++
++        private bool PickCorner(bool cover)
++        {
++            var nodes = maskedEnemy.allAINodes;
++            if (nodes == null || nodes.Length == 0) return false;
++            int first = rng.Next(nodes.Length);
++            int probes = 0;
++            for (int i = 0; i < nodes.Length && probes < 4; i++)
++            {
++                var node = nodes[(first + i) % nodes.Length];
++                if (!node) continue;
++                var point = node.transform.position;
++                float squared = (point - Partner).sqrMagnitude;
++                if (squared < 25 || squared > 144 || (point - Here).sqrMagnitude > 144) continue;
++                probes++;
++                if (Visible(Partner + Vector3.up, point + Vector3.up)) continue;
++                if (!agent.CalculatePath(point, destinationProbe) || destinationProbe.status != NavMeshPathStatus.PathComplete) continue;
++                waypoint = point;
++                return true;
++            }
++            return false;
++        }
++
++        private void Sabotage()
++        {
++            foreach (var lever in breakerBox.breakerSwitches)
++            {
++                if (!lever || !lever.TryGetComponent<AnimatedObjectTrigger>(out var trigger) || !trigger.boolValue) continue;
++                trigger.UpdateAnimServerRpc(false, false, -1);
++                if (breakerBox.isPowerOn) breakerBox.SwitchBreaker(false);
++                break;
++            }
++        }
++
++        private void Attack(float distance)
++        {
++            Walk(Partner, true);
++            if (distance > 1 || maskedEnemy.inKillAnimation || maskedEnemy.startingKillAnimationLocalClient ||
++                companion.inAnimationWithEnemy || !Visible(Here + Vector3.up, Partner + Vector3.up)) return;
++            if (!maskedEnemy.PlayerIsTargetable(companion) || maskedEnemy.IsSeparatedByMineshaftElevator(Partner)) return;
++            nextAttack = Now + 12;
++            maskedEnemy.KillPlayerAnimationServerRpc((int)companion.playerClientId);
++        }
++
++        private bool Available(GrabbableObject item)
++        {
++            if (!item || !item.isActiveAndEnabled || !item.IsSpawned || !item.grabbable || item.isHeld ||
++                item.isHeldByEnemy || item.isInShipRoom || item.isPocketed || item.playerHeldBy || !item.itemProperties) return false;
++            if (item is WalkieTalkie) return maskedPersonality == Personality.Deceiving && !item.isBeingUsed;
++            return item.itemProperties.isScrap && !item.itemProperties.twoHanded && !(item is LungProp);
++        }
++
++        private GrabbableObject FindLoot()
++        {
++            if (!GlobalItemList.Instance) return null;
++            GrabbableObject best = null;
++            float score = maskedPersonality == Personality.Cunning ? 121 : 64;
++            var eye = companion.gameplayCamera.transform;
++            bool watched = Vector3.Dot(eye.forward, (Here + Vector3.up - eye.position).normalized) > .67f;
++            foreach (var item in GlobalItemList.Instance.allitems)
++            {
++                if (!Available(item)) continue;
++                Vector3 point = item.transform.position;
++                float cost = (point - Here).sqrMagnitude;
++                if (cost > 121 || (point - Partner).sqrMagnitude > 144) continue;
++                if (item is WalkieTalkie) cost *= .05f;
++                else if (watched && Vector3.Dot(eye.forward, (point - eye.position).normalized) > .45f) cost *= .5f;
++                if (cost >= score || !Visible(Here + Vector3.up, point + Vector3.up * .2f)) continue;
++                best = item;
++                score = cost;
++            }
++            if (!best || !NavMesh.SamplePosition(best.transform.position, out var hit, 1.3f, agent.areaMask) ||
++                !agent.CalculatePath(hit.position, itemProbe) || itemProbe.status != NavMeshPathStatus.PathComplete) return null;
++            return best;
++        }
++
++        private bool Fetch()
++        {
++            if (!Available(wanted)) return false;
++            Vector3 point = wanted.transform.position;
++            if (act == Act.Notice)
++            {
++                if (Now < until) { StopAndLook(point); return true; }
++                Change(Act.Fetch, 6);
++            }
++            if (Now >= until) return false;
++            if ((Here - point).sqrMagnitude > 2.25f) { Walk(point); return true; }
++            if (!Visible(Here + Vector3.up, point + Vector3.up * .2f)) return false;
++            StopAndLook(point, true);
++            PublishPickup(wanted);
++            wanted = null;
++            return false;
++        }
++
++        // A single replicated value keeps the item ID and drop coordinates together.
++        private void PublishPickup(GrabbableObject item)
++        {
++            cargo.Value = item.NetworkObjectId.ToString(CultureInfo.InvariantCulture);
++            ApplyCargo(cargo.Value);
++        }
++
++        private void ReleaseCargo(bool ship)
++        {
++            if (!heldGrabbable || !isHoldingObject) return;
++            var floor = Here + Vector3.up * .35f;
++            var holder = ship ? StartOfRound.Instance.elevatorTransform : StartOfRound.Instance.propsContainer;
++            Vector3 local = holder.InverseTransformPoint(floor);
++            cargo.Value = FormattableString.Invariant($"{heldGrabbable.NetworkObjectId}|{(ship ? 1 : 0)}|{local.x:R}|{local.y:R}|{local.z:R}|{companion?.playerClientId ?? 0}");
++            ApplyCargo(cargo.Value);
++        }
++
++        private void ApplyCargo(string packet)
++        {
++            if (string.IsNullOrEmpty(packet) || packet == appliedCargo) return;
++            var fields = packet.Split('|');
++            if (!ulong.TryParse(fields[0], out var id)) return;
++            if (!Unity.Netcode.NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(id, out var obj) ||
++                !obj.TryGetComponent<GrabbableObject>(out var item)) return;
++            appliedCargo = packet;
++            if (fields.Length == 1)
++            {
++                if (item.playerHeldBy || heldGrabbable == item) return;
++                heldGrabbable = closestGrabbable = item;
++                item.EnablePhysics(false);
++                ForceGrabCustomItem(item);
++                return;
++            }
++            if (fields.Length != 6 || item != heldGrabbable) return;
++            bool ship = fields[1] == "1";
++            var round = StartOfRound.Instance;
++            var parent = ship ? round.elevatorTransform : round.propsContainer;
++            var local = new Vector3(float.Parse(fields[2], CultureInfo.InvariantCulture),
++                                    float.Parse(fields[3], CultureInfo.InvariantCulture),
++                                    float.Parse(fields[4], CultureInfo.InvariantCulture));
++            item.parentObject = null;
++            item.transform.SetParent(parent, true);
++            item.transform.localPosition = local;
++            item.isHeld = item.isHeldByEnemy = false;
++            item.grabbable = true;
++            item.DiscardItemFromEnemy();
++            item.EnablePhysics(true);
++            item.startFallingPosition = local;
++            item.targetFloorPosition = parent.InverseTransformPoint(item.GetItemFloorPosition());
++            item.floorYRot = -1;
++            item.fallTime = 0;
++            item.hasHitGround = false;
++            if (int.TryParse(fields[5], out int index) && index >= 0 && index < round.allPlayerScripts.Length)
++                round.allPlayerScripts[index].SetItemInElevator(ship, ship, item);
++            heldGrabbable = closestGrabbable = null;
++            isHoldingObject = false;
++            itemDroped = true;
++        }
++
++        private void CrossDoor()
++        {
++            if (Now < nextExit) { StopAndLook(Here + transform.forward * 3); return; }
++            maskedActivity = maskedEnemy.isOutside ? Activity.FireExit : Activity.MainEntrance;
++            maskedFocus = Focus.None;
++            if (!Elevator.HandleElevators(maskedEnemy, this, currentMoon, currentInterior))
++            {
++                agent.isStopped = false;
++                agent.SetDestination(maskedEnemy.destination);
++                return;
++            }
++            if (!door && Now >= nextDoorCheck)
++            {
++                nextDoorCheck = Now + 1;
++                float best = float.MaxValue;
++                foreach (var exit in entrancesTeleportArray)
++                {
++                    if (!exit || !exit.entrancePoint || exit.isEntranceToBuilding != maskedEnemy.isOutside ||
++                        !getTeleportDestination(exit).HasValue) continue;
++                    var point = exit.entrancePoint.position;
++                    float cost = (point - Here).sqrMagnitude;
++                    if (cost >= best || !NavMesh.SamplePosition(point, out var hit, 3, agent.areaMask) ||
++                        !agent.CalculatePath(hit.position, destinationProbe) || destinationProbe.status != NavMeshPathStatus.PathComplete) continue;
++                    best = cost;
++                    door = exit;
++                }
++            }
++            if (!door) return;
++            if ((Here - door.entrancePoint.position).sqrMagnitude > 5) { Walk(door.entrancePoint.position, true); return; }
++            var other = getTeleportDestination(door);
++            if (other.HasValue)
++            {
++                agent.isStopped = false;
++                TeleportMaskedEnemyAndSync(other.Value, !maskedEnemy.isOutside);
++                returning = maskedEnemy.isOutside;
++                Change(Act.Approach, 0);
++            }
++            door = null;
++        }
++
++        private void Deliver()
++        {
++            var round = StartOfRound.Instance;
++            if (act != Act.Deliver) Change(Act.Deliver, 0);
++            if (!round.shipInnerRoomBounds.bounds.Contains(Here + Vector3.up * .5f))
++            {
++                Walk(round.insideShipPositions[0].position, true);
++                return;
++            }
++            Plugin.mls.LogInfo($"Crew {maskedId} delivered {heldGrabbable.name}");
++            ReleaseCargo(true);
++            delivered = true;
++            returning = false;
++            Change(Act.Betray, Range(.55f, 1.2f));
++        }
++    }
++}
++
+diff --git a/Patches/MaskedAIRevamp.cs b/Patches/MaskedAIRevamp.cs
+index aa91255..b48d4b6 100644
+--- a/Patches/MaskedAIRevamp.cs
++++ b/Patches/MaskedAIRevamp.cs
+@@ -1,4 +1,4 @@
+-﻿using GameNetcodeStuff;
++using GameNetcodeStuff;
+ using HarmonyLib;
+ using System;
+ using System.Collections.Generic;
+@@ -141,7 +141,7 @@ namespace LethalIntelligence.Patches
+             }
+         }
+     }
+-    public class MaskedAIRevamp : NetworkBehaviour
++    public partial class MaskedAIRevamp : NetworkBehaviour
+     {
+         public enum Personality
+         {
+@@ -939,7 +939,7 @@ namespace LethalIntelligence.Patches
+             {
+                 mainEntrancePosition.Value = maskedEnemy.mainEntrancePosition;
+             }
+-            //TestConfig();
++            InitCrew();
+         }
+ 
+         internal float updateFrequency = 0.02f;
+@@ -953,7 +953,7 @@ namespace LethalIntelligence.Patches
+             }
+             if (!isCrouched.Value && !isJumped.Value && jumpTime < 1f && jumpTime > 0.9f)
+             {
+-                isJumped.Value = true;
++                SetNetworkFlag(isJumped, true);
+                 creatureAnimator.SetTrigger("FakeJump");
+             }
+         }
+@@ -962,13 +962,13 @@ namespace LethalIntelligence.Patches
+         {
+             if (enabled)
+             {
+-                isDancing.Value = true;
++                SetNetworkFlag(isDancing, true);
+                 __instance.movingTowardsTargetPlayer = false;
+                 agent.speed = 0f;
+             }
+             else
+             {
+-                isDancing.Value = false;
++                SetNetworkFlag(isDancing, false);
+             }
+         }
+ 
+@@ -1069,9 +1069,13 @@ namespace LethalIntelligence.Patches
+         int calculationDelay = 0;
+         bool lateGameChoices = false;
+         bool firstRun = true;
++        // CalculatePath overwrites its output. Each enemy owns its scratch paths.
++        private readonly NavMeshPath destinationProbe = new NavMeshPath();
++        private readonly NavMeshPath itemProbe = new NavMeshPath();
++
+         private void CalculatingVariables()
+         {
+-            NavMeshPath nmpBreaker = new NavMeshPath(), nmpTerminal = new NavMeshPath(), nmpLocker = new NavMeshPath(), nmpApparatus = new NavMeshPath();
++
+             NavMeshHit hitBreaker, hitTerminal, hitLocker, hitApparatus;
+ 
+             //TimeSinceTeleporting += updateFrequency;
+@@ -1121,7 +1125,7 @@ namespace LethalIntelligence.Patches
+                         {
+                             if (NavMesh.SamplePosition(apparatus.transform.position + -apparatus.transform.forward, out hitApparatus, 10f, -1))
+                             {
+-                                if (IsHost) apparatusReachable.Value = agent.CalculatePath(hitApparatus.position, nmpApparatus);
++                                if (IsHost) apparatusReachable.Value = agent.CalculatePath(hitApparatus.position, destinationProbe);
+                                 //Plugin.mls.LogError("Reachable=" + apparatusReachable);
+                                 //breakerBoxDistance = Vector3.Distance(((Component)this).transform.position, hitBreaker.position);
+                                 //apparatusDistance = Vector3.Distance(maskedEnemy.transform.position, hitApparatus.position);
+@@ -1171,7 +1175,7 @@ namespace LethalIntelligence.Patches
+                             //-up = the forward for the breaker box... thanks zeekers.. :)
+                             if (NavMesh.SamplePosition(breakerBox.transform.position + -breakerBox.transform.up, out hitBreaker, 10f, -1))
+                             {
+-                                if (IsHost) breakerBoxReachable.Value = agent.CalculatePath(hitBreaker.position, nmpBreaker);
++                                if (IsHost) breakerBoxReachable.Value = agent.CalculatePath(hitBreaker.position, destinationProbe);
+                                 //breakerBoxDistance = Vector3.Distance(((Component)this).transform.position, hitBreaker.position);
+                                 breakerBoxDistance = Vector3.Distance(agent.transform.position, hitBreaker.position);
+                                 breakerClosestPoint = Vector3.Distance(hitBreaker.position, breakerBox.transform.position);
+@@ -1217,7 +1221,7 @@ namespace LethalIntelligence.Patches
+                         {
+                             if (NavMesh.SamplePosition(terminal.transform.position, out hitTerminal, 10f, -1))
+                             {
+-                                if (IsHost) terminalReachable.Value = agent.CalculatePath(hitTerminal.position, nmpTerminal);
++                                if (IsHost) terminalReachable.Value = agent.CalculatePath(hitTerminal.position, destinationProbe);
+                                 //terminalDistance = Vector3.Distance(((Component)this).transform.position, ((Component)terminal).transform.position);
+                                 terminalDistance = Vector3.Distance(agent.transform.position, hitTerminal.position);
+                                 terminalClosestPoint = Vector3.Distance(hitTerminal.position, terminal.transform.position);
+@@ -1540,7 +1544,9 @@ namespace LethalIntelligence.Patches
+ 
+         private void writeSyncedVariables() //update hosts network variables
+         {
+-            hostTimeStamp.Value = DateTime.Now;
++            // Only the optional diagnostic report reads the wall clock.
++            if (Plugin.DebugMode)
++                hostTimeStamp.Value = DateTime.Now;
+             //maskedPosition.Value = this.transform.position;
+             //maskedRotation.Value = this.transform.rotation;
+             currentDestinationDistance.Value = Vector3.Distance(agent.transform.position, agent.pathEndPosition);
+@@ -1602,12 +1608,26 @@ namespace LethalIntelligence.Patches
+             {
+                 return;
+             }
++            if (CrewActive) return;
+             CalculatingVariables();
+             readSyncedVariables(); //for syncing variables between host and client
+         }
+ 
++        private static void SetNetworkFlag(LNetworkVariable<bool>? variable, bool value)
++        {
++            var manager = NetworkManager.Singleton;
++            if (manager == null || !manager.IsListening || variable == null)
++                return;
++
++            if ((manager.IsServer || variable.IsInitialized) && variable.Value != value)
++                variable.Value = value;
++        }
++
+         public void FixedUpdate()
+         {
++            var manager = NetworkManager.Singleton;
++            if (manager == null || !manager.IsListening || (!manager.IsServer && !manager.IsConnectedClient))
++                return;
+             /*if (!StartOfRound.Instance.shipHasLanded)
+             {
+                 if (!((Component)this).TryGetComponent<NavMeshAgent>(out agent))
+@@ -1644,6 +1664,8 @@ namespace LethalIntelligence.Patches
+             //}
+             if (maskedEnemy.isEnemyDead || StartOfRound.Instance.shipIsLeaving || StartOfRound.Instance.shipLeftAutomatically) //masked died or ship is leaving.
+             {
++                if (CrewActive && IsServer) ReleaseCargo(StartOfRound.Instance.shipInnerRoomBounds.bounds.Contains(transform.position + Vector3.up * .5f));
++                if (CrewActive && !IsServer && cargo.Value != appliedCargo) ApplyCargo(cargo.Value);
+                 maskedGoal = "none (dead or ship is leaving)!";
+                 if (agent != null)
+                 {
+@@ -1651,7 +1673,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (isHoldingObject)
+                 {
+-                    dropItem.Value = true;
++                    SetNetworkFlag(dropItem, true);
+                 }
+                 if (isUsingTerminal)
+                 {
+@@ -1662,6 +1684,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 return; //stops them doing anything if they are dead?
+             }
++            if (CrewTick()) return;
+             if (useWalkie.Value)
+             {
+                 if ((maskedFocus == Focus.Escape || maskedFocus == Focus.Apparatus) && maskedPersonality == Personality.Insane)
+@@ -1673,7 +1696,7 @@ namespace LethalIntelligence.Patches
+                     maskedGoal = "use walkie";
+                     GrabWalkie();
+                     HoldWalkie();
+-                    useWalkie.Value = false;
++                    SetNetworkFlag(useWalkie, false);
+                 }
+             }
+             if (GameNetworkManager.Instance.isHostingGame)
+@@ -1741,7 +1764,7 @@ namespace LethalIntelligence.Patches
+             if ((((Plugin.wendigosIntegrated || Plugin.skinWalkersIntegrated) && ((NetworkBehaviour)this).IsHost) || Plugin.mirageIntegrated) && (maskedPersonality == Personality.Deceiving || maskedPersonality == Personality.Insane || maskedPersonality == Personality.Stealthy))
+             {
+                 //maskedGoal = "confirming WalkieTalkie usage! (Skinwalkers/Wendigos/Mirage integration)"; //this overwrites many other goals, so we kinda need to not have this appearing unless issues start occuring with walkies
+-                useWalkie.Value = true;
++                SetNetworkFlag(useWalkie, true);
+             }
+             if ((Object)(object)creatureAnimator == (Object)null)
+             {
+@@ -1774,7 +1797,7 @@ namespace LethalIntelligence.Patches
+                 //host only (set in function) - setting variables of masked choices
+                 SetFocus();
+             }
+-            OnCollideWithPlayer();
++            // Contact attacks are authorized by CrewTick after the trust period.
+             ///////////////////////////////
+             //for testing only, do not use
+             /*agent.transform.position = maskedPosition.Value;
+@@ -1880,7 +1903,7 @@ namespace LethalIntelligence.Patches
+             }*/
+             /*if (((EnemyAI)maskedEnemy).isInsidePlayerShip && isHoldingObject && maskedPersonality == Personality.Cunning)
+             {
+-                dropItem.Value = true; //cunning shouldent be dropping items in the ship WTF
++                SetNetworkFlag(dropItem, true); //cunning shouldent be dropping items in the ship WTF
+             }*/
+ 
+             /*          else if (!__instance.isInsidePlayerShip && !isHoldingObject)
+@@ -1907,19 +1930,19 @@ namespace LethalIntelligence.Patches
+                     {
+                         if (stopAndTbagTimer < 1f && stopAndTbagTimer > 0.8f)
+                         {
+-                            isCrouched.Value = true;
++                            SetNetworkFlag(isCrouched, true);
+                         }
+                         else if (stopAndTbagTimer < 0.8f && stopAndTbagTimer > 0.6f)
+                         {
+-                            isCrouched.Value = false;
++                            SetNetworkFlag(isCrouched, false);
+                         }
+                         else if (stopAndTbagTimer < 0.6f && stopAndTbagTimer > 0.4f)
+                         {
+-                            isCrouched.Value = true;
++                            SetNetworkFlag(isCrouched, true);
+                         }
+                         else if (stopAndTbagTimer > 0f && stopAndTbagTimer < 0.4f)
+                         {
+-                            isCrouched.Value = false;
++                            SetNetworkFlag(isCrouched, false);
+                             stopAndTbagCooldown = 10f;
+                         }
+                     }
+@@ -1927,17 +1950,17 @@ namespace LethalIntelligence.Patches
+                     {
+                         if (stopAndTbagTimer < 1.1f && stopAndTbagTimer > 0.8f)
+                         {
+-                            isDancing.Value = true;
++                            SetNetworkFlag(isDancing, true);
+                         }
+                         else if (stopAndTbagTimer < 0.7f && stopAndTbagTimer > 0.2f)
+                         {
+-                            isDancing.Value = false;
+-                            isCrouched.Value = true;
++                            SetNetworkFlag(isDancing, false);
++                            SetNetworkFlag(isCrouched, true);
+                         }
+                         else if (stopAndTbagTimer > 0f && stopAndTbagTimer < 0.2f)
+                         {
+                             stopAndTbagCooldown = 10f;
+-                            isCrouched.Value = false;
++                            SetNetworkFlag(isCrouched, false);
+                         }
+                     }
+                 }
+@@ -2038,7 +2061,7 @@ namespace LethalIntelligence.Patches
+                     return; //happens once right at the start of the round due to this happening before agent is assigned.
+                 }
+                 NavMeshHit hitGrabbable;
+-                NavMeshPath nmpClosestGrabbable = new NavMeshPath();
++
+                 List<GrabbableObject> allItemsList;
+                 float num = float.PositiveInfinity;
+                 /*if (maskedPersonality == Personality.Cunning)
+@@ -2151,17 +2174,12 @@ namespace LethalIntelligence.Patches
+                         //Plugin.mls.LogDebug("item was hidden by the masked, ignore this item");
+                         continue;
+                     }
+-                    bool isReachable = agent.CalculatePath(allitem.transform.position, nmpClosestGrabbable); //because we only want items from the FLOOR
+-                    if (!isReachable)
+-                    {
+-                        //Plugin.mls.LogDebug("item is not reachable and closestgrabbable is null");
+-                        continue;
+-                    }
++                    // Preserve list order and the original strict distance tie-break.
+                     if (!(num2 < num) || !(num2 <= 30f) || allitem.isHeld || allitem.isHeldByEnemy || notGrabClosestItem)
+-                    {
+-                        //Plugin.mls.LogDebug("item is either, not closest, further than 30f away, is held, is held by an enemy, or told not to grab closest item");
+                         continue;
+-                    }
++
++                    if (!agent.CalculatePath(allitem.transform.position, itemProbe))
++                        continue;
+ 
+                     num = num2;
+                     closestGrabbable = allitem;
+@@ -2169,9 +2187,9 @@ namespace LethalIntelligence.Patches
+                     if (NavMesh.SamplePosition(closestGrabbable.transform.position, out hitGrabbable, 10f, -1))
+                     {
+                         //closestGrabbableReachable = agent.CalculatePath(hitGrabbable.position, nmpGrabbable);
+-                        closestGrabbableReachable.Value = agent.CalculatePath(closestGrabbable.transform.position, nmpClosestGrabbable);
++                        closestGrabbableReachable.Value = true; // Same agent and target as the successful probe above.
+                         //nearestGrabbableDistance = Vector3.Distance(((Component)this).transform.position, ((Component)nearestGrabbable).transform.position);
+-                        closestGrabbableDistance.Value = Vector3.Distance(agent.transform.position, ((Component)closestGrabbable).transform.position);
++                        closestGrabbableDistance.Value = num2;
+                         //grabbableClosestPoint = Vector3.Distance(hitGrabbable.position, nearestGrabbable.transform.position);
+                     }
+                     else
+@@ -2295,7 +2313,7 @@ namespace LethalIntelligence.Patches
+             }
+             if (num < 4f && !isHoldingObject && maskedPersonality != Personality.Aggressive && ((NetworkBehaviour)this).IsHost)
+             {
+-                isCrouched.Value = true;
++                SetNetworkFlag(isCrouched, true);
+             }
+         }
+ 
+@@ -2369,9 +2387,9 @@ namespace LethalIntelligence.Patches
+             if (isCrouched.Value)
+             {
+                 //crouched
+-                isDancing.Value = false;
++                SetNetworkFlag(isDancing, false);
+                 creatureAnimator.ResetTrigger("Dancing");
+-                isRunning.Value = false;
++                SetNetworkFlag(isRunning, false);
+                 maskedEnemy.running = false; //to stop the vanilla code making a weird run?
+                 creatureAnimator.ResetTrigger("Running");
+                 creatureAnimator.SetTrigger("Crouching");
+@@ -2383,9 +2401,9 @@ namespace LethalIntelligence.Patches
+                 if (!isStaminaDowned)
+                 {
+                     //running
+-                    isCrouched.Value = false;
++                    SetNetworkFlag(isCrouched, false);
+                     creatureAnimator.ResetTrigger("Crouching");
+-                    isDancing.Value = false;
++                    SetNetworkFlag(isDancing, false);
+                     creatureAnimator.ResetTrigger("Dancing");
+                     maskedEnemy.running = true; //so vanilla code does running so there isnt some weird speed difference.
+                     creatureAnimator.SetTrigger("Running");
+@@ -2397,10 +2415,10 @@ namespace LethalIntelligence.Patches
+             else if (isDancing.Value)
+             {
+                 //dancing
+-                isCrouched.Value = false;
++                SetNetworkFlag(isCrouched, false);
+                 creatureAnimator.ResetTrigger("Crouching");
+                 maskedEnemy.running = false; //to stop the vanilla code making a weird run?
+-                isRunning.Value = false;
++                SetNetworkFlag(isRunning, false);
+                 creatureAnimator.ResetTrigger("Running");
+                 creatureAnimator.SetTrigger("Dancing");
+                 if (IsHost)
+@@ -2413,12 +2431,12 @@ namespace LethalIntelligence.Patches
+             else
+             {
+                 //normal
+-                isCrouched.Value = false;
++                SetNetworkFlag(isCrouched, false);
+                 creatureAnimator.ResetTrigger("Crouching");
+-                isDancing.Value = false;
++                SetNetworkFlag(isDancing, false);
+                 creatureAnimator.ResetTrigger("Dancing");
+                 maskedEnemy.running = false; //to stop the vanilla code making a weird run?
+-                isRunning.Value = false;
++                SetNetworkFlag(isRunning, false);
+                 creatureAnimator.ResetTrigger("Running");
+                 agent.speed = 3.8f;
+             }
+@@ -2436,14 +2454,14 @@ namespace LethalIntelligence.Patches
+                 if (!isJumped.Value)
+                 {
+                     //maskedEnemy.staminaTimer -= 0.08f; reduce stamina when jumping?
+-                    isJumped.Value = true;
++                    SetNetworkFlag(isJumped, true);
+                 }
+                 else
+                 {
+                     creatureAnimator.ResetTrigger("FakeJump");
+                 }
+                 maskedEnemy.running = true; //so vanilla code does running so there isnt some weird speed difference.
+-                isRunning.Value = true;
++                SetNetworkFlag(isRunning, true);
+             }
+             //this code is required.. vanilla "LookAndRunRandomly" doesnt lead to running like we desire.
+             if (maskedEnemy.staminaTimer < 0f && !isStaminaDowned)
+@@ -2451,8 +2469,8 @@ namespace LethalIntelligence.Patches
+                 isStaminaDowned = true;
+                 maskedEnemy.staminaTimer = -1.5f;
+                 maskedEnemy.running = false; //to stop the vanilla code making a weird run?
+-                isRunning.Value = false;
+-                isTired.Value = true;
++                SetNetworkFlag(isRunning, false);
++                SetNetworkFlag(isTired, true);
+             }
+             if (isStaminaDowned)
+             {
+@@ -2464,7 +2482,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (maskedEnemy.staminaTimer > 1f)
+                 {
+-                    isTired.Value = false;
++                    SetNetworkFlag(isTired, false);
+                 }
+             }
+             if (__instance.targetPlayer != null)
+@@ -2603,6 +2621,7 @@ namespace LethalIntelligence.Patches
+                 switch (grabAnim)
+                 {
+                     //1 handed items
++                    case "":
+                     case "Grab":
+                     case "HoldKnife":
+                     case "HoldPatcherTool":
+@@ -2870,7 +2889,7 @@ namespace LethalIntelligence.Patches
+             if (walkieToGrab.isHeld || walkieToGrab.isHeldByEnemy)
+             {
+                 walkieToGrab = null;
+-                isCrouched.Value = false;
++                SetNetworkFlag(isCrouched, false);
+                 mustChangeFocus = true;
+                 mustChangeActivity = true;
+                 return; //sorry buddy, someone else got there first
+@@ -2879,7 +2898,7 @@ namespace LethalIntelligence.Patches
+             var distance = Vector3.Distance(agent.transform.position, walkieToGrab.transform.position);
+             if (distance < 1.0f && !isHoldingObject)
+             {
+-                isCrouched.Value = true;
++                SetNetworkFlag(isCrouched, true);
+             }
+             if (distance > 0.5f)
+             {
+@@ -2921,7 +2940,7 @@ namespace LethalIntelligence.Patches
+                 if (isHoldingObject)
+                 {
+                     walkieToGrab = null;
+-                    isCrouched.Value = false;
++                    SetNetworkFlag(isCrouched, false);
+                     mustChangeFocus = true;
+                     mustChangeActivity = true;
+                 }
+@@ -3300,7 +3319,7 @@ namespace LethalIntelligence.Patches
+                             creatureAnimator.ResetTrigger("Crouching");
+                             //LookAtPos(breakerBox.transform.position, 8.5f);
+                             //((Component)maskedEnemy.headTiltTarget).gameObject.SetActive(false);
+-                            isCrouched.Value = false;
++                            SetNetworkFlag(isCrouched, false);
+                             agent.speed = 0f;
+                             creatureAnimator.ResetTrigger("IsMoving");
+                             if (breakerBox.isPowerOn)
+@@ -3352,7 +3371,7 @@ namespace LethalIntelligence.Patches
+                     }
+                     else
+                     {
+-                        isCrouched.Value = false; //stop crouching after picking up an item
++                        SetNetworkFlag(isCrouched, false); //stop crouching after picking up an item
+                         if (!isHoldingObject || !((EnemyAI)maskedEnemy).isOutside || !((NetworkBehaviour)this).IsHost || bushes == null)
+                         {
+                             if (isHoldingObject && ((EnemyAI)maskedEnemy).isOutside && bushes == null)
+@@ -3368,7 +3387,7 @@ namespace LethalIntelligence.Patches
+                         if (array.Length == 0)
+                         {
+                             Plugin.mls.LogDebug("all bushes have an item, dropping item and changing focus");
+-                            dropItem.Value = true;
++                            SetNetworkFlag(dropItem, true);
+                             //DropItem(); //shouldent be needed, dropItem.Value = true should be enough.
+                             noMoreItems = true;
+                             mustChangeFocus = true;
+@@ -3393,7 +3412,7 @@ namespace LethalIntelligence.Patches
+                                     maskedGoal = "hiding item in bush (" + val.transform.position.ToString() + ")";
+                                     Plugin.mls.LogDebug("Cunning Is Hiding an Item");
+                                     itemSystem.hidedByMasked = true;
+-                                    dropItem.Value = true;
++                                    SetNetworkFlag(dropItem, true);
+                                     //DropItem(); //shouldent be needed, dropItem.Value = true should be enough.
+                                     itemsToHide--;
+                                     mustChangeFocus = true;
+@@ -3455,7 +3474,7 @@ namespace LethalIntelligence.Patches
+                     }
+                     else
+                     {
+-                        isCrouched.Value = false; //stop crouching after picking up an item
++                        SetNetworkFlag(isCrouched, false); //stop crouching after picking up an item
+                         if (!maskedEnemy.isOutside)
+                         {
+                             findEntranceTeleports(true, true);
+@@ -3475,7 +3494,7 @@ namespace LethalIntelligence.Patches
+                             else if (num2 < 6f && maskedEnemy.isInsidePlayerShip)
+                             {
+                                 maskedGoal = "dropping item in player ship";
+-                                dropItem.Value = true;
++                                SetNetworkFlag(dropItem, true);
+                                 mustChangeFocus = true;
+                                 mustChangeActivity = true;
+                                 //DropItem(); //shouldent be needed, dropItem.Value = true should be enough.
+@@ -3682,7 +3701,7 @@ namespace LethalIntelligence.Patches
+                 {
+                     if (enableDance)
+                     {
+-                        isDancing.Value = true;
++                        SetNetworkFlag(isDancing, true);
+                         maskedEnemy.stopAndStareTimer = 0.9f;
+                         agent.speed = 0f;
+                     }
+@@ -3701,7 +3720,7 @@ namespace LethalIntelligence.Patches
+                     }
+                     else if (isDancing.Value && GameNetworkManager.Instance.isHostingGame)
+                     {
+-                        isDancing.Value = false;
++                        SetNetworkFlag(isDancing, false);
+                         stopAndTbagTimer = 0.4f;
+                         randomPose = 1;
+                         enableDance = false;
+@@ -3829,7 +3848,7 @@ namespace LethalIntelligence.Patches
+                         }
+                         if (dropTimer > dropTimerB)
+                         {
+-                            dropItem.Value = true;
++                            SetNetworkFlag(dropItem, true);
+                         }
+                     }
+                 }
+@@ -3847,7 +3866,7 @@ namespace LethalIntelligence.Patches
+                         }
+                         if (dropTimer > dropTimerB)
+                         {
+-                            dropItem.Value = true;
++                            SetNetworkFlag(dropItem, true);
+                         }
+                     }
+                 }
+@@ -4169,7 +4188,7 @@ namespace LethalIntelligence.Patches
+             apparatusDistance = Vector3.Distance(agent.transform.position, apparatusPosition.Value);
+             if (apparatusDistance > 0f)
+             {
+-                dropItem.Value = true;
++                SetNetworkFlag(dropItem, true);
+                 if (!isUsingApparatus && !noMoreApparatus && !__instance.isEnemyDead)
+                 {
+                     //apparatusReachable = __instance.SetDestinationToPosition(((Component)apparatus).transform.position, true);
+@@ -4193,7 +4212,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (apparatusDistance < 10f && isHoldingObject)
+                 {
+-                    dropItem.Value = true; //drop item before taking the apparatus
++                    SetNetworkFlag(dropItem, true); //drop item before taking the apparatus
+                     //DropItem(); //drop item before taking the apparatus 
+                 }
+                 /*if (apparatusDistance < 10f)
+@@ -4580,7 +4599,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (num < 5.5f && isHoldingObject)
+                 {
+-                    dropItem.Value = true; //drop inside the ship if you will use the terminal
++                    SetNetworkFlag(dropItem, true); //drop inside the ship if you will use the terminal
+                     //DropItem(); //drop inside the ship if you will use the terminal //shouldent be needed, dropItem.Value = true should be enough.
+                 }
+ 
+@@ -4612,7 +4631,7 @@ namespace LethalIntelligence.Patches
+                     this.ignoringPersonality = true;
+                 }
+             }
+-            isCrouched.Value = false;
++            SetNetworkFlag(isCrouched, false);
+             creatureAnimator.ResetTrigger("Crouching"); //temp fix for crouching animation issue
+             if (isUsingTerminal)
+             {
+@@ -5271,7 +5290,7 @@ namespace LethalIntelligence.Patches
+                             if ((Object)(object)__instance.targetPlayer != (Object)null && num > 10f && shootTimer <= 0f)
+                             {
+                                 //maskedEnemy.running = true; //not needed once isRunning.Value is added?
+-                                isRunning.Value = true;
++                                SetNetworkFlag(isRunning, true);
+                             }
+                         }
+                         else if (!component.safetyOn && component.shellsLoaded > 0 && (Object)(object)__instance.targetPlayer == (Object)null)
+@@ -5294,7 +5313,7 @@ namespace LethalIntelligence.Patches
+             notGrabItems = true;
+             await Task.Delay(9000);
+             notGrabItems = false;
+-            dropItem.Value = false;
++            SetNetworkFlag(dropItem, false);
+         }
+ 
+         private void OldDropItem()
+@@ -5362,7 +5381,7 @@ namespace LethalIntelligence.Patches
+                 __instance.targetPlayer = targetPlayer;
+                 __instance.SwitchToBehaviourState(2);
+                 heldGrabbable = null;
+-                dropItem.Value = false;
++                SetNetworkFlag(dropItem, false);
+             }
+         }
+ 
+@@ -5416,11 +5435,11 @@ namespace LethalIntelligence.Patches
+             {
+                 if (closestGrabbableDistance.Value < 1.5f && !isHoldingObject)
+                 {
+-                    isCrouched.Value = true;
++                    SetNetworkFlag(isCrouched, true);
+                 }
+                 else
+                 {
+-                    isCrouched.Value = false;
++                    SetNetworkFlag(isCrouched, false);
+                 }
+                 if (closestGrabbableDistance.Value > 0.5f)
+                 {
+@@ -5609,11 +5628,11 @@ namespace LethalIntelligence.Patches
+                 {
+                     if (closestGrabbableDistance < 1.5f && !isHoldingObject)
+                     {
+-                        isCrouched.Value = true;
++                        SetNetworkFlag(isCrouched, true);
+                     }
+                     else
+                     {
+-                        isCrouched.Value = false;
++                        SetNetworkFlag(isCrouched, false);
+                     }
+                     if (closestGrabbableDistance > 0.5f)
+                     {
+@@ -5658,7 +5677,7 @@ namespace LethalIntelligence.Patches
+                 //not needed...
+                 /*if (closestGrabbableDistance < 1f && !isHoldingObject && ((NetworkBehaviour)this).IsHost)
+                 {
+-                    isCrouched.Value = true;
++                    SetNetworkFlag(isCrouched, true);
+                 }*/
+             }
+         }
+@@ -5700,11 +5719,11 @@ namespace LethalIntelligence.Patches
+             {
+                 if (closestGrabbableDistance.Value < 1.5f && !isHoldingObject)
+                 {
+-                    isCrouched.Value = true;
++                    SetNetworkFlag(isCrouched, true);
+                 }
+                 else
+                 {
+-                    isCrouched.Value = false;
++                    SetNetworkFlag(isCrouched, false);
+                 }
+                 if (closestGrabbableDistance.Value > 0.5f)
+                 {
+@@ -5750,7 +5769,7 @@ namespace LethalIntelligence.Patches
+             }
+             if (closestGrabbableDistance.Value < 1f && !isHoldingObject && ((NetworkBehaviour)this).IsHost)
+             {
+-                isCrouched.Value = true;
++                SetNetworkFlag(isCrouched, true);
+             }
+         } //new version, trying to revert to original
+ 
+@@ -5837,7 +5856,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (num2 < 4f && !isHoldingObject && maskedPersonality != Personality.Aggressive && ((NetworkBehaviour)this).IsHost)
+                 {
+-                    isCrouched.Value = true;
++                    SetNetworkFlag(isCrouched, true);
+                 }
+             }
+         }
+@@ -5851,7 +5870,7 @@ namespace LethalIntelligence.Patches
+             if (!(closestGrabbable is ShotgunItem) && isHoldingObject && !isDroppedShotgunAvailable)
+             {
+                 Plugin.mls.LogInfo((object)"Drop Item!");
+-                dropItem.Value = true;
++                SetNetworkFlag(dropItem, true);
+             }
+             bool shotgunFound = false;
+             foreach (GrabbableObject allitem in GlobalItemList.Instance.allitems)
+@@ -5904,7 +5923,7 @@ namespace LethalIntelligence.Patches
+                     else
+                     {
+                         //maskedEnemy.running = true; //not needed once isRunning.Value is added?
+-                        isRunning.Value = true;
++                        SetNetworkFlag(isRunning, true);
+                     }
+                 }
+             }
+@@ -5989,7 +6008,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (num < 4f && !isHoldingObject && maskedPersonality != Personality.Aggressive && GameNetworkManager.Instance.isHostingGame)
+                 {
+-                    isCrouched.Value = true;
++                    SetNetworkFlag(isCrouched, true);
+                 }
+             }
+         }
+@@ -6048,7 +6067,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (num < 3f && isHoldingObject && !(closestGrabbable is ShotgunItem))
+                 {
+-                    dropItem.Value = true;
++                    SetNetworkFlag(dropItem, true);
+                 }
+                 if (num > 0.5f && num < 3f)
+                 {
+@@ -6074,7 +6093,7 @@ namespace LethalIntelligence.Patches
+                 }
+                 if (num < 4f && !isHoldingObject && maskedPersonality != Personality.Aggressive && ((NetworkBehaviour)this).IsHost)
+                 {
+-                    isCrouched.Value = true;
++                    SetNetworkFlag(isCrouched, true);
+                 }
+             }
+         }
+@@ -6393,7 +6412,7 @@ namespace LethalIntelligence.Patches
+ 
+             foreach (WalkieTalkie walkie in GlobalItemList.Instance.allWalkieTalkies)
+             {
+-                if (walkie == heldGrabbable)
++                if (!walkie || walkie == heldGrabbable)
+                 {
+                     //current masked is holding this walkie.. so ignore.
+                     continue;
+@@ -6618,6 +6637,7 @@ namespace LethalIntelligence.Patches
+         private async void mirageDeactivateWalkieSpeaking(int delay)
+         {
+             await Task.Delay(delay + 1500);
++            if (!this || !creatureAnimator) return;
+             Plugin.mls.LogDebug("Masked Stopped Pressing Speaking Button!");
+             creatureAnimator.ResetTrigger("UseWalkie");
+             foreach (WalkieTalkie allWalkieTalky2 in GlobalItemList.Instance.allWalkieTalkies)
+@@ -6632,6 +6652,7 @@ namespace LethalIntelligence.Patches
+         private async void mirageTurnOffWalkie(int delay)
+         {
+             await Task.Delay(delay + 2000);
++            if (!this || !(heldGrabbable is WalkieTalkie)) return;
+             WalkieTalkie component = ((Component)heldGrabbable).GetComponent<WalkieTalkie>();
+             if (((GrabbableObject)component).isBeingUsed)
+             {
+@@ -6667,7 +6688,7 @@ namespace LethalIntelligence.Patches
+             for (int i = 0; i < entrancesTeleportArray.Length; i++)
+             {
+                 EntranceTeleport otherEntrance = entrancesTeleportArray[i];
+-                if (otherEntrance.entranceId == entrance.entranceId
++                if (otherEntrance && otherEntrance.entrancePoint && otherEntrance.entranceId == entrance.entranceId
+                     && otherEntrance.isEntranceToBuilding != entrance.isEntranceToBuilding)
+                 {
+                     Plugin.mls.LogDebug("SettingEntranceExitPointFor#=" + i + " | EID=" + entrance.entranceId + " | OID=" + otherEntrance.entranceId + " | IETB?=" + entrance.isEntranceToBuilding);
+diff --git a/Patches/MaskedPlayerEnemyPatches.cs b/Patches/MaskedPlayerEnemyPatches.cs
+index 709a517..c5c4e94 100644
+--- a/Patches/MaskedPlayerEnemyPatches.cs
++++ b/Patches/MaskedPlayerEnemyPatches.cs
+@@ -1,4 +1,4 @@
+-﻿using HarmonyLib;
++using HarmonyLib;
+ using UnityEngine;
+ 
+ namespace LethalIntelligence.Patches
+@@ -6,6 +6,22 @@ namespace LethalIntelligence.Patches
+     [HarmonyPatch(typeof(MaskedPlayerEnemy))]
+     internal class MaskedPlayerEnemyPatch
+     {
++        [HarmonyPrefix]
++        [HarmonyPatch("DoAIInterval")]
++        private static bool CrewInterval(MaskedPlayerEnemy __instance)
++        {
++            if (!__instance.TryGetComponent<MaskedAIRevamp>(out var brain) || !brain.CrewActive)
++                return true;
++            if (__instance.IsOwner && !__instance.inSpecialAnimation)
++                __instance.SyncPositionToClients();
++            return false;
++        }
++
++        [HarmonyPrefix]
++        [HarmonyPatch(typeof(PlayerAnimationEvents), "UnlockArmsFromCamera")]
++        private static bool SkipMaskedArmEvent(PlayerAnimationEvents __instance)
++            => !__instance.GetComponentInParent<MaskedAIRevamp>();
++
+         public static MaskedAIRevamp vd;
+ 
+         [HarmonyPrefix]
+@@ -97,7 +113,7 @@ namespace LethalIntelligence.Patches
+             __instance.serverPosition = navMeshPosition;
+             __instance.SetEnemyOutside(setOutside);
+             EntranceTeleport entranceTeleport = findEntranceScript(setOutside, null, pos);
+-            if (entranceTeleport.doorAudios != null && entranceTeleport.doorAudios.Length != 0)
++            if (entranceTeleport && entranceTeleport.doorAudios != null && entranceTeleport.doorAudios.Length != 0)
+             {
+                 //both sides of the entrance should be heard.
+                 if(!entranceTeleport.FindExitPoint())
