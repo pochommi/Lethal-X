@@ -2,12 +2,12 @@
 
 Лаунчер для Lethal Company v81 и общей сборки CelestiX v80. Бета для Windows x64.
 
-**[Скачать Lethal X](https://github.com/pochommi/Lethal-X/releases/latest/download/Lethal-X.exe)** · [Релизы и контрольная сумма](https://github.com/pochommi/Lethal-X/releases) · [Заявки команды](https://github.com/pochommi/Lethal-X/issues)
+**[Скачать установщик для Windows x64](https://github.com/pochommi/Lethal-X/releases/download/v0.3.2/Lethal-X-Setup.exe)** · [Портативная версия](https://github.com/pochommi/Lethal-X/releases/latest/download/Lethal-X.exe) · [Релизы и контрольная сумма](https://github.com/pochommi/Lethal-X/releases) · [Заявки команды](https://github.com/pochommi/Lethal-X/issues)
 
 ![CelestiX v80](launcher.png)
 
 1. Установите игру в Steam, откройте Steam и закройте игру. Оставьте около 6 ГБ свободного места для кеша, активной и предыдущей версий.
-2. Запустите Lethal-X.exe. Для интерфейса нужен [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Для установки CelestiX v80 нажмите «Скачать». Если путь не определился, выберите Lethal Company.exe через «Настройки» → «Lethal Company».
+2. Запустите Lethal-X-Setup.exe и следуйте подсказкам. Лаунчер появится в меню «Пуск». Если WebView2 отсутствует, установщик скачает его через интернет. При удалении через параметры Windows профили сохраняются. Для интерфейса нужен [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Для установки CelestiX v80 нажмите «Скачать». Если путь не определился, выберите Lethal Company.exe через «Настройки» → «Lethal Company».
 3. Дождитесь окончания установки, нажмите «Играть». Другой менеджер одновременно запускать не нужно. Mirage может записывать и воспроизводить голоса игроков. Предупредите участников до игры.
 
 EXE подписан локальным самоподписанным сертификатом CelestiX. У него нет публичного доверия Windows, возможны предупреждения. Не добавляйте сертификат в доверенные корни. Сверяйте SHA-256 со значением в релизе. Моды выполняют код на вашем компьютере. Подпись манифеста подтверждает источник списка файлов, не гарантирует безопасность модов.
@@ -50,4 +50,3 @@ CelestiX v80 содержит 80 закреплённых пакетов. Кли
 ## LethalIntelligenceExperimental FIXED
 
 Изменённая версия [VirusTLNR/LethalIntelligence](https://github.com/VirusTLNR/LethalIntelligence) 0.4.9. Лицензия MIT и патч CelestiX.patch относятся к этому моду. Базовый коммит 484d2dd6d66017db2b5f8b59951e85355f25a809. Для сборки примените git apply CelestiX.patch и выполните dotnet build -c Release. Имя DLL и идентификатор плагина сохранены. Устанавливайте только одну версию. В CelestiX v80 исправление уже встроено.
-
