@@ -66,3 +66,11 @@ CelestiX v80 содержит 80 закреплённых пакетов. Кли
 - [Backrooms Renewed 0.1.5](Rooms.cs) кэширует список ламп и обновляет их общей корутиной для каждой вспышки. Сетевой протокол и вероятности сохранены.
 
 В локальном профиле можно вернуться к обычной версии через библиотеку Thunderstore. Для пересборки каждый из трёх исходников компилируется отдельно в CelestiX.HSR.dll, CelestiX.Emotes.dll или CelestiX.Rooms.dll с библиотеками игры, BepInEx 5, Harmony и Mono.Cecil. Для Rooms также нужна LC-Backrooms-Renewed.dll.
+
+### Ревизия 8 и Lethal X 0.4.1
+
+Обновляйте всю команду между сессиями. Владелец и друзья должны перезапустить 0.4.0 после установки. Версия 0.4.1 проверяет подписанные обновления каждые 10 минут, а выбранную общую сборку каждые две минуты при закрытой игре. Для совместных конфигов используйте версию владельца. Служебный OutputPath MonkeyInjectionLibrary остаётся локальным.
+
+Включены LazyLanding 1.0.2 и VeryLateCompany 0.1.9. Позднее подключение экспериментальное, возможны проблемы со светом в комплексе. VoiceWatch повторяет запуск захвата после ошибки Dissonance, сохраняя mute и настройки Mirage. Игроки должны знать о записи речи и сами разрешить её в Mirage. Голоса не входят в пакет.
+
+Для исходников ИИ после CelestiX.patch замените Patches/CrewBehaviour.cs, добавьте Patches/CrewMotion.cs и в LateUpdate файла Patches/MaskedAIRevamp.cs замените строку «if (CrewActive) return;» на «if (CrewActive) { CrewMotion(); return; }». VoiceWatch.cs собирается отдельно с библиотеками игры, BepInEx, Harmony и DissonanceVoip.
