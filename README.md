@@ -2,7 +2,7 @@
 
 Лаунчер для Lethal Company v81 и общей сборки CelestiX v80. Бета для Windows x64.
 
-**[Скачать установщик для Windows x64](https://github.com/pochommi/Lethal-X/releases/download/v0.3.2/Lethal-X-Setup.exe)** · [Портативная версия](https://github.com/pochommi/Lethal-X/releases/latest/download/Lethal-X.exe) · [Релизы и контрольная сумма](https://github.com/pochommi/Lethal-X/releases) · [Заявки команды](https://github.com/pochommi/Lethal-X/issues)
+**[Скачать установщик для Windows x64](https://github.com/pochommi/Lethal-X/releases/download/v0.3.2/Lethal-X-Setup.exe?download=1)** · [Портативная версия](https://github.com/pochommi/Lethal-X/releases/latest/download/Lethal-X.exe) · [Релизы и контрольная сумма](https://github.com/pochommi/Lethal-X/releases) · [Заявки команды](https://github.com/pochommi/Lethal-X/issues)
 
 ![CelestiX v80](launcher.png)
 
