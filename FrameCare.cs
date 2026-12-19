@@ -8,7 +8,7 @@ using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.0.0")]
+[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.1.0")]
 [DefaultExecutionOrder(31000)]
 public sealed class FrameCare: BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.framecare");
@@ -48,7 +48,50 @@ public sealed class FrameCare: BaseUnityPlugin {
   }
   return il;
  }
- void Start(){
+ static FrameCare instance;
+ static int Ms()=> (int)(Time.realtimeSinceStartup*1000);
+ readonly System.Text.StringBuilder stalls=new System.Text.StringBuilder(512);
+ int last,begin,frames,peak,collections;string phase="orbit",slowest="-";int cost;
+ static void Enter(System.Reflection.MethodBase __originalMethod,out int __state){
+ __state=Ms();var s=instance;if(!s)return;
+ string n=__originalMethod.Name;
+ switch(n){
+ case "StartGame":s.phase="load";break;
+ case "GenerateNewFloor":s.phase="dungeon";break;
+ case "FinishGeneratingLevel":s.phase="spawn";break;
+ case "openingDoorsSequence":s.phase="descent";break;
+ case "OnShipLandedMiscEvents":s.phase="landed";break;
+ case "ShipLeave":s.phase="return";break;
+ case "ShipHasLeft":s.phase="orbit";break;
+ default:return;
+ }
+ s.Logger.LogInfo("LXMARK "+__state+" "+s.phase);
+ }
+ static void Done(System.Reflection.MethodBase __originalMethod,int __state){
+ var s=instance;int d=Ms()-__state;if(s&&d>s.cost){s.cost=d;s.slowest=__originalMethod.Name;}
+ }
+ void Measure(string area){
+ int at=Ms();int gc=GC.CollectionCount(0);
+ if(last==0){begin=last=at;collections=gc;return;}
+ int delta=at-last;last=at;frames++;peak=Math.Max(peak,delta);
+ if(delta>=50)stalls.Append(at).Append(':').Append(delta).Append(':').Append(gc-collections).Append(':').Append(slowest).Append(':').Append(cost).Append(':').Append(phase).Append(',');
+ collections=gc;slowest="-";cost=0;
+ if(at-begin>=1000)Emit(area);
+ }
+ void Emit(string area){
+ if(frames==0||last<=begin)return;
+ Logger.LogInfo("LXFRAME "+last+" "+(last-begin)+" "+frames+" "+peak+" "+area+" "+phase+" "+UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576+" "+stalls);
+ frames=peak=0;begin=last;stalls.Length=0;
+ }
+ void Instrument(){
+ instance=this;
+ foreach(var method in new[]{"StartOfRound:StartGame","StartOfRound:openingDoorsSequence","StartOfRound:OnShipLandedMiscEvents","StartOfRound:ShipLeave","StartOfRound:ShipHasLeft","RoundManager:GenerateNewFloor","RoundManager:FinishGeneratingLevel","RoundManager:SpawnScrapInLevel","RoundManager:SpawnMapObjects","RoundManager:SpawnSyncedProps","RoundManager:GeneratedFloorPostProcessing","RoundManager:SpawnOutsideHazards","LazyLanding+Runner:RunJobs"}){
+ try{var m=AccessTools.Method(method);if(m!=null)hooks.Patch(m,new HarmonyMethod(typeof(FrameCare),nameof(Enter)),new HarmonyMethod(typeof(FrameCare),nameof(Done)));}
+ catch(Exception e){Logger.LogWarning(method+" "+e.Message);}
+ }
+ }
+
+ void Start(){Instrument();
   foreach(var a in AppDomain.CurrentDomain.GetAssemblies()){
    if(a.IsDynamic||a.GetName().Name!="LC-Backrooms-Renewed"||a.ManifestModule.ModuleVersionId.ToString()!="5e23b726-f2cc-4177-b736-79460c71e521")continue;
    try{
@@ -85,7 +128,7 @@ public sealed class FrameCare: BaseUnityPlugin {
    cam.enabled=false;m.paused=true;
   }
   string z=pl.isPlayerDead?"spectator":pl.isInsideFactory?"facility":pl.isInHangarShipRoom?"ship":"outside";
-  if(z!=zone){zone=z;sum=0;slow=count=0;foreach(var m in monitors)m.frames=0;return;}
+  Measure(z);if(z!=zone){zone=z;sum=0;slow=count=0;foreach(var m in monitors)m.frames=0;return;}
   float dt=Time.unscaledDeltaTime;if(dt<=0)return;
   sum+=dt;samples[count++]=dt*1000;if(dt>.05f)slow++;
   if(sum<30&&count<samples.Length)return;
@@ -97,6 +140,7 @@ public sealed class FrameCare: BaseUnityPlugin {
  }
  void Resume(){foreach(var m in monitors)if(m.paused){if(m.cam)m.cam.enabled=true;m.paused=false;}}
  IEnumerator Restore(){var end=new WaitForEndOfFrame();while(true){yield return end;Resume();}}
- void OnDisable(){Resume();}
+ void OnDisable(){Emit(zone);last=0;Resume();}
  void OnDestroy(){RenderPipelineManager.beginCameraRendering-=Rendered;Resume();hooks.UnpatchSelf();}
 }
+
