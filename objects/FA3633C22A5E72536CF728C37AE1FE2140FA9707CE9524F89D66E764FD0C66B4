@@ -1,0 +1,493 @@
+[1. Masked held item configuration]
+
+## Percent chance for a masked enemy to spawn with an item. This is automatically disabled when LethalIntelligence is installed to allow it to control held items instead.
+# Setting type: Int32
+# Default value: 80
+# Acceptable value range: From 0 to 100
+Chance to spawn with item = 80
+
+## When a masked enemy spawns with an item, this config is the percent chance for the item to be a store item. When it fails the roll, it becomes a scrap item instead (using the current round's scrap weights).
+# Setting type: Int32
+# Default value: 50
+# Acceptable value range: From 0 to 100
+Chance to roll as store item = 50
+
+## Percent chance for a masked enemy to drop its held item on death (if it's a store item).
+# Setting type: Int32
+# Default value: 0
+# Acceptable value range: From 0 to 100
+Chance to drop held store item on death = 0
+
+## Percent chance for a masked enemy to drop its held item on death (if it's a scrap item).
+# Setting type: Int32
+# Default value: 100
+# Acceptable value range: From 0 to 100
+Chance to drop held scrap item on death = 100
+
+## Percent chance for flashlights to emit light while being held by a masked enemy.
+# Setting type: Int32
+# Default value: 50
+# Acceptable value range: From 0 to 100
+Chance for flashlights to emit light = 50
+
+## Value multiplier to use on scrap items that drop from masked enemies.
+# Setting type: Double
+# Default value: 1
+Scrap value multiplier = 1
+
+[2. Store Item Weights]
+
+# Setting type: Int32
+# Default value: 3
+Walkie-talkie = 3
+
+# Setting type: Int32
+# Default value: 0
+Flashlight = 0
+
+# Setting type: Int32
+# Default value: 15
+Shovel = 15
+
+# Setting type: Int32
+# Default value: 0
+Lockpicker = 0
+
+# Setting type: Int32
+# Default value: 10
+Pro-flashlight = 10
+
+# Setting type: Int32
+# Default value: 1
+Stun grenade = 1
+
+# Setting type: Int32
+# Default value: 0
+Boombox = 0
+
+# Setting type: Int32
+# Default value: 0
+TZP-Inhalant = 0
+
+# Setting type: Int32
+# Default value: 0
+Zap gun = 0
+
+# Setting type: Int32
+# Default value: 0
+Jetpack = 0
+
+# Setting type: Int32
+# Default value: 1
+Extension ladder = 1
+
+# Setting type: Int32
+# Default value: 0
+Radar-booster = 0
+
+# Setting type: Int32
+# Default value: 1
+Spray paint = 1
+
+# Setting type: Int32
+# Default value: 0
+Weed killer = 0
+
+# Setting type: Int32
+# Default value: 0
+Belt bag = 0
+
+# Setting type: Int32
+# Default value: 0
+Strange Device = 0
+
+[3. Scrap Item Blacklist (Enable to prevent masked from holding these items)]
+
+# Setting type: Boolean
+# Default value: true
+Apparatus = true
+
+# Setting type: Boolean
+# Default value: false
+Magic 7 ball = false
+
+# Setting type: Boolean
+# Default value: false
+Airhorn = false
+
+# Setting type: Boolean
+# Default value: false
+Bell = false
+
+# Setting type: Boolean
+# Default value: false
+Big bolt = false
+
+# Setting type: Boolean
+# Default value: false
+Bottles = false
+
+# Setting type: Boolean
+# Default value: false
+Brush = false
+
+# Setting type: Boolean
+# Default value: false
+Candy = false
+
+# Setting type: Boolean
+# Default value: false
+Cash register = false
+
+# Setting type: Boolean
+# Default value: false
+Chemical jug = false
+
+# Setting type: Boolean
+# Default value: false
+Clown horn = false
+
+# Setting type: Boolean
+# Default value: false
+Large axle = false
+
+# Setting type: Boolean
+# Default value: false
+Teeth = false
+
+# Setting type: Boolean
+# Default value: false
+Dust pan = false
+
+# Setting type: Boolean
+# Default value: false
+Egg beater = false
+
+# Setting type: Boolean
+# Default value: false
+V-type engine = false
+
+# Setting type: Boolean
+# Default value: false
+Golden cup = false
+
+# Setting type: Boolean
+# Default value: false
+Fancy lamp = false
+
+# Setting type: Boolean
+# Default value: false
+Painting = false
+
+# Setting type: Boolean
+# Default value: false
+Plastic fish = false
+
+# Setting type: Boolean
+# Default value: false
+Laser pointer = false
+
+# Setting type: Boolean
+# Default value: false
+Gold bar = false
+
+# Setting type: Boolean
+# Default value: false
+Hairdryer = false
+
+# Setting type: Boolean
+# Default value: false
+Magnifying glass = false
+
+# Setting type: Boolean
+# Default value: false
+Metal sheet = false
+
+# Setting type: Boolean
+# Default value: false
+Cookie pan = false
+
+# Setting type: Boolean
+# Default value: false
+Mug = false
+
+# Setting type: Boolean
+# Default value: false
+Perfume bottle = false
+
+# Setting type: Boolean
+# Default value: false
+Old phone = false
+
+# Setting type: Boolean
+# Default value: false
+Jar of pickles = false
+
+# Setting type: Boolean
+# Default value: false
+Pill bottle = false
+
+# Setting type: Boolean
+# Default value: false
+Remote = false
+
+# Setting type: Boolean
+# Default value: false
+Ring = false
+
+# Setting type: Boolean
+# Default value: false
+Toy robot = false
+
+# Setting type: Boolean
+# Default value: false
+Rubber Ducky = false
+
+# Setting type: Boolean
+# Default value: false
+Red soda = false
+
+# Setting type: Boolean
+# Default value: false
+Steering wheel = false
+
+# Setting type: Boolean
+# Default value: false
+Stop sign = false
+
+# Setting type: Boolean
+# Default value: false
+Tea kettle = false
+
+# Setting type: Boolean
+# Default value: false
+Toothpaste = false
+
+# Setting type: Boolean
+# Default value: false
+Toy cube = false
+
+# Setting type: Boolean
+# Default value: false
+Hive = false
+
+# Setting type: Boolean
+# Default value: false
+Yield sign = false
+
+# Setting type: Boolean
+# Default value: false
+Shotgun = false
+
+# Setting type: Boolean
+# Default value: false
+Homemade flashbang = false
+
+# Setting type: Boolean
+# Default value: false
+Gift = false
+
+# Setting type: Boolean
+# Default value: false
+Flask = false
+
+# Setting type: Boolean
+# Default value: false
+Tragedy = false
+
+# Setting type: Boolean
+# Default value: false
+Comedy = false
+
+# Setting type: Boolean
+# Default value: false
+Whoopie cushion = false
+
+# Setting type: Boolean
+# Default value: false
+Kitchen knife = false
+
+# Setting type: Boolean
+# Default value: false
+Easter egg = false
+
+# Setting type: Boolean
+# Default value: false
+Soccer ball = false
+
+# Setting type: Boolean
+# Default value: false
+Control pad = false
+
+# Setting type: Boolean
+# Default value: false
+Garbage lid = false
+
+# Setting type: Boolean
+# Default value: false
+Plastic cup = false
+
+# Setting type: Boolean
+# Default value: false
+Toilet paper = false
+
+# Setting type: Boolean
+# Default value: false
+Clock = false
+
+# Setting type: Boolean
+# Default value: false
+Toy train = false
+
+# Setting type: Boolean
+# Default value: false
+Zed Dog = false
+
+# Setting type: Boolean
+# Default value: false
+Egg = false
+
+# Setting type: Boolean
+# Default value: false
+Hand = false
+
+# Setting type: Boolean
+# Default value: false
+Bone = false
+
+# Setting type: Boolean
+# Default value: false
+Ribcage = false
+
+# Setting type: Boolean
+# Default value: false
+Ear = false
+
+# Setting type: Boolean
+# Default value: false
+Foot = false
+
+# Setting type: Boolean
+# Default value: false
+Knee = false
+
+# Setting type: Boolean
+# Default value: false
+Heart = false
+
+# Setting type: Boolean
+# Default value: false
+Tongue = false
+
+# Setting type: Boolean
+# Default value: false
+Spooky shotgun = false
+
+# Setting type: Boolean
+# Default value: false
+Strange Device = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Hoarder Bug = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Bunker Spider = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Thumper = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Snare Flea = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Nutcracker = false
+
+# Setting type: Boolean
+# Default value: false
+Bracken Remains = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Baboon Hawk = false
+
+# Setting type: Boolean
+# Default value: false
+Eyeless Dog Teeth = false
+
+# Setting type: Boolean
+# Default value: false
+Coil-Head Core = false
+
+# Setting type: Boolean
+# Default value: false
+Vials of Ectoplasm = false
+
+# Setting type: Boolean
+# Default value: false
+Forest Keeper Sapling = false
+
+# Setting type: Boolean
+# Default value: false
+Jester Box = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Hygrodere = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Spore Lizard = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Manticoil = false
+
+# Setting type: Boolean
+# Default value: false
+Old Bird Core = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Tulip Snake = false
+
+# Setting type: Boolean
+# Default value: false
+Clay Surgeon Scissors = false
+
+# Setting type: Boolean
+# Default value: false
+Kidnapper Fox Tail = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Maneater = false
+
+# Setting type: Boolean
+# Default value: false
+Dead Backwater Gunkfish = false
+
+# Setting type: Boolean
+# Default value: false
+Cadaver Flower = false
+
+# Setting type: Boolean
+# Default value: false
+Feiopar Head = false
+
+# Setting type: Boolean
+# Default value: false
+Common Enemy Remains = false
+
+# Setting type: Boolean
+# Default value: false
+Rare Enemy Remains = false
+
+# Setting type: Boolean
+# Default value: false
+UltraRare Enemy Remains = false
+
