@@ -1,0 +1,95 @@
+{
+  // Rename or copy this file to 'starmap_custom.json' in this folder to customize the Star Map!
+  // Moon mods can also ship '<modname>.starmap.json' anywhere inside BepInEx/plugins/.
+  // Tip: type 'starmap export' to dump all your installed moons, edit, and type 'starmap reload' live!
+
+  // Custom sectors/groups (used automatically in Grouping = Auto or Custom). Each group is a solar system on the map.
+  // A group can also be one of the map's own sectors, by its title ("TIER 1", "GAS GIANT: BIG GRIN", "FREE", ...).
+  //   order        : sort order of the group
+  //   color        : the group's colour (labels, orbits)
+  //   system       : groups with the same system name share one star
+  //   systemLabel  : optional display title for the shared system in the top sector bar
+  //   starColor    : the star's colour (generated stars; the lore White Dwarf keeps its own)
+  //   starSize     : multiplier on the star's usual size (0.3 to 3)
+  //   starLabel    : a name shown above the star once zoomed in
+  //   starStyle    : "star", "whitedwarf", "blackhole", "pulsar"
+  //   speed        : how fast everything in the system turns (1 = normal, 0 = still, negative = retrograde)
+  //   belts        : asteroid belts (0 to 4; leave out for automatic)
+  //   extraPlanets : decorative planets (0 to 8; leave out for the ExtraPlanets setting)
+  "groups": {
+    "STARTER SECTOR": { "order": 0, "color": "#72F09E", "starColor": "#FFE9A8", "starLabel": "Thistle" },
+    "FRONTIER SECTOR": { "order": 1, "color": "#59D9F2", "belts": 2, "extraPlanets": 1 },
+    "ICE RIM": { "order": 2, "color": "#9EE8FF", "system": "FRONTIER", "systemLabel": "OUTER FRONTIER", "speed": 0.5 }
+  },
+
+  // Custom dashed connections between moons (each entry can be a pair [A, B] or a chain [A, B, C...])
+  // Or an object: { "from": "Gordion", "to": "Titan", "color": "#88EEFF" }
+  "connections": [
+    ["Gordion", "Vow"],
+    ["Assurance", "Experimentation", "Vow"],
+    ["Rend", "Dine", "Titan"]
+  ],
+
+  // Decorative celestial bodies (non-routable gas giants, stars, host planets that moons can orbit).
+  // Every planet/body gets its own dedicated orbital ring around its star by default!
+  // A body that no moon orbits, with a group, is a FAKE MOON in that group's system.
+  //   lane          : explicit orbital lane around star/host (1 = innermost, 2 = next, etc.)
+  //   phase         : starting orbital angle in degrees (0..360)
+  //   orbitDistance : multiplier on orbital radius from host (0.25..4.0, default 1.0)
+  //   hideOrbit     : true to hide this body's orbit ring
+  //   speed         : how fast it goes round (1 = normal, 0 = still, negative = retrograde)
+  //   label         : display title above the planet (e.g. "GAS GIANT: BIG GRIN")
+  //   subtitle      : optional lore note shown in the close-up telemetry card when inspecting this planet
+  //   group         : sector/group name this body belongs to
+  //   x, y          : optional fixed position (-1..+1); omit to use animated solar-system lanes
+  //   size          : scale multiplier relative to base moon size (default 2.2)
+  //   style         : "gas", "whitedwarf", "star", "blackhole", "pulsar", "banded", "cratered", "continents", "ice", "volcanic", "ocean", "desert", "toxic", "station", "company"
+  //   color, colorDark, accent, ring, ringColor, ringTilt, orbitColor, iconFile, hidden
+  "bodies": {
+    "Big Grin": {
+      "label": "GAS GIANT: BIG GRIN",
+      "subtitle": "Colossal amber gas giant of the inner Thistle Nebula.",
+      "group": "BIG GRIN",
+      "lane": 2,
+      "phase": 45,
+      "size": 2.4,
+      "style": "gas",
+      "color": "#E38C3B",
+      "colorDark": "#7A3A12",
+      "accent": "#FFD68A",
+      "ring": true,
+      "ringColor": "#F2B86B",
+      "ringTilt": 0.28,
+      "orbitColor": "#EBA252"
+    },
+    "Pebble": { "group": "BIG GRIN", "orbit": "Big Grin", "size": 0.5, "style": "cratered", "color": "#B08060", "speed": 1.5 },
+    "Kepler Rock": { "group": "STARTER SECTOR", "label": "KEPLER ROCK", "size": 0.7, "style": "ice", "ring": true }
+  },
+
+  // Per-moon overrides (all fields optional!):
+  //   group             : custom sector name
+  //   orbit             : name of a celestial body (or another moon) to orbit
+  //   lane              : orbital lane around host (moons on the same host & lane share a ring!)
+  //   phase             : starting orbital angle in degrees (0..360)
+  //   orbitDistance     : multiplier on orbital distance from host (0.25..4.0)
+  //   hideOrbit         : true to hide this moon's orbit line
+  //   orbitColor        : custom hex color for this moon's orbit line
+  //   sameBodyAs        : draw this moon as a selectable landing site on another moon's sphere (e.g. "Cosmocos")
+  //   hiddenUntilRouted : true to keep invisible on the Star Map until routed to (remembered per save!)
+  //   subtitle          : optional lore tagline in close-up telemetry card
+  //   x, y              : fixed position inside map viewport (-1..+1)
+  //   size              : planet size multiplier (0.35..3.0, default 1.0)
+  //   speed             : orbit speed multiplier (0 = still, negative = retrograde)
+  //   selling           : true if this moon buys scrap like The Company / Galetry
+  //   style             : "banded", "cratered", "continents", "ice", "volcanic", "ocean", "desert", "toxic", "station", "gas", "company", "whitedwarf", "star", "blackhole", "pulsar"
+  //   color, colorDark, accent, ring, ringColor, ringTilt, iconFile
+  "moons": {
+    "Gordion": { "style": "company", "size": 1.1 },
+    "Experimentation": { "group": "BIG GRIN", "orbit": "Big Grin", "lane": 1, "phase": 120, "size": 1.0, "color": "#B89A55", "style": "desert" },
+    "Assurance": { "group": "BIG GRIN", "orbit": "Big Grin", "lane": 1, "phase": 280, "size": 0.95, "color": "#C95A3A", "style": "cratered" },
+    "Offense": { "group": "BIG GRIN", "orbit": "Big Grin", "lane": 2, "orbitDistance": 1.15, "size": 0.78, "speed": -1.4 },
+    "Embrion": { "hiddenUntilRouted": true, "hideOrbit": true },
+    "Artifice": { "hiddenUntilRouted": true, "style": "station" },
+    "Titan": { "group": "ICE RIM", "size": 1.25, "ring": true, "ringColor": "#9EE8FF", "ringTilt": -0.26 }
+  }
+}

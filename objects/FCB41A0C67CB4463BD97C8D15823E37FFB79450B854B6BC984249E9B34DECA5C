@@ -1,0 +1,10 @@
+## Settings file was created by plugin CelestiX ParallelCore v0.2.0
+## Plugin GUID: celestix.parallelcore
+
+[Rooms]
+
+## Room lighting and static meshes. 0 disables visibility filtering.
+# Setting type: Single
+# Default value: 64
+DrawDistance = 64
+

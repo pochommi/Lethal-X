@@ -1,0 +1,55 @@
+## Settings file was created by plugin BaconMemory v1.1.0
+## Plugin GUID: baconmemory
+
+[Menu]
+
+## Shows in the main menu how far along the copies are while they're made, and otherwise for a few seconds what BaconMemory does and how much RAM it saves on sounds right now.
+# Setting type: Boolean
+# Default value: true
+Show the main menu card = true
+
+[Shaders]
+
+## Unity unpacks every variant of a shader when it loads, even the ones the game never draws, and mods' shaders hold thousands. With this on, a mod's shader keeps at most two chunks of its variants unpacked at once, and unpacks another when the game needs a variant in it. That saved about 600 MB at the main menu in The Company Adventures. Unpacking a chunk takes a moment, so a variant the game hasn't drawn yet can take a moment longer. The game's own shaders load before BaconMemory and stay as they are. Takes effect the next time the game starts.
+# Setting type: Boolean
+# Default value: true
+Unpack shaders as needed = true
+
+[Sounds]
+
+## Sounds of sound packs for SoundAPI, such as LethalResonance, stream from their files while they play instead of being unpacked into RAM when the game starts. Saves about 400 MB with LethalResonance and halves its loading time. Takes effect the next time the game starts.
+# Setting type: Boolean
+# Default value: true
+Stream long SoundAPI sounds = true
+
+## Long sounds inside mods' asset bundles, such as Wesley's moons and interiors, stay compressed in RAM and are unpacked bit by bit while they play, instead of being unpacked whole the first time they play and kept. Mod files are never changed: a bundle with sounds to change gets a copy in BepInEx\cache\BaconMemory, made in the background once the main menu is up (at full speed in the menu, slowly while you play, never during a round), and the copy loads instead: right away for moons, and after a game restart for the rest. The main menu card shows the progress. Bundles a mod loads with a CRC check are left alone. Changing it makes the copies again at the next start; with the next setting off too, it deletes them.
+# Setting type: Boolean
+# Default value: true
+Keep long mod sounds compressed = true
+
+## Short sounds in mods' long-lived asset bundles (such as Wesley's moons, interiors, weathers and upgrades) load the first time they play instead of when the game starts, so sounds of moons and interiors you haven't visited stay out of RAM. Each one starts 10 to 30 ms late the first time it plays. Bundles that a mod unloads early are detected automatically and left untouched. Uses the same copies as the setting above. Changing it makes the copies again at the next start.
+# Setting type: Boolean
+# Default value: true
+Load short mod sounds when they first play = true
+
+## The game's own sounds load with the scenes that use them and are unpacked into RAM, and the game's files must stay as they are, so they can't get copies. With this on, each time a scene loads, BaconMemory frees the unpacked data of the game's sounds that a SoundAPI pack, such as LethalResonance, always replaces, and of its short sounds. Unity loads a freed sound back the first time it plays, which holds the game for about 1 to 4 ms for a short sound. Long sounds that no pack replaces stay as they are. Takes effect the next time the game starts.
+# Setting type: Boolean
+# Default value: true
+Free vanilla sounds until they play = true
+
+## When the ship leaves a moon and returns to orbit, frees the unpacked data of vanilla and lazy-loaded short mod sounds that played during the round (and are no longer playing), so sound RAM returns to baseline between moons with zero in-round stutter.
+# Setting type: Boolean
+# Default value: true
+Reclaim played sounds between rounds = true
+
+## Sounds at least this long are streamed or kept compressed. Shorter ones are unpacked, so they cost no CPU while they play. Changing it makes the copies again at the next start.
+# Setting type: Int32
+# Default value: 10
+# Acceptable value range: From 3 to 600
+Shortest long sound (seconds) = 10
+
+## File names of asset bundles whose sounds stay as they are, separated by commas. For a mod that reads its long sounds' samples, which compressed sounds don't allow. Takes effect the next time the game starts.
+# Setting type: String
+# Default value: 
+Bundles to leave alone = 
+

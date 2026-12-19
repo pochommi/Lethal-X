@@ -1,0 +1,349 @@
+## Settings file was created by plugin DreadAmbience v1.11.0
+## Plugin GUID: pogo.DreadAmbience
+
+[Drone]
+
+## Low droning rumble that swells as danger gets closer.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+# Setting type: Single
+# Default value: 0.7
+# Acceptable value range: From 0 to 1,5
+Volume = 0.7
+
+## Faint background drone inside the facility even when nothing is near (0 = off, silence is scarier).
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 1
+FacilityBaseDread = 0
+
+[Events]
+
+## Someone on the other side of a door next to you tries the handle.
+# Setting type: Boolean
+# Default value: true
+HandleRattle = true
+
+## Nails dragged down the actual wall beside you.
+# Setting type: Boolean
+# Default value: true
+WallScratch = true
+
+## Something heavy dragged across the floor in the next room.
+# Setting type: Boolean
+# Default value: true
+Dragging = true
+
+## Footsteps sprinting at you down a long corridor, stopping just out of sight.
+# Setting type: Boolean
+# Default value: true
+Runner = true
+
+## A light near you buzzes, flickers and pops, and stays dark for a while (your screen only).
+# Setting type: Boolean
+# Default value: true
+LightBulb = true
+
+## A steam pipe bursts near you.
+# Setting type: Boolean
+# Default value: true
+SteamPipe = true
+
+## A whispered voice calls you from far down the hall ('over here', 'follow me'...).
+# Setting type: Boolean
+# Default value: true
+CallOut = true
+
+## Outside in the evening and at night: something moving through the brush near you, a whisper from the treeline.
+# Setting type: Boolean
+# Default value: true
+OutsideEvents = true
+
+## Shortest wait (seconds) between outside events.
+# Setting type: Single
+# Default value: 90
+OutsideMinInterval = 90
+
+## Longest wait (seconds) between outside events.
+# Setting type: Single
+# Default value: 210
+OutsideMaxInterval = 210
+
+## In the ship at night, footsteps sometimes walk slowly around the outside of the hull instead of knocking.
+# Setting type: Boolean
+# Default value: true
+ShipCircling = true
+
+[FacilityAmbience]
+
+## Random distant groans, knocks, thuds and hisses inside the facility while things are quiet.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+# Setting type: Single
+# Default value: 0.8
+# Acceptable value range: From 0 to 1,5
+Volume = 0.8
+
+## Shortest wait (seconds) between ambient sounds.
+# Setting type: Single
+# Default value: 60
+# Acceptable value range: From 5 to 600
+MinInterval = 60
+
+## Longest wait (seconds) between ambient sounds.
+# Setting type: Single
+# Default value: 150
+# Acceptable value range: From 5 to 600
+MaxInterval = 150
+
+[General]
+
+## Overall volume of everything this mod plays.
+# Setting type: Single
+# Default value: 0.5
+# Acceptable value range: From 0 to 1,5
+MasterVolume = 0.5
+
+## How close (meters) a monster has to be before the music starts reacting.
+# Setting type: Single
+# Default value: 30
+# Acceptable value range: From 5 to 80
+DetectionRange = 30
+
+## Comma-separated enemy names that never raise tension (harmless critters).
+# Setting type: String
+# Default value: Manticoil,Docile Locust Bees,Red Locust Bees
+IgnoredEnemies = Manticoil,Docile Locust Bees,Red Locust Bees
+
+## Log the current threat level every few seconds (for troubleshooting).
+# Setting type: Boolean
+# Default value: false
+DebugLogging = false
+
+## Monsters weaker than this (the game's own power rating, e.g. hoarding bug 1, bracken 3) only count when they are actively chasing you.
+# Setting type: Single
+# Default value: 1.5
+# Acceptable value range: From 0 to 5
+MinPowerLevel = 1.5
+
+## Ignore daytime wildlife (birds, bees, Biodiversity critters...) completely.
+# Setting type: Boolean
+# Default value: true
+IgnoreDaytimeCreatures = true
+
+[Haunting]
+
+## Footsteps on the same floor as you, a few metres behind, keeping your pace. When you stop, it takes one more step.
+# Setting type: Boolean
+# Default value: true
+Follower = true
+
+## Real doors near you creak, open and slam (sound only, the door doesn't actually move).
+# Setting type: Boolean
+# Default value: true
+Doors = true
+
+## Something crawls through the ceiling, right over your head.
+# Setting type: Boolean
+# Default value: true
+CeilingCrawl = true
+
+## A music box playing somewhere down the hall, sometimes winding down.
+# Setting type: Boolean
+# Default value: true
+MusicBox = true
+
+## If you carry a walkie-talkie that's switched on, it sometimes picks up a garbled call from 'a crewmate'.
+# Setting type: Boolean
+# Default value: true
+Radio = true
+
+## A jumpscare where all sound suddenly drops to near silence for a few seconds, then something whispers at your ear.
+# Setting type: Boolean
+# Default value: true
+Hush = true
+
+## In the evening, something sometimes knocks on the closed ship door while you're inside.
+# Setting type: Boolean
+# Default value: true
+ShipKnocks = true
+
+## Shortest wait (seconds) between knocks.
+# Setting type: Single
+# Default value: 240
+ShipKnockMinInterval = 240
+
+## Longest wait (seconds) between knocks.
+# Setting type: Single
+# Default value: 540
+ShipKnockMaxInterval = 540
+
+## The more insane your character gets (alone, in the dark), the more often fake-outs happen, down to half the wait.
+# Setting type: Boolean
+# Default value: true
+InsanityScaling = true
+
+[Heartbeat]
+
+## Heartbeat that speeds up with the threat level.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+# Setting type: Single
+# Default value: 0.7
+# Acceptable value range: From 0 to 1,5
+Volume = 0.7
+
+[Interior]
+
+## Which interior sound set to use: auto (detect each round), facility, manor or mineshaft.
+# Setting type: String
+# Default value: auto
+SoundTheme = auto
+
+## If the interior's name contains any of these, it gets the old-house (manor) sounds. The log says each round which interior was found.
+# Setting type: String
+# Default value: manor,mansion,castle,house,hotel,asylum,school,church,cabin,chateau,estate
+ManorKeywords = manor,mansion,castle,house,hotel,asylum,school,church,cabin,chateau,estate
+
+## If the interior's name contains any of these, it gets the mineshaft sounds.
+# Setting type: String
+# Default value: mine,cave,cavern,tunnel,grotto,catacomb
+MineshaftKeywords = mine,cave,cavern,tunnel,grotto,catacomb
+
+[Scares]
+
+## Fake-outs (footsteps behind you, breathing, whispers) and rare jumpscares. Only you experience them.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Volume of scare sounds (multiplied by MasterVolume, so 1.6 x 0.5 = 0.8).
+# Setting type: Single
+# Default value: 1.6
+# Acceptable value range: From 0 to 2
+Volume = 1.6
+
+## Shortest wait (seconds) between fake-outs while inside and nothing is around.
+# Setting type: Single
+# Default value: 150
+# Acceptable value range: From 20 to 1800
+UneaseMinInterval = 150
+
+## Longest wait (seconds) between fake-outs.
+# Setting type: Single
+# Default value: 330
+# Acceptable value range: From 20 to 1800
+UneaseMaxInterval = 330
+
+## Shortest wait (seconds) between jumpscares.
+# Setting type: Single
+# Default value: 360
+# Acceptable value range: From 30 to 3600
+JumpscareMinInterval = 360
+
+## Longest wait (seconds) between jumpscares.
+# Setting type: Single
+# Default value: 780
+# Acceptable value range: From 30 to 3600
+JumpscareMaxInterval = 780
+
+## Jumpscares flicker and cut the lights near you, including your flashlight (only on your screen).
+# Setting type: Boolean
+# Default value: true
+FlickerLights = true
+
+## A low swell when a dangerous monster is close behind you and you haven't spotted it.
+# Setting type: Boolean
+# Default value: true
+BehindYouCue = true
+
+[Situations]
+
+## Standing at a closed door makes it more likely something knocks, tries the handle, breathes or walks away on the other side.
+# Setting type: Boolean
+# Default value: true
+ClosedDoors = true
+
+## Looking through a doorway into an unlit room makes it more likely something whispers, crosses the room or comes toward you in there.
+# Setting type: Boolean
+# Default value: true
+DarkDoorways = true
+
+## Walking through a burst steam valve makes it more likely something passes or breathes right next to you.
+# Setting type: Boolean
+# Default value: true
+SteamLeaks = true
+
+## In fog, dust clouds, storms or floods, the outside events start earlier in the day and come more often (and closer).
+# Setting type: Boolean
+# Default value: true
+LowVisibilityOutside = true
+
+## Multiplies the time between outside events while visibility is low (0.5 = twice as often).
+# Setting type: Single
+# Default value: 0.5
+LowVisibilityInterval = 0.5
+
+## How likely situations are to set something off (2 = twice as likely, 0 = never). Lingering in a spot raises it.
+# Setting type: Single
+# Default value: 1
+Chance = 1
+
+## Minimum seconds between situation events (the actual wait is between this and twice this). Each door, doorway and steam leak is only used once a round.
+# Setting type: Single
+# Default value: 75
+Cooldown = 75
+
+[Sting]
+
+## Sharp musical sting when a monster starts chasing you.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+# Setting type: Single
+# Default value: 0.7
+# Acceptable value range: From 0 to 1,5
+Volume = 0.7
+
+## Minimum seconds between stings.
+# Setting type: Single
+# Default value: 45
+# Acceptable value range: From 3 to 120
+Cooldown = 45
+
+[Tension]
+
+## Dark, low swell that fades in when a monster is very close or hunting you.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+# Setting type: Single
+# Default value: 0.55
+# Acceptable value range: From 0 to 1,5
+Volume = 0.55
+
+[Weather]
+
+## Weather events outside, at any time of day: static crackling and flashless lightning in storms, splashing footsteps in the rain, the ship's horn from the wrong direction and something pacing you in fog, wading in floods, coughing in dust clouds, the eclipse going quiet.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Minimum seconds between weather events.
+# Setting type: Single
+# Default value: 70
+MinInterval = 70
+
+## Maximum seconds between weather events.
+# Setting type: Single
+# Default value: 160
+MaxInterval = 160
+

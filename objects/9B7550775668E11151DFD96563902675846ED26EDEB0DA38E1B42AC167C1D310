@@ -1,0 +1,137 @@
+## Settings file was created by plugin BaconTerminal v1.6.0
+## Plugin GUID: baconterminal
+
+[StarMap]
+
+## Visual CRT Star Map preset in Settings: Off (text list), Classic (sector constellations by tier/progression), ByRisk (grouped by danger grade with chain routes), or ByMod (grouped by mod pack with hub routes). Switch live with 'starmap classic / risk / mod / off'.
+# Setting type: StarMapMode
+# Default value: Classic
+# Acceptable values: Off, Classic, ByRisk, ByMod
+Mode = ByMod
+
+## Optional grouping override: Auto (follows the Star map preset above), Price, Risk, Mod, or Custom (starmap_custom.json).
+# Setting type: StarMapGrouping
+# Default value: Auto
+# Acceptable values: Auto, Price, Risk, Mod, Custom
+Grouping = Mod
+
+## Lines between solar systems: Auto (follows the Star map preset: ByRisk chains them, ByMod links each to Gordion, Classic none), HubOnly (each system to Gordion), Chain (system to system by sector order), CustomOnly (only starmap_custom.json moon links), or None.
+# Setting type: StarMapConnections
+# Default value: Auto
+# Acceptable values: Auto, HubOnly, Chain, CustomOnly, None
+Connections = Auto
+
+## Show locked moons (from BaconCards or LethalLevelLoader) on the Star Map.
+# Setting type: Boolean
+# Default value: true
+ShowLockedMoons = true
+
+## Mask locked moon names as '??. ?????' until unlocked.
+# Setting type: Boolean
+# Default value: true
+HideLockedNames = true
+
+## Show every moon on the Star Map with its real name, including moons hidden or locked until you unlock them (Wesley's Moons campaign, BaconCards tiers, LethalMoonUnlocks). Only the map changes: routing to a locked moon still needs it unlocked.
+# Setting type: Boolean
+# Default value: false
+ShowAllMoons = false
+
+## Where 71 Gordion (the Company) sits on the Star Map: Orbit (goes round the first sector's star like the other moons), Box (its own space among the systems), or Hidden (left off the map; it stays in the selling moons card and routing to it works as always). In ByMod the other systems circle round Gordion's (or round Gordion itself with Box), with a line from Gordion to each.
+# Setting type: StarMapGordion
+# Default value: Orbit
+# Acceptable values: Orbit, Box, Hidden
+Gordion = Orbit
+
+## Show floating live weather icons beside each moon on the Star Map.
+# Setting type: Boolean
+# Default value: true
+ShowWeatherIcons = true
+
+## Show trip price and risk grade beneath each moon label on the Star Map.
+# Setting type: Boolean
+# Default value: true
+ShowCostOnLabels = true
+
+## Show subtle CRT scanlines and starfield ambiance on the Star Map.
+# Setting type: Boolean
+# Default value: true
+CrtEffects = true
+
+## Moons slowly circle their planets, the ship marker circles your moon, weather icons breathe, and the briefing planet floats.
+# Setting type: Boolean
+# Default value: true
+PlanetAnimations = true
+
+## Hide player HUD elements (HP, stamina, weight, hotbar, clock, control tips) while viewing the Star Map or Moon Briefing on the terminal so the screen is completely clean. Chat stays visible.
+# Setting type: Boolean
+# Default value: true
+HideHudOnStarMap = true
+
+## Show the moon directory with prices along the left edge of the Star Map.
+# Setting type: Boolean
+# Default value: true
+ShowSideList = true
+
+## Draw each sector as a solar system: a star, gas giants (vanilla lore Big Grin and No Service, generated ones, mod-pack and custom bodies) with their moons, decorative planets and asteroid belts. Off: moons orbit an empty centre.
+# Setting type: Boolean
+# Default value: true
+ShowOrbitalSystems = true
+
+## Hide moon name/price labels on the zoomed-out ALL overview so only system names, planets and orbits show; labels appear as the camera zooms into a sector or onto a moon.
+# Setting type: Boolean
+# Default value: true
+HideLabelsOnAllView = true
+
+## Size of planets and labels on the Star Map: 0.6 (small, more room) to 1.6 (large, easier to read).
+# Setting type: Single
+# Default value: 1
+# Acceptable value range: From 0,6 to 1,6
+MapScale = 1
+
+## How fast planets and moons go round on the Star Map: 0 (still) to 3. At 1 a system's outer planets take about two and a half minutes per turn.
+# Setting type: Single
+# Default value: 1
+# Acceptable value range: From 0 to 3
+OrbitSpeed = 1
+
+## Decorative planets (no route) that fill out each solar system on the Star Map: None, Few or Many.
+# Setting type: StarMapExtraPlanets
+# Default value: Few
+# Acceptable values: None, Few, Many
+ExtraPlanets = Few
+
+## Draw a square target marker around the moon you're zoomed onto, and around the moon you're orbiting.
+# Setting type: Boolean
+# Default value: false
+TargetSquare = false
+
+## Draw the orbit lines of planets and moons on the Star Map (the selected moon's orbit still lights up when off).
+# Setting type: Boolean
+# Default value: true
+ShowOrbitRings = true
+
+## Draw a thin frame around each sector's solar system on the Star Map.
+# Setting type: Boolean
+# Default value: false
+ShowSectorFrames = false
+
+[Terminal]
+
+## How sharp the terminal is drawn. Normal is the game's own size, High is 1.5 times that (default), and Max matches your screen's height. Higher costs more frames while the terminal is open. It's also in the game's Settings menu.
+# Setting type: TerminalQualityLevel
+# Default value: High
+# Acceptable values: Normal, High, Max
+Quality = Normal
+
+## The terminal's colors: Original is the game's green, then Amber, Ice, Company, Vapor and Mono. Prices, bonuses and dangers get colors that stand out on each. It's also in the game's Settings menu.
+# Setting type: TerminalTheme
+# Default value: Original
+# Acceptable values: Original, Amber, Ice, Company, Vapor, Mono
+Theme = Original
+
+## How the terminal looks: Modern draws the moons list and the store as tables, with weather colors and bonus icons. Compact is Modern with smaller text, so more fits, and Retro is Modern in capitals. Classic is TerminalFormatter's own pages in the game's text. It's also in the game's Settings menu.
+# Setting type: TerminalStyle
+# Default value: Modern
+# Acceptable values: Modern, Compact, Retro, Classic
+Style = Modern
+

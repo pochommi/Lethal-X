@@ -1,0 +1,11 @@
+## Settings file was created by plugin LethalWeightedMines v1.0.0
+## Plugin GUID: LethalWeightedMines
+
+[General]
+
+## Set the minimal weight to prevent Landmine's explosion (0.15 = 15 lb, Player = 2.0)
+# Setting type: Single
+# Default value: 0.15
+# Acceptable value range: From 0,01 to 5
+MinWeight = 0.15
+

@@ -1,0 +1,45 @@
+## Settings file was created by plugin TerminalFormatter v0.3.9
+## Plugin GUID: TerminalFormatter
+
+[Debug]
+
+## Set the logging level for the mod
+# Setting type: LoggingType
+# Default value: Basic
+# Acceptable values: Basic, Debug, Developer
+Logging Levels = Basic
+
+[General]
+
+## Enable detailed scan page
+# Setting type: Boolean
+# Default value: true
+Detailed Scan Page = true
+
+## Show decorations in terminal
+# Setting type: Boolean
+# Default value: false
+Show Decorations = false
+
+## Show group divider lines in terminal
+# Setting type: Boolean
+# Default value: false
+Show Group Divider Lines = false
+
+## Show help text in terminal
+# Setting type: Boolean
+# Default value: false
+Show Help Text = false
+
+[Moons]
+
+## Show numbered planet names in terminal
+# Setting type: Boolean
+# Default value: false
+Show Numbered Planet Names = false
+
+## Always display hidden moons in moons catalogue
+# Setting type: Boolean
+# Default value: false
+Always Display Hidden Moons = false
+

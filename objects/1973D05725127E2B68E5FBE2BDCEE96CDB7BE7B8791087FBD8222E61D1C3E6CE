@@ -1,0 +1,43 @@
+## Settings file was created by plugin HeavyScrap v0.3.2
+## Plugin GUID: daniel.lethalcompany.heavyscrap
+
+[Drops]
+
+## Share of the item's first value lost each time it crashes to the floor.
+# Setting type: Single
+# Default value: 0.08
+# Acceptable value range: From 0 to 0,5
+ValueLostPerDrop = 0.08
+
+## Drops never take the value below this share of its first value.
+# Setting type: Single
+# Default value: 0.6
+# Acceptable value range: From 0 to 1
+ValueFloor = 0.6
+
+## Monsters within this many metres hear a drop.
+# Setting type: Single
+# Default value: 30
+# Acceptable value range: From 0 to 60
+NoiseRange = 30
+
+[Solo drag]
+
+## One player can drag a heavy item alone (E twice on a handle): slow, no stamina back, and a scrape monsters hear within 15 m.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Walk speed while dragging alone, as a share of normal.
+# Setting type: Single
+# Default value: 0.35
+# Acceptable value range: From 0,15 to 0,8
+SpeedShare = 0.35
+
+[Testing]
+
+## Log the host's tilt reasons once a second while an item is carried.
+# Setting type: Boolean
+# Default value: false
+VerboseLog = false
+
