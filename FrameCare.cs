@@ -8,7 +8,7 @@ using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.1.0")]
+[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.2.0")]
 [DefaultExecutionOrder(31000)]
 public sealed class FrameCare: BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.framecare");
@@ -59,7 +59,7 @@ public sealed class FrameCare: BaseUnityPlugin {
  case "StartGame":s.phase="load";break;
  case "GenerateNewFloor":s.phase="dungeon";break;
  case "FinishGeneratingLevel":s.phase="spawn";break;
- case "openingDoorsSequence":s.phase="descent";break;
+ case "openingDoorsSequence":return;
  case "OnShipLandedMiscEvents":s.phase="landed";break;
  case "ShipLeave":s.phase="return";break;
  case "ShipHasLeft":s.phase="orbit";break;
@@ -71,9 +71,10 @@ public sealed class FrameCare: BaseUnityPlugin {
  var s=instance;int d=Ms()-__state;if(s&&d>s.cost){s.cost=d;s.slowest=__originalMethod.Name;}
  }
  void Measure(string area){
- int at=Ms();int gc=GC.CollectionCount(0);
+ int at=Ms();long ticks=phase=="orbit"?0:Cpu();long cpu=prevTicks==0||ticks==0?-1:ticks-prevTicks;prevTicks=ticks;int gc=GC.CollectionCount(0);
  if(last==0){begin=last=at;collections=gc;return;}
  int delta=at-last;last=at;frames++;peak=Math.Max(peak,delta);
+ if(delta>=100&&cpu>=0)Logger.LogInfo("LXCPU "+at+" "+delta+" "+cpu);
  if(delta>=50)stalls.Append(at).Append(':').Append(delta).Append(':').Append(gc-collections).Append(':').Append(slowest).Append(':').Append(cost).Append(':').Append(phase).Append(',');
  collections=gc;slowest="-";cost=0;
  if(at-begin>=1000)Emit(area);
@@ -91,32 +92,70 @@ public sealed class FrameCare: BaseUnityPlugin {
  }
  }
 
- void Start(){Instrument();
+ void SceneLoaded(UnityEngine.SceneManagement.Scene scene,UnityEngine.SceneManagement.LoadSceneMode mode){
+ if(mode!=UnityEngine.SceneManagement.LoadSceneMode.Additive||!StartOfRound.Instance)return;
+ var level=StartOfRound.Instance.currentLevel;
+ if(level&&scene.name==level.sceneName)Logger.LogInfo("LXMARK "+Ms()+" scene");
+ }
+ void Start(){UnityEngine.SceneManagement.SceneManager.sceneLoaded+=SceneLoaded;Instrument();
   foreach(var a in AppDomain.CurrentDomain.GetAssemblies()){
    if(a.IsDynamic||a.GetName().Name!="LC-Backrooms-Renewed"||a.ManifestModule.ModuleVersionId.ToString()!="5e23b726-f2cc-4177-b736-79460c71e521")continue;
    try{
     var t=a.GetType("VELDDev.BackroomsRenewed.Generation.CellBehaviour");
+ var room=a.GetType("VELDDev.BackroomsRenewed.BackroomsManagement.Backrooms");
+ foreach(var name in new[]{"SetupBackroomsClientRpc","BuildVariantLayout"}){
+ var method=AccessTools.Method(room,name);
+ if(method!=null)hooks.Patch(method,new HarmonyMethod(typeof(FrameCare),nameof(Enter)),new HarmonyMethod(typeof(FrameCare),nameof(Done)));
+ }
     hooks.Patch(AccessTools.Method(t,"InitializeClientRpc"),transpiler:new HarmonyMethod(typeof(FrameCare),nameof(TrimCell)));
    }catch(Exception e){Logger.LogWarning(e.Message);}
   }
  }
- static IEnumerable<CodeInstruction> TrimCell(IEnumerable<CodeInstruction> input){
-  var il=new List<CodeInstruction>(input);
-  int i=il.FindIndex(x=>x.opcode==OpCodes.Ldstr&&x.operand as string=="Initializing cell ceiling has {0} materials");
-  if(i<2||i+8>=il.Count||!(il[i-2].operand is MethodInfo start)||start.Name!="get_Instance"||
-     !(il[i+8].operand is MethodInfo end)||end.Name!="LogInfo"||il.GetRange(i-1,10).Exists(c=>c.labels.Count>0||c.blocks.Count>0))return il;
-  for(int j=i-2;j<=i+8;j++){il[j].opcode=OpCodes.Nop;il[j].operand=null;}
-  return il;
+ StartOfRound bound;
+ void Descent(){phase="descent";Logger.LogInfo("LXMARK "+Ms()+" descent");}
+ void BindRound(StartOfRound round){
+ if(bound==round)return;
+ if(bound)bound.StartedLandingShip-=Descent;
+ bound=round;if(bound)bound.StartedLandingShip+=Descent;
  }
+ [System.Runtime.InteropServices.DllImport("kernel32.dll")]static extern IntPtr GetCurrentThread();
+ [System.Runtime.InteropServices.DllImport("kernel32.dll")]static extern bool GetThreadTimes(IntPtr handle,out long creation,out long exit,out long kernel,out long user);
+ long prevTicks;
+ static long Cpu(){
+ return GetThreadTimes(GetCurrentThread(),out long a,out long b,out long kernel,out long user)?(kernel+user)/10000:0;
+ }
+ static IEnumerable<CodeInstruction> TrimCell(IEnumerable<CodeInstruction> input,ILGenerator generator){
+ var il=new List<CodeInstruction>(input);
+ foreach(string text in new[]{"Initializing cell ceiling has {0} materials","Cell {0} initialized with light source disabled.","Cell {0} initialized with light source enabled."}){
+ int i=il.FindIndex(x=>x.opcode==OpCodes.Ldstr&&x.operand as string==text);
+ int end=i+(text.StartsWith("Initializing")?8:5);
+ if(i<2||end>=il.Count||!(il[i-2].operand is MethodInfo first)||first.Name!="get_Instance"||
+ !(il[end].operand is MethodInfo log)||!log.Name.StartsWith("Log")||il.GetRange(i-2,end-i+3).Exists(c=>c.labels.Count>0||c.blocks.Count>0))continue;
+ for(int k=i-2;k<=end;k++){il[k].opcode=OpCodes.Nop;il[k].operand=null;}
+ }
+ var reads=il.FindAll(c=>c.operand is MethodInfo m&&m.Name=="get_materials");
+ if(reads.Count==3){
+ var temp=generator.DeclareLocal(typeof(Material[]));
+ foreach(var c in reads){
+ int n=il.IndexOf(c);
+ if(c==reads[0])il.InsertRange(n+1,new[]{new CodeInstruction(OpCodes.Dup),new CodeInstruction(OpCodes.Stloc,temp)});
+ else{c.opcode=OpCodes.Pop;c.operand=null;il.Insert(n+1,new CodeInstruction(OpCodes.Ldloc,temp));}
+ }
+ }
+ return il;
+ }
+
+
  void Rendered(ScriptableRenderContext ctx,Camera cam){
   if(!cam||!cam.targetTexture)return;
   foreach(var m in monitors)if(m.cam==cam){m.frames++;return;}
   if(!seen.Add(cam.GetInstanceID()))return;
   if(cam.name=="MapCamera"||cam.name=="HeadMountedCamera")monitors.Add(new Monitor{cam=cam,frames=1});
  }
- void Update(){Resume();}
+ string summary;
+ void Update(){Resume();if(summary!=null){var note=System.Threading.Interlocked.Exchange(ref summary,null);if(note!=null)Logger.LogInfo(note);}}
  void LateUpdate(){
-  var round=StartOfRound.Instance;
+  var round=StartOfRound.Instance;BindRound(round);
   if(!round||!round.localPlayerController)return;
   var pl=round.localPlayerController;
   float now=Time.unscaledTime;
@@ -132,15 +171,22 @@ public sealed class FrameCare: BaseUnityPlugin {
   float dt=Time.unscaledDeltaTime;if(dt<=0)return;
   sum+=dt;samples[count++]=dt*1000;if(dt>.05f)slow++;
   if(sum<30&&count<samples.Length)return;
-  Array.Sort(samples,0,count);
+  QueueSummary();sum=0;slow=count=0;
+ }
+ void QueueSummary(){
+  var copy=new float[count];Array.Copy(samples,copy,count);
   string cams="";
   foreach(var m in monitors){cams+=" "+m.cam.name+"="+(m.frames/sum).ToString("F1");m.frames=0;}
-  Logger.LogInfo($"zone={zone} fps={count/sum:F1} p99ms={samples[(count-1)*99/100]:F1} over50ms={slow} unityMiB={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576}"+cams);
+  string localZone=zone;float fps=count/sum;int stutters=slow;long mb=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576;
+  System.Threading.ThreadPool.QueueUserWorkItem(_=>{
+   Array.Sort(copy);System.Threading.Interlocked.Exchange(ref summary,$"zone={localZone} fps={fps:F1} p99ms={copy[(copy.Length-1)*99/100]:F1} over50ms={stutters} unityMiB={mb}"+cams);
+  });
   sum=0;slow=count=0;
  }
  void Resume(){foreach(var m in monitors)if(m.paused){if(m.cam)m.cam.enabled=true;m.paused=false;}}
  IEnumerator Restore(){var end=new WaitForEndOfFrame();while(true){yield return end;Resume();}}
  void OnDisable(){Emit(zone);last=0;Resume();}
- void OnDestroy(){RenderPipelineManager.beginCameraRendering-=Rendered;Resume();hooks.UnpatchSelf();}
+ void OnDestroy(){UnityEngine.SceneManagement.SceneManager.sceneLoaded-=SceneLoaded;BindRound(null);RenderPipelineManager.beginCameraRendering-=Rendered;Resume();hooks.UnpatchSelf();}
 }
+
 
