@@ -121,3 +121,26 @@ mod tests {
     }
 }
 
+// Batch of Unity quaternions (x,y,z,w). Separate, pinned source/offset/output arrays.
+#[no_mangle]
+pub unsafe extern "C" fn lx_pose(src:*const [f32;4], offset:*const [f32;4], dst:*mut [f32;4], n:usize)->i32 {
+    if n==0 || n>4096 || src.is_null() || offset.is_null() || dst.is_null(){return 0}
+    let rotations=slice::from_raw_parts(src,n);
+    let offsets=slice::from_raw_parts(offset,n);
+    let output=slice::from_raw_parts_mut(dst,n);
+    for ((&[x,y,z,w], &[a,b,c,d]),out) in rotations.iter().zip(offsets).zip(output) {
+        *out=[w*a+x*d+y*c-z*b, w*b+y*d+z*a-x*c, w*c+z*d+x*b-y*a, w*d-x*a-y*b-z*c];
+    }
+    n as i32
+}
+#[test]
+fn pose_tests(){
+    let src=[[1.,0.,0.,0.],[0.,1.,0.,0.],[0.2,0.3,0.4,0.5]];
+    let off=[src[1],src[0],[0.,0.,0.,1.]];
+    let mut dst=[[0.;4];3];
+    unsafe{
+        assert_eq!(lx_pose(src.as_ptr(),off.as_ptr(),dst.as_mut_ptr(),3),3);
+        assert_eq!(dst,[[0.,0.,1.,0.],[0.,0.,-1.,0.],src[2]]);
+        assert_eq!(lx_pose(src.as_ptr(),off.as_ptr(),dst.as_mut_ptr(),4097),0);
+    }
+}

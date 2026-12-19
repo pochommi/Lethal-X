@@ -8,7 +8,7 @@ using BepInEx;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-[BepInPlugin("celestix.parallelcore","CelestiX ParallelCore","0.2.0")]
+[BepInPlugin("celestix.parallelcore","CelestiX ParallelCore","0.3.0")]
 public sealed partial class ParallelCore:BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.parallelcore");
  int epoch,busy;
@@ -17,7 +17,7 @@ public sealed partial class ParallelCore:BaseUnityPlugin {
  readonly Dictionary<string,int> scenes=new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
  void Start(){
  InitNative();
- InstallModels();
+ InstallModels(); Install52();
  StartCoroutine(MoonWarmup());
  for(int i=0;i<SceneManager.sceneCountInBuildSettings;i++){
  var path=SceneUtility.GetScenePathByBuildIndex(i);
@@ -74,3 +74,4 @@ public sealed partial class ParallelCore:BaseUnityPlugin {
  }
  void OnDestroy(){Interlocked.Increment(ref epoch);release?.Invoke();hooks.UnpatchSelf();}
 }
+

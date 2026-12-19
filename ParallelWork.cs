@@ -31,6 +31,7 @@ public sealed partial class ParallelCore {
    view=(View)Marshal.GetDelegateForFunctionPointer(GetProcAddress(lib,"lx_view"),typeof(View));
    free=(Free)Marshal.GetDelegateForFunctionPointer(GetProcAddress(lib,"lx_free"),typeof(Free));
    grid=(Grid)Marshal.GetDelegateForFunctionPointer(GetProcAddress(lib,"lx_grid"),typeof(Grid));
+   pose=(Pose)Marshal.GetDelegateForFunctionPointer(GetProcAddress(lib,"lx_pose"),typeof(Pose));
    Logger.LogInfo("LXPAR Rust x64 ready");
   }catch(Exception e){Logger.LogWarning("LXPAR managed fallback: "+e.Message);}
  }
@@ -193,3 +194,4 @@ public sealed partial class ParallelCore {
   if(__result.maxJobWorkers==0||__result.maxJobWorkers>limit)__result.maxJobWorkers=limit;
  }
 }
+

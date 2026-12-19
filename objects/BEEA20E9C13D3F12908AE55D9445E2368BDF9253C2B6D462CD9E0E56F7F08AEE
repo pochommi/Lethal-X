@@ -1,0 +1,17 @@
+[StarMap]
+Mode = ByMod
+Grouping = Mod
+ShowLockedMoons = true
+HideLockedNames = true
+ShowAllMoons = false
+ShowWeatherIcons = true
+ShowCostOnLabels = true
+ShowSideList = true
+PlanetAnimations = true
+ShowOrbitalSystems = true
+
+[Terminal]
+Quality = Normal
+Theme = Original
+Style = Classic
+

@@ -1,0 +1,149 @@
+ - Allows you to pick door locks by completing a minigame.	 - Можно вскрывать замки в мини-игре.
+ - Butlers will not feel the urge of stabbing you due to your sophisticated taste in clothes.	 - Дворецкие оценят ваш наряд и не станут нападать.
+ - Displays your location and time when holding a walkie talkie.\nEspecially useful for fog.	 - Взяв рацию, вы увидите свои координаты и время.\nОсобенно полезно в тумане.
+ - Guarantees at least one item will be on sale in the store.	 - Хотя бы один товар всегда продаётся со скидкой.
+ - Make the Drop Pod, the ship that deliver items bought on the terminal, land faster.	 - Капсула с покупками из терминала прилетает быстрее.
+ - Reroutes all kind of lightning bolts to the ship's lightning rod	 - Громоотвод корабля перехватывает все молнии.
+ - Reroutes all lightning bolts directed to metallic objects to the ship's lightning rod.	 - Громоотвод перехватывает молнии, нацеленные на металл.
+ - Reroutes all non-targetting lightning bolts to the ship's lightning rod.	 - Громоотвод перехватывает случайные молнии.
+ - The pellets in the shotgun are replaced with silver, allowing you to cleanse some paranormal activity if necessary.	 - Серебряная дробь поможет справиться с паранормальными угрозами.
+ - The transmitter will write the letters faster and the restriction of characters will be lifted.	 - Передатчик печатает быстрее, без ограничения длины сообщения.
+ - There's a chance that the company will pay more.	 - Компания иногда платит больше.
+ and enemies	 и врагов
+ contract has been accepted on the moon 	 принят на луне 
+- Decreases the minigame's difficulty by {0:F0}%\n	- Сложность мини-игры снижена на {0:F0}%\n
+- Decreases the zap gun's cooldown by {0:F0}%\n	- Перезарядка электрошокера быстрее на {0:F0}%\n
+- Increases zap gun's range by {0:F0}%\n	- Дальность электрошокера увеличена на {0:F0}%\n
+- Stun time increased by {0} seconds\n	- Оглушение длится на {0} с дольше\n
+\n\nDiscovered items: 	\n\nНайденные предметы — 
+\nOn maximum level, applies a {0:F0}% scrap value increase on beehives.	\nНа последнем уровне стоимость ульев возрастает на {0:F0}%.
+>ATK / INITATTACK\nStuns nearby enemies for a set period of time. Only applicable when Discombobulator has been purchased\n\n>CD / COOLDOWN\nShows the current cooldown of the ship stun ability. Only applicable when Discombobulator has been purchased\n\n	>ATK / INITATTACK\nОглушить ближайших врагов. Требуется Discombobulator.\n\n>CD / COOLDOWN\nВремя до повторного оглушения. Требуется Discombobulator.\n\n
+>CONTRACT [moon]\nGives you a random contract for a scrap item with considerable value and lasts til you leave from assigned planet.\nConsumes {0} credits for each contract and will be unable to get another contract til current has expired.\nIf a moon is specified, it will generate a contract for that moon for the cost of {1} Company credits instead.\n\n>CONTRACT INFO\nDisplays all information related to each contract and how to complete it.\n\n	>CONTRACT [moon]\nСлучайный контракт на ценную добычу за {0} кр. Действует до отлёта с указанной луны. Одновременно доступен один контракт.\nЕсли указать луну, контракт на неё стоит {1} кр. Компании.\n\n>CONTRACT INFO\nУсловия и подсказки для всех контрактов.\n\n
+>CONVERT / PC\nAllows converting Company Credits to Player Credits and vice versa.\n\n>LGU TRADE / TRADE PLAYER CREDITS / TRADE\n Allows trading Player Credits between players.\n\n	>CONVERT / PC\nОбмен кредитов Компании и личных кредитов.\n\n>LGU TRADE / TRADE PLAYER CREDITS / TRADE\nПеревод личных кредитов другим игрокам.\n\n
+>INTERNS / INTERN\nRevives the selected player in radar with a new employee. Consumes {0} credits for each revive.\n\n	>INTERNS / INTERN\nВернуть выбранного на радаре игрока в команду. Стоимость — {0} кр.\n\n
+>LATEGAME\nDisplays information related with Lategame-Upgrades mod\n\n	>LATEGAME\nСправка по улучшениям. Для покупки введите LGU.\n\n
+A 	Контракт 
+Abort	Прервать
+Also applies on stamina drain overtime (with the multiplier value of {0})\n	Также меняет постоянный расход выносливости в {0} раз.\n
+Amount of credits to convert	Сколько кредитов Компании обменять
+Amount of PCs to convert	Сколько личных кредитов обменять
+Back	Назад
+Broadcasted codes now destroy map hazards.	Коды с терминала уничтожают ловушки.
+Broadcasted codes now disable map hazards for {0} seconds.	Коды отключают ловушки на {0} с.
+Broadcasted codes now explode map hazards.	Коды заставляют ловушки взрываться.
+Can be used {0} times.	Число применений — {0}.
+Cancel	Отмена
+Cancel Current Contract	Отменить контракт
+Cancelling contract...\n\n	Отмена контракта…\n\n
+completed quota	выполненную квоту
+Confirm	Подтвердить
+Contract Info	Условия контракта
+Contracts	Контракты
+Convert Credits to Player Credits (PCs)	Кредиты Компании в личные
+Convert Player Credits (PCs) to Credits	Личные кредиты в общие
+Current configuration does not allow refunding this upgrade.	Возврат этого улучшения отключён в настройках.
+Current Contract	Текущий контракт
+Damage inflicted increased by {0}\n	Дополнительный урон +{0}\n
+Do you wish to cancel the current contract?	Отменить текущий контракт?
+Do you wish to purchase a contract on {0} for a price of {1} Company credits?	Купить контракт на {0} за {1} кр. Компании?
+Do you wish to purchase a randomized moon contract for a price of {0} Company credits?	Купить контракт на случайную луну за {0} кр. Компании?
+Do you wish to purchase this upgrade for {0} credits?	Купить улучшение за {0} кр.?
+Do you wish to purchase this upgrade for {0} player credits?	Купить улучшение за {0} личных кр.?
+Do you wish to refund a level from this upgrade	Вернуть один уровень улучшения
+Do you wish to trade {0} player credits to {1}?	Перевести {0} личных кр. игроку {1}?
+Give 1 Player Credit	Перевести 1 кредит
+Give 5 Player Credits	Перевести 5 кредитов
+Give All Player Credits	Перевести все кредиты
+hives and scrap command display the location of the most valuable hives and scrap on the map.\n	Команды hives и scrap покажут самые ценные ульи и добычу на карте.\n
+How many player credits do you wish to provide for selected player?	Сколько личных кредитов перевести выбранному игроку?
+Incoming Damage multiplied by {0}\n	Множитель входящего урона ×{0}\n
+Individual Upgrades	Личные улучшения
+infinite	без ограничений
+Leave	Выйти
+Left click to heal yourself for {0} health.\n	ЛКМ восстановит {0} ед. здоровья.\n
+LVL {0} - {1} - Allows safekeeping the following items when teleporting: {2}\n	Ур. {0} · {1} · При телепортации сохраняются предметы {2}\n
+LVL {0} - {1} - Damage dealt by the shotgun is increased by {2}\n	Ур. {0} · {1} · Урон дробовика +{2}\n
+LVL {0} - {1} - Decreases the landed moon's rotation force (time passing) by {2}%\n	Ур. {0} · {1} · Время на луне течёт на {2}% медленнее\n
+LVL {0} - {1} - Decreases the rate of battery used on the items by {2}%\n	Ур. {0} · {1} · Батареи разряжаются на {2}% медленнее\n
+LVL {0} - {1} - Effectiveness of the Weed Killer item in eradicating plants is increased by {2}%\n	Ур. {0} · {1} · Эффективность гербицида +{2}%\n
+LVL {0} - {1} - Guarantees the item sales' percentage to be at least {2}%\n	Ур. {0} · {1} · Скидка не опустится ниже {2}%\n
+LVL {0} - {1} - In case of a full team wipe, each scrap present in the ship has a {2}% chance of not being discarded.\n	Ур. {0} · {1} · При гибели всей команды каждый предмет на борту сохранится с шансом {2}%\n
+LVL {0} - {1} - Increases interaction speed of the player by {2}%\n	Ур. {0} · {1} · Скорость взаимодействия +{2}%\n
+LVL {0} - {1} - Increases the amount of health regenerated by {2}\n	Ур. {0} · {1} · Восстановление здоровья +{2}\n
+LVL {0} - {1} - Increases the amount of items that can be on sale by {2}\n	Ур. {0} · {1} · Число товаров со скидкой +{2}\n
+LVL {0} - {1} - Increases the average amount of scrap spawns by {2} additional items.\n	Ур. {0} · {1} · В среднем появляется на {2} предметов больше\n
+LVL {0} - {1} - Increases the door's hydraulic capacity to remain closed by {2} units\n	Ур. {0} · {1} · Запас гидравлики двери +{2}\n
+LVL {0} - {1} - Increases the player's health regeneration cap by {2}%\n	Ур. {0} · {1} · Предел восстановления здоровья +{2}%\n
+LVL {0} - {1} - Increases the player's interaction range by {2} units.\n	Ур. {0} · {1} · Дальность взаимодействия +{2}\n
+LVL {0} - {1} - Increases the player's traction to the ground by {2}%\n	Ур. {0} · {1} · Сцепление с поверхностью +{2}%\n
+LVL {0} - {1} - Increases the ship's landing speed by {2}%\n	Ур. {0} · {1} · Скорость посадки корабля +{2}%\n
+LVL {0} - {1} - Increases the speed of climbing ladders by {2} units.\n	Ур. {0} · {1} · Скорость подъёма по лестнице +{2}\n
+LVL {0} - {1} - Increases the teleporter's speed by {2}%\n	Ур. {0} · {1} · Скорость телепортации +{2}%\n
+LVL {0} - {1} - Increases the two handed carry capacity of the player by {2}\n	Ур. {0} · {1} · Можно нести на {2} двуручных предметов больше\n
+LVL {0} - {1} - Increases the value of the scrap found in the moons by {2}%.\n	Ур. {0} · {1} · Стоимость добычи на лунах +{2}%\n
+LVL {0} - {1} - Moon routing will be {2}% cheaper\n	Ур. {0} · {1} · Перелёты на {2}% дешевле\n
+LVL {0} - {1} - Radar boosters will have a recharge cooldown of {2} seconds.\n	Ур. {0} · {1} · Перезарядка усилителей радара занимает {2} с\n
+LVL {0} - {1} - Reduces fall damage by {2}%\n	Ур. {0} · {1} · Урон от падения снижен на {2}%\n
+LVL {0} - {1} - Reduces oxygen consumption rate by {2}%\n	Ур. {0} · {1} · Расход кислорода снижен на {2}%\n
+LVL {0} - {1} - Reduces the credit loss when leaving a body behind when exiting a moon by {2}%\n	Ур. {0} · {1} · Штраф за оставленное тело снижен на {2}%\n
+LVL {0} - {1} - Reduces the movement debuff when walking on water surfaces by {2}%\n	Ур. {0} · {1} · Замедление в воде снижено на {2}%\n
+LVL {0} - {1} - Reduces the movement speed change when going through slopes by {2}%\n	Ур. {0} · {1} · Склоны влияют на скорость на {2}% меньше\n
+LVL {0} - {1} - Reduces the movement speed loss while crouching by {2}%\n	Ур. {0} · {1} · Замедление при ходьбе пригнувшись снижено на {2}%\n
+LVL {0} - {1} - Reduces the weight's influence on player's running speed by {2}%\n	Ур. {0} · {1} · Вес замедляет бег на {2}% меньше\n
+LVL {0} - {1} - Reduces the weight's influence on player's stamina consumption while running by {2}%\n	Ур. {0} · {1} · Вес влияет на расход выносливости при беге на {2}% меньше\n
+LVL {0} - {1} - Shotgun's range and its effective damage ranges are increased by {2}%\n	Ур. {0} · {1} · Дальность стрельбы и эффективного урона дробовика +{2}%\n
+LVL {0} - {1} - The acceleration of the jetpack during flight is increased by {2}%\n	Ур. {0} · {1} · Ускорение реактивного ранца +{2}%\n
+LVL {0} - {1} - The amount of growth increase when the maneater is crying is decreased by {2}%\n	Ур. {0} · {1} · При плаче Людоед растёт на {2}% медленнее\n
+LVL {0} - {1} - The maximum distance to spot a "Clay Surgeon" entity is increased by {2} additional units.\n	Ур. {0} · {1} · Глиняный хирург виден на {2} ед. дальше\n
+LVL {0} - {1} - The maximum speed of the jetpack during flight is increased by {2}%\n	Ур. {0} · {1} · Максимальная скорость реактивного ранца +{2}%\n
+LVL {0} - {1} - The reload speed of weaponry is increased by {2}%\n	Ур. {0} · {1} · Скорость перезарядки оружия +{2}%\n
+LVL {0} - {1} - Whenever purchasing an item from the Company store, it has {2}% chance of being duplicated when dropped (without occupying space).\n	Ур. {0} · {1} · Шанс получить копию покупки при доставке {2}%. Копия не занимает место.\n
+LVL {0} - {1}: Reverts curret moon's time by {2} hours and can only be used {3} times per {4}\n	Ур. {0} · {1} · Возврат времени на {2} ч. Применений за {4} — {3}\n
+LVL {0} - {1}: Unlocks 'quantum' command which reverts curret moon's time by {2} hours and can only be used {3} times per {4}\n	Ур. {0} · {1} · Команда quantum возвращает время на {2} ч. Применений за {4} — {3}\n
+LVL {0} - {1}: Upgrades to zap gun:\n	Ур. {0} · {1} · Улучшения электрошокера\n
+LVL 1 - {0} -  Provides charging stations to the radar boosters. After used, goes on cooldown for {1} seconds\n	Ур. 1 · {0} · Зарядки на усилителях радара. Перезарядка — {1} с\n
+MEDKIT - ${0}\n\n	АПТЕЧКА — ${0}\n\n
+moon landing	посадку
+moon routing	перелёт
+Movement speed increased by {0}\n	Скорость движения +{0}\n
+Not enough Company Credits to perform conversion.	Не хватает кредитов Компании для обмена.
+Not enough credits to purchase a randomized moon contract.	Не хватает денег на случайный контракт.
+Not enough credits to purchase a specified moon contract.	Не хватает денег на контракт для выбранной луны.
+Not enough PCs to perform conversion.	Не хватает личных кредитов для обмена.
+Pick a Contract	Выбрать контракт
+Player Credits Conversion	Обмен личных кредитов
+Player Credits Trading	Перевод личных кредитов
+Purchase with Company Credits	За кредиты Компании
+Purchase with Player Credits	За личные кредиты
+Random Moon	Случайная луна
+Refund Upgrade Level	Вернуть уровень
+Refund Upgrade Level for Company Credits	Вернуть за общие кредиты
+Refund Upgrade Level for Player Credits	Вернуть за личные кредиты
+Select a prompt to execute contract related actions.	Выберите действие с контрактом.
+Select a prompt to know the information of the contract from.	Выберите контракт, чтобы узнать условия.
+Select a prompt to specify where you want to get the contract on.	Где вы хотите выполнить контракт?
+Select an upgrade to purchase:	Выберите улучшение для покупки
+Select the moon you wish to get a contract on.	Выберите луну для контракта.
+Select the player you wish to provide player credits to:	Выберите получателя личных кредитов
+Shared Upgrades	Общие улучшения
+Sick Beats - {0}\nPlayers within a {1} unit radius from an active boombox will have the following effects:\n\n	Sick Beats — {0}\nБонусы в радиусе {1} ед. от работающего магнитофона\n\n
+Solicited amount exceeds the configurated maximum cap of alternative currency units.	Сумма превышает лимит личных кредитов.
+Sorted by: Alphabetical [	По алфавиту [
+Sorted by: Price (Ascending) [	Сначала дешёвые [
+Sorted by: Price (Descending) [	Сначала дорогие [
+Specified Moon	Выбрать луну
+Stamina regeneration is increased by {0}%\n	Восстановление выносливости +{0}%\n
+Stamina Regeneration multiplied by {0}\n	Множитель восстановления выносливости ×{0}\n
+Stamina used when jumping is reduced by {0}%\n	Расход выносливости на прыжок снижен на {0}%\n
+The affected item (Night vision Googles) has a base drain time to empty of {0} seconds and regeneration time to full of {1} seconds.\n\n	Базовое время работы ПНВ — {0} с, полная зарядка за {1} с.\n\n
+There are no players you can trade your player credits with.	Нет других игроков для перевода кредитов.
+There are no upgrades for purchase.	Сейчас нет доступных улучшений.
+This upgrade has been assigned to another crew member.	Это улучшение закреплено за другим игроком.
+Undefined	Не определено
+What operation of conversion do you wish to execute?	Выберите направление обмена кредитов.
+You can only refund upgrades you have purchased.	Можно вернуть только свои покупки.
+You currently do not have an assigned contract.	Сейчас у вас нет контракта.
+You currently don't possess any player credit to trade with.	У вас нет личных кредитов для перевода.
+You do not have enough credits to purchase this upgrade.	Недостаточно кредитов для покупки улучшения.
+You have reached the maximum level of this upgrade.	Достигнут максимальный уровень улучшения.
+You still have an ongoing contract to finish.	Сначала завершите текущий контракт.

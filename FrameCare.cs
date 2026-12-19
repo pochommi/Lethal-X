@@ -8,11 +8,11 @@ using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.4.0")]
+[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.5.0")]
 [DefaultExecutionOrder(31000)]
 public sealed class FrameCare: BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.framecare");
- sealed class Monitor {public Camera cam; public float next; public int frames; public bool paused;}
+ sealed class Monitor {public Camera cam; public float next; public int frames; public bool paused,hidden;}
  readonly List<Monitor> monitors=new List<Monitor>();
  readonly HashSet<int> seen=new HashSet<int>();
  readonly float[] samples=new float[12000];
@@ -71,8 +71,28 @@ public sealed class FrameCare: BaseUnityPlugin {
  var s=instance;int d=Ms()-__state;if(s&&d>s.cost){s.cost=d;s.slowest=__originalMethod.Name.Replace("_","");}
  if(s&&d>=100)s.Logger.LogInfo("LXLOAD "+__originalMethod.DeclaringType.Name+"."+__originalMethod.Name+" "+d+"ms");
  }
+ readonly FrameTiming[] timing=new FrameTiming[1];
+ bool canTime;
+ long busyMs;int busyFrames;
+ float nextBudget;
+ void Budget(int at,string area,long cpu){
+  if(cpu>=0){busyMs+=cpu;busyFrames++;}
+  if(at<nextBudget)return;
+  nextBudget=at+5000;
+  string detail="";
+  if(canTime)try{
+   if(FrameTimingManager.GetLatestTimings(1,timing)>0){
+    var t=timing[0];
+    detail=FormattableString.Invariant($" renderMs={t.cpuRenderThreadFrameTime:F2} gpuMs={t.gpuFrameTime:F2} presentMs={t.cpuMainThreadPresentWaitTime:F2}");
+   }
+   FrameTimingManager.CaptureFrameTimings();
+  }catch{canTime=false;}
+  Logger.LogInfo("LXBUDGET "+at+" "+area+" frames="+busyFrames+" cpuTotalMs="+busyMs+" target="+Application.targetFrameRate+" vsync="+QualitySettings.vSyncCount+detail);
+  busyMs=busyFrames=0;
+ }
  void Measure(string area){
- int at=Ms();long ticks=phase=="orbit"?0:Cpu();long cpu=prevTicks==0||ticks==0?-1:ticks-prevTicks;prevTicks=ticks;int gc=GC.CollectionCount(0);
+ int at=Ms();long ticks=Cpu();long cpu=prevTicks==0||ticks==0?-1:ticks-prevTicks;prevTicks=ticks;int gc=GC.CollectionCount(0);
+ Budget(at,area,cpu);
  if(last==0){begin=last=at;collections=gc;return;}
  int delta=at-last;last=at;frames++;peak=Math.Max(peak,delta);
  if(delta>=100&&cpu>=0)Logger.LogInfo("LXCPU "+at+" "+delta+" "+cpu);
@@ -97,7 +117,9 @@ public sealed class FrameCare: BaseUnityPlugin {
  }
  }
 
+ bool menu;
  void SceneLoaded(UnityEngine.SceneManagement.Scene scene,UnityEngine.SceneManagement.LoadSceneMode mode){
+ if(mode==UnityEngine.SceneManagement.LoadSceneMode.Single)menu=scene.name.IndexOf("MainMenu",StringComparison.OrdinalIgnoreCase)>=0;
  if(mode!=UnityEngine.SceneManagement.LoadSceneMode.Additive||!StartOfRound.Instance)return;
  var level=StartOfRound.Instance.currentLevel;
  if(level&&scene.name==level.sceneName)Logger.LogInfo("LXMARK "+Ms()+" scene");
@@ -117,6 +139,7 @@ public sealed class FrameCare: BaseUnityPlugin {
   return inRooms;
  }
  void Start(){profileNote=s=>Logger.LogInfo(s);CrewProfiler.Init(hooks,Mathf.Clamp(Config.Bind("Profiler","SampleEvery",7,"0 disables sampling; 1 samples every frame").Value,0,120),profileNote);UnityEngine.SceneManagement.SceneManager.sceneLoaded+=SceneLoaded;Instrument();
+  try{canTime=FrameTimingManager.IsFeatureEnabled();}catch{canTime=false;}
   foreach(var a in AppDomain.CurrentDomain.GetAssemblies()){
    if(a.IsDynamic||a.GetName().Name!="LC-Backrooms-Renewed"||a.ManifestModule.ModuleVersionId.ToString()!="5e23b726-f2cc-4177-b736-79460c71e521")continue;
    try{
@@ -172,18 +195,37 @@ public sealed class FrameCare: BaseUnityPlugin {
   if(!seen.Add(cam.GetInstanceID()))return;
   if(cam.name=="MapCamera"||cam.name=="HeadMountedCamera")monitors.Add(new Monitor{cam=cam,frames=1});
  }
+ readonly Plane[] screenPlanes=new Plane[6];
+ bool Hidden(ManualCameraRenderer display,Camera cam){
+  if(!display||!display.mesh||display.overrideCameraForOtherUse||display.overrideRadarCameraOnAlways)return false;
+  if(display.cam!=cam&&display.mapCamera!=cam&&display.headMountedCam!=cam)return false;
+  return !GeometryUtility.TestPlanesAABB(screenPlanes,display.mesh.bounds)&&
+    (!display.mesh2||!GeometryUtility.TestPlanesAABB(screenPlanes,display.mesh2.bounds));
+ }
  string summary;
  void Update(){Resume();if(summary!=null){var note=System.Threading.Interlocked.Exchange(ref summary,null);if(note!=null)Logger.LogInfo(note);}}
  void LateUpdate(){
   var round=StartOfRound.Instance;BindRound(round);
-  if(!round||!round.localPlayerController){CrewProfiler.Tick("",Time.realtimeSinceStartup,profileNote);return;}
+  if(!round||!round.localPlayerController){
+   bool track=menu&&!round;
+   CrewProfiler.Tick(track?"menu":"",Time.realtimeSinceStartup,profileNote);
+   if(track){phase="menu";Measure("menu");}
+   else if(last!=0){Emit(phase=="menu"?"menu":zone);last=0;prevTicks=0;}
+   return;
+  }
+  if(phase=="menu"){Emit("menu");last=0;prevTicks=0;phase="orbit";}
   var pl=round.localPlayerController;
   float now=Time.unscaledTime;
+  bool test=cap>0&&monitors.Count>0&&!pl.isPlayerDead&&!pl.inTerminalMenu&&pl.gameplayCamera&&round.activeCamera==pl.gameplayCamera;
+  if(test)GeometryUtility.CalculateFrustumPlanes(pl.gameplayCamera,screenPlanes);
   for(int i=monitors.Count-1;i>=0;i--){
    var m=monitors[i];var cam=m.cam;
    if(!cam){monitors.RemoveAt(i);continue;}
    if(cap==0||!cam.enabled||!cam.targetTexture||cam==pl.gameplayCamera||cam==Camera.main||cam==round.activeCamera)continue;
-   if(now>=m.next){m.next=Mathf.Max(now,m.next+1f/cap)+((now-m.next)>1f/cap?1f/cap:0);continue;}
+   bool hidden=test&&Hidden(round.mapScreen,cam);
+   if(hidden!=m.hidden){m.next=now;m.hidden=hidden;}
+   float step=hidden?1f:1f/cap;
+   if(now>=m.next){m.next=now-m.next>step?now+step:m.next+step;continue;}
    cam.enabled=false;m.paused=true;
   }
   string z=pl.isPlayerDead?"spectator":InsideRooms(pl.playerClientId,now)?"backrooms":pl.isInsideFactory?"facility":pl.isInHangarShipRoom?"ship":"outside";
@@ -232,6 +274,9 @@ internal static class CrewProfiler {
  "Game|EnemyAI|Update","Game|MaskedPlayerEnemy|Update,DoAIInterval",
  "LethalIntelligence|MaskedAIRevamp|FixedUpdate,LateUpdate","LethalIntelligence|GlobalItemList|Update",
  "ModelReplacementAPI|BodyReplacementBase|LateUpdate,UpdateItemTransform",
+ "DreadAmbience|ScareDirector|Update,RefreshSceneCache","DreadAmbience|DreadDirector|Update",
+ "DreadAmbience|GameSounds|Build","Game|ManualCameraRenderer|Update,LateUpdate",
+ "Game|MenuManager|Update","Game|Terminal|Update","Game|TimeOfDay|Update",
  "TooManyEmotes|EmoteControllerPlayer|Update,LateUpdate","TooManyEmotes|EmoteController|LateUpdate",
  "OpenBodyCams|BodyCamComponent|LateUpdate","OpenBodyCams|OverlayManager|Update",
  "CullFactory|CullingMethod|Update,LateUpdate",
