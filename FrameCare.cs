@@ -8,7 +8,7 @@ using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.2.0")]
+[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.3.0")]
 [DefaultExecutionOrder(31000)]
 public sealed class FrameCare: BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.framecare");
@@ -97,7 +97,8 @@ public sealed class FrameCare: BaseUnityPlugin {
  var level=StartOfRound.Instance.currentLevel;
  if(level&&scene.name==level.sceneName)Logger.LogInfo("LXMARK "+Ms()+" scene");
  }
- void Start(){UnityEngine.SceneManagement.SceneManager.sceneLoaded+=SceneLoaded;Instrument();
+ Action<string> profileNote;
+ void Start(){profileNote=s=>Logger.LogInfo(s);CrewProfiler.Init(hooks,Mathf.Clamp(Config.Bind("Profiler","SampleEvery",7,"0 disables sampling; 1 samples every frame").Value,0,120),profileNote);UnityEngine.SceneManagement.SceneManager.sceneLoaded+=SceneLoaded;Instrument();
   foreach(var a in AppDomain.CurrentDomain.GetAssemblies()){
    if(a.IsDynamic||a.GetName().Name!="LC-Backrooms-Renewed"||a.ManifestModule.ModuleVersionId.ToString()!="5e23b726-f2cc-4177-b736-79460c71e521")continue;
    try{
@@ -156,7 +157,7 @@ public sealed class FrameCare: BaseUnityPlugin {
  void Update(){Resume();if(summary!=null){var note=System.Threading.Interlocked.Exchange(ref summary,null);if(note!=null)Logger.LogInfo(note);}}
  void LateUpdate(){
   var round=StartOfRound.Instance;BindRound(round);
-  if(!round||!round.localPlayerController)return;
+  if(!round||!round.localPlayerController){CrewProfiler.Tick("",Time.realtimeSinceStartup,profileNote);return;}
   var pl=round.localPlayerController;
   float now=Time.unscaledTime;
   for(int i=monitors.Count-1;i>=0;i--){
@@ -167,7 +168,7 @@ public sealed class FrameCare: BaseUnityPlugin {
    cam.enabled=false;m.paused=true;
   }
   string z=pl.isPlayerDead?"spectator":pl.isInsideFactory?"facility":pl.isInHangarShipRoom?"ship":"outside";
-  Measure(z);if(z!=zone){zone=z;sum=0;slow=count=0;foreach(var m in monitors)m.frames=0;return;}
+  CrewProfiler.Tick(phase=="landed"?z:phase,Time.realtimeSinceStartup,profileNote);Measure(z);if(z!=zone){zone=z;sum=0;slow=count=0;foreach(var m in monitors)m.frames=0;return;}
   float dt=Time.unscaledDeltaTime;if(dt<=0)return;
   sum+=dt;samples[count++]=dt*1000;if(dt>.05f)slow++;
   if(sum<30&&count<samples.Length)return;
@@ -185,8 +186,94 @@ public sealed class FrameCare: BaseUnityPlugin {
  }
  void Resume(){foreach(var m in monitors)if(m.paused){if(m.cam)m.cam.enabled=true;m.paused=false;}}
  IEnumerator Restore(){var end=new WaitForEndOfFrame();while(true){yield return end;Resume();}}
- void OnDisable(){Emit(zone);last=0;Resume();}
+ void OnDisable(){CrewProfiler.Flush(profileNote);Emit(zone);last=0;Resume();}
  void OnDestroy(){UnityEngine.SceneManagement.SceneManager.sceneLoaded-=SceneLoaded;BindRound(null);RenderPipelineManager.beginCameraRendering-=Rendered;Resume();hooks.UnpatchSelf();}
 }
 
 
+
+
+// Included in FrameCare. Only the main Unity thread writes the counters.
+internal static class CrewProfiler {
+ internal class Meter {
+  public string group,name;
+  public long ticks,bytes,peak,calls;
+ }
+ internal struct Sample {public Meter meter;public long start,mem,nested,allocated;}
+ static readonly Dictionary<MethodBase,Meter> map=new Dictionary<MethodBase,Meter>();
+ static Func<long> allocated;
+ static int thread,interval,frame,samples;
+ static long nested,used;
+ static bool capture;
+ static float next;
+ static string area="orbit";
+ static readonly string[] targets={
+ "Game|PlayerControllerB|Update,LateUpdate,FixedUpdate",
+ "Game|HUDManager|Update","Game|RoundManager|Update","Game|StartOfRound|Update",
+ "Game|EnemyAI|Update","Game|MaskedPlayerEnemy|Update,DoAIInterval",
+ "LethalIntelligence|MaskedAIRevamp|FixedUpdate,LateUpdate","LethalIntelligence|GlobalItemList|Update",
+ "ModelReplacementAPI|BodyReplacementBase|LateUpdate,UpdateItemTransform",
+ "TooManyEmotes|EmoteControllerPlayer|Update,LateUpdate","TooManyEmotes|EmoteController|LateUpdate",
+ "OpenBodyCams|BodyCamComponent|LateUpdate","OpenBodyCams|OverlayManager|Update",
+ "CullFactory|CullingMethod|Update,LateUpdate",
+ "LC-Backrooms-Renewed|Backrooms|FixedUpdate"};
+ internal static void Init(Harmony h,int every,Action<string> note){
+ if(every<=0)return;
+ interval=every;thread=System.Threading.Thread.CurrentThread.ManagedThreadId;
+ try{var m=typeof(GC).GetMethod("GetAllocatedBytesForCurrentThread",Type.EmptyTypes);
+ if(m!=null){allocated=(Func<long>)Delegate.CreateDelegate(typeof(Func<long>),m);allocated();}}catch{allocated=null;}
+ foreach(var asm in AppDomain.CurrentDomain.GetAssemblies()){
+ if(asm.IsDynamic)continue;
+ string key=asm.GetName().Name;if(key=="Assembly-CSharp")key="Game";
+ Type[] types=null;
+ foreach(string row in targets){
+ var fields=row.Split('|');if(fields[0]!=key)continue;
+ if(types==null)try{types=asm.GetTypes();}catch(ReflectionTypeLoadException e){types=e.Types;}catch{break;}
+ var type=Array.Find(types,t=>t!=null&&t.Name==fields[1]);if(type==null)continue;
+ foreach(string method in fields[2].Split(',')){
+ try{
+ var m=type.GetMethod(method,BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic,null,Type.EmptyTypes,null);
+ if(m==null||m.IsAbstract||m.ContainsGenericParameters||m.GetMethodBody()==null||map.ContainsKey(m))continue;
+ map.Add(m,new Meter{group=key,name=type.Name+"."+method});
+ try{h.Patch(m,new HarmonyMethod(typeof(CrewProfiler),nameof(Before)){priority=Priority.First},new HarmonyMethod(typeof(CrewProfiler),nameof(After)){priority=Priority.Last});}
+ catch{map.Remove(m);throw;}
+ }catch(Exception e){note("LXPROF skip "+method+" "+e.GetType().Name);}
+ }
+ }
+ }
+ note("LXPROF hooks="+map.Count+" interval="+interval+" alloc="+(allocated!=null));
+ }
+ static void Before(MethodBase __originalMethod,out Sample __state){
+ __state=default;
+ if(!capture||System.Threading.Thread.CurrentThread.ManagedThreadId!=thread||!map.TryGetValue(__originalMethod,out var m))return;
+ __state.meter=m;__state.nested=nested;__state.allocated=used;
+ __state.mem=allocated==null?0:allocated();
+ __state.start=System.Diagnostics.Stopwatch.GetTimestamp();
+ }
+ static void After(Sample __state){
+ var m=__state.meter;if(m==null)return;
+ long dt=Math.Max(0,System.Diagnostics.Stopwatch.GetTimestamp()-__state.start-(nested-__state.nested));
+ long mem=allocated==null?0:Math.Max(0,allocated()-__state.mem-(used-__state.allocated));
+ nested+=dt;used+=mem;m.ticks+=dt;m.bytes+=mem;m.calls++;m.peak=Math.Max(m.peak,dt);
+ }
+ static long Us(long ticks)=> (long)Math.Round(ticks*(1000000.0/System.Diagnostics.Stopwatch.Frequency));
+ internal static void Tick(string zone,float time,Action<string> note){
+ if(interval==0)return;
+ if(capture)samples++;
+ capture=false;
+ if(area!=zone||time>=next){Flush(note);area=zone;next=time+15;}
+ nested=used=0;
+ capture=zone!=""&&++frame%interval==0;
+ }
+ internal static void Flush(Action<string> note){
+ capture=false;
+ if(samples==0)return;
+ var b=new System.Text.StringBuilder("LXPROF ").Append(area).Append(' ').Append(samples).Append(' ');
+ foreach(var m in map.Values){
+ if(m.calls==0)continue;
+ b.Append(m.group).Append(':').Append(m.name).Append(':').Append(m.calls).Append(':').Append(Us(m.ticks)).Append(':').Append(Us(m.peak)).Append(':').Append(allocated==null?-1:m.bytes).Append(',');
+ m.ticks=m.peak=m.calls=m.bytes=0;
+ }
+ note(b.ToString());samples=0;
+ }
+}
