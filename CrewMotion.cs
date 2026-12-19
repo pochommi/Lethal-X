@@ -10,6 +10,12 @@ namespace LethalIntelligence.Patches {
   private Vector3 sight;
   private Quaternion beforeTwist, afterTwist;
   private Transform chest, arm, elbow, hand;
+  private bool heavyPose;
+  private int carryLayer;
+  private Transform head;
+  private float responseAt;
+  private int response;
+  private Quaternion preResponse, postResponse;
   private PlayerControllerB modelPlayer;
   private readonly System.Collections.Generic.List<(Transform src,Transform dst)> joints=new();
   private void Snapshot(){
@@ -63,9 +69,16 @@ namespace LethalIntelligence.Patches {
     hand=itemHolder.transform.parent;
     if(!hand||!hand.parent||!hand.parent.parent)return;
     elbow=hand.parent;arm=elbow.parent;chest=arm.parent?.parent;
+    if(chest){
+     foreach(var t in chest.GetComponentsInChildren<Transform>(true)){
+      if(t.name=="spine.006" || t.name=="head"){head=t;break;}
+      if(t.name=="spine.005")head=t;
+     }
+     if(!head)head=chest;
+    }
    }
    var player=maskedEnemy.mimickingPlayer;
-   if(player&&player.performingEmote&&!isHoldingObject&&player.playerBodyAnimator){
+   if(player&&player.performingEmote&&!isHoldingObject&&!heavyPose&&player.playerBodyAnimator){
     if(modelPlayer!=player){
      modelPlayer=player;joints.Clear();
      var rig=player.playerBodyAnimator.transform;
@@ -88,10 +101,23 @@ namespace LethalIntelligence.Patches {
     beforeTwist=chest.localRotation;
     chest.rotation=Quaternion.AngleAxis(twist,Vector3.up)*chest.rotation;
     afterTwist=chest.localRotation;
-    if((pose&PointPose)!=0&&!isHoldingObject){
+    if((pose&PointPose)!=0&&!isHoldingObject&&!heavyPose){
      var forward=transform.forward;
      arm.rotation=Quaternion.FromToRotation(elbow.position-arm.position,forward)*arm.rotation;
      elbow.rotation=Quaternion.FromToRotation(hand.position-elbow.position,forward)*elbow.rotation;
+    }
+    if(head){
+     if(response!=0 && head.localRotation==postResponse)head.localRotation=preResponse;
+     int sign=pose&(Nod|Shake);
+     if(sign!=response){response=sign;responseAt=Now;}
+     if(response!=0){
+      float phase=Mathf.Clamp01((Now-responseAt)/1.08f);
+      float swing=Mathf.Sin(phase*Mathf.PI*4)*Mathf.Sin(phase*Mathf.PI);
+      preResponse=head.localRotation;
+      head.rotation=Quaternion.AngleAxis(swing*(sign==Nod?17:24),
+        sign==Nod?transform.right:Vector3.up)*head.rotation;
+      postResponse=head.localRotation;
+     }
     }
    }
   }

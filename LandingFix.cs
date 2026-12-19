@@ -5,7 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using UnityEngine;
-[BepInPlugin("celestix.landing","LazyLanding FIXED","1.2.0")]
+[BepInPlugin("celestix.landing","LazyLanding FIXED","1.3.0")]
 [BepInDependency("local.LazyLanding")]
 public class LandingFix:BaseUnityPlugin {
  static LandingFix self;
@@ -28,6 +28,27 @@ public class LandingFix:BaseUnityPlugin {
  h.Patch(AccessTools.Method(typeof(StartOfRound),"OnShipLandedMiscEvents"),prefix:new HarmonyMethod(typeof(LandingFix),nameof(End)));
  Logger.LogInfo("Landing scheduler ready");
  }catch(Exception e){Logger.LogWarning(e);h.UnpatchSelf();}
+ try{h.Patch(AccessTools.Method(typeof(ManualCameraRenderer),"SetLineToExitFromRadarTarget"),transpiler:new HarmonyMethod(typeof(LandingFix),nameof(Route)));}
+ catch(Exception e){Logger.LogWarning(e.Message);}
+ }
+ static IEnumerable<CodeInstruction> Route(IEnumerable<CodeInstruction> src){
+ var code=new List<CodeInstruction>(src);
+ for(int i=0;i<code.Count;i++){
+ var c=code[i];
+ if(c.opcode==OpCodes.Call&&c.operand is System.Reflection.MethodInfo m&&m.DeclaringType==typeof(UnityEngine.AI.NavMesh)&&m.Name=="CalculatePath"&&m.GetParameters()[2].ParameterType==typeof(int))c.operand=AccessTools.Method(typeof(LandingFix),nameof(MapPath));
+ if(c.opcode==OpCodes.Ldstr&&(string)c.operand=="Path to exit could not be calculated"&&i+1<code.Count&&code[i+1].operand is System.Reflection.MethodInfo log&&log.DeclaringType==typeof(Debug)&&log.Name=="Log"&&log.GetParameters().Length==1){code[i+1].opcode=OpCodes.Pop;code[i+1].operand=null;}
+ }
+ return code;
+ }
+ // Only cache failure of a map decoration, never AI or player paths.
+ static Vector3 from,to;
+ static int mask;
+ static float retry;
+ static bool MapPath(Vector3 a,Vector3 b,int areas,UnityEngine.AI.NavMeshPath path){
+ float now=Time.realtimeSinceStartup;
+ if(now<retry&&areas==mask&&(a-from).sqrMagnitude<.25f&&(b-to).sqrMagnitude<.01f)return false;
+ bool ok=UnityEngine.AI.NavMesh.CalculatePath(a,b,areas,path);
+ retry=ok?0:now+.3f;from=a;to=b;mask=areas;return ok;
  }
  static IEnumerable<CodeInstruction> Budget(IEnumerable<CodeInstruction> src){
  foreach(var ins in src){if(ins.opcode==OpCodes.Ldc_R8&&(double)ins.operand==8d)ins.operand=1d;yield return ins;}

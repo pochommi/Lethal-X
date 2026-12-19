@@ -1,0 +1,9 @@
+[Terminal]
+Quality = Normal
+
+[StarMap]
+Mode = ByMod
+Grouping = Mod
+ShowAllMoons = false
+ShowLockedMoons = true
+HideLockedNames = true

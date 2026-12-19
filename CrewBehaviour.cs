@@ -35,6 +35,7 @@ namespace LethalIntelligence.Patches
 
         private void InitCrew()
         {
+            agent = maskedEnemy.agent ? maskedEnemy.agent : GetComponent<NavMeshAgent>();
             rng = new System.Random(unchecked(StartOfRound.Instance.randomMapSeed + (int)maskedEnemy.NetworkObjectId * 7919));
             crewPose = LNetworkVariable<int>.Connect("crewPose." + maskedId, -1, LNetworkVariableWritePerms.Server);
             cargo = LNetworkVariable<string>.Connect("crewCargo." + maskedId, "", LNetworkVariableWritePerms.Server);
@@ -83,7 +84,7 @@ namespace LethalIntelligence.Patches
                     maskedEnemy.inSpecialAnimation || Now < nextThink) return false;
                 nextThink = Now + .25f;
                 companion = ChoosePartner();
-                if (!Valid(companion) || !SameSide(companion)) return false;
+                if (!Valid(companion)) return false;
                 if (useablePersonalities.Count == 0) return false;
                 if (maskedPersonalityInt.Value < 0 || maskedPersonalityInt.Value >= useablePersonalities.Count)
                     maskedPersonalityInt.Value = rng.Next(useablePersonalities.Count);
@@ -98,7 +99,11 @@ namespace LethalIntelligence.Patches
                 maskedEnemy.stareAtTransform = null;
                 if (maskedEnemy.currentBehaviourStateIndex != 0) maskedEnemy.SwitchToBehaviourState(0);
                 crewPose.Value = 0;
-                if (heldGrabbable) PublishPickup(heldGrabbable);
+                if (!heldGrabbable && inheritItem && !inheritItem.playerHeldBy && !inheritItem.isHeld && inheritItem.IsSpawned &&
+                    !inheritItem.isHeldByEnemy && !inheritItem.isInShipRoom && !inheritItem.isPocketed && inheritItem.grabbable)
+                    PublishPickup(inheritItem);
+                else if (heldGrabbable) PublishPickup(heldGrabbable);
+                inheritItem = null;
                 Change(Act.Approach, 0);
                 Plugin.mls.LogInfo($"Crew {maskedId} started {maskedPersonality}");
             }
@@ -139,7 +144,31 @@ namespace LethalIntelligence.Patches
                 creatureAnimator.SetBool("Crouching",maskedEnemy.crouching);
                 lastPose = pose;
             }
-            if (isHoldingObject || upperBodyAnimationsWeight > .01f) ItemAnimationSelector(creatureAnimator, maskedEnemy);
+            int visual = pose >> 8;
+            var items = StartOfRound.Instance.allItemsList.itemsList;
+            Item prop = isHoldingObject && heldGrabbable ? heldGrabbable.itemProperties :
+                visual > 0 && visual <= items.Count ? items[visual - 1] : null;
+            bool heavy = prop && (prop.twoHanded || prop.twoHandedAnimation) &&
+                prop.grabAnim != "HoldShotgun" && prop.grabAnim != "HoldJetpack";
+            if (heavy)
+            {
+                if (!heavyPose)
+                {
+                    heavyPose = true;
+                    creatureAnimator.ResetTrigger("HoldOneItem");
+                    creatureAnimator.SetTrigger("HoldLung");
+                    itemHolder.transform.localPosition = new Vector3(-.1799f,-.1014f,-.5119f);
+                    itemHolder.transform.localRotation = Quaternion.Euler(314.149f,13.06f,305.192f);
+                    carryLayer = creatureAnimator.GetLayerIndex("Item");
+                }
+                upperBodyAnimationsWeight = Mathf.MoveTowards(upperBodyAnimationsWeight,1,Time.fixedDeltaTime*7);
+                if (carryLayer >= 0) creatureAnimator.SetLayerWeight(carryLayer,upperBodyAnimationsWeight);
+            }
+            else
+            {
+                if (heavyPose) { creatureAnimator.ResetTrigger("HoldLung"); heavyPose = false; }
+                if (isHoldingObject || upperBodyAnimationsWeight > .01f) ItemAnimationSelector(creatureAnimator, maskedEnemy);
+            }
         }
 
         private void Pose(bool run, bool crouch = false)
@@ -149,6 +178,7 @@ namespace LethalIntelligence.Patches
             if (Now < danceUntil && !run) pose |= DancePose;
             if (Now < jumpUntil) pose |= Hop;
             if (Now < pointUntil && !run && !isHoldingObject) pose |= PointPose;
+            if (Now < answerUntil && !run) pose |= answer;
             if (isHoldingObject) replica=0;
             if(replica>0)pose |= replica<<8;
             if (crewPose.Value != pose) crewPose.Value = pose;
@@ -233,18 +263,20 @@ namespace LethalIntelligence.Patches
             {
                 companion = ChoosePartner();
                 met = returning = delivered = false;
+                escorting = toShip = false;
                 wanted = null;
                 door = null;
                 Change(Act.Approach, 0);
                 if (!Valid(companion)) { StopAndLook(Here + transform.forward); return; }
             }
+            if (CrewPriorities()) return;
             if (!SameSide(companion))
             {
                 if (act != Act.Exit)
                 {
                     door = null;
                     wanted = null;
-                    nextExit = Now + Range(2.5f, 6);
+                    nextExit = Now + (escorting || returning ? .3f : Range(1.2f, 3));
                     Change(Act.Exit, 0);
                 }
                 CrossDoor();
@@ -307,6 +339,13 @@ namespace LethalIntelligence.Patches
                 Attack(distance);
                 return;
             }
+            if (delivered && companion.isInHangarShipRoom)
+            {
+                if (act != Act.Follow) Change(Act.Follow,0);
+                if (distance > 4) Walk(Partner);
+                else StopAndLook(Partner + Vector3.up*1.5f);
+                return;
+            }
             if (distance > 13 && act != Act.Follow) { wanted = null; Change(Act.Follow, 0); }
             if (act == Act.Fetch || act == Act.Notice)
             {
@@ -324,7 +363,7 @@ namespace LethalIntelligence.Patches
             {
                 if ((Here - waypoint).sqrMagnitude < 2 || (act == Act.Lure && distance > 8))
                     StopAndLook(Partner + Vector3.up, act == Act.Hide);
-                else Walk(waypoint);
+                else Walk(waypoint, act == Act.Pass);
                 return;
             }
             if (act != Act.Follow) Change(Act.Follow, 0);
@@ -350,6 +389,14 @@ namespace LethalIntelligence.Patches
 
         private void Follow(float distance)
         {
+            if (distance > 1.5f && distance < 5f && Now >= nextAnswer &&
+                Visible(maskedEnemy.eye.position, companion.gameplayCamera.transform.position))
+            {
+                answer = rng.Next(2) == 0 ? Nod : Shake;
+                nextAnswer = Now + Range(14,32);
+                answerUntil = Now + 1.1f;
+            }
+            if (Now < answerUntil) { StopAndLook(Partner + Vector3.up * 1.55f); return; }
             if(distance<5 && distance>1.5f && Now>=nextPoint && !isHoldingObject){
                 nextPoint=Now+Range(15,35);
                 if(rng.Next(3)==0)pointUntil=Now+1.6f;
@@ -395,20 +442,14 @@ namespace LethalIntelligence.Patches
                 Change(Act.Breaker, 9);
                 return;
             }
-            if (roll < 18)
-            {
-                waypoint = Partner + companion.transform.forward * 5 + companion.transform.right * side * 2;
-                Change(Act.Pass, Range(2, 4));
-                return;
-            }
+            if (roll < 32 && Excursion()) return;
             bool cover = maskedPersonality == Personality.Stealthy || maskedPersonality == Personality.Aggressive;
             if (roll < (cover ? 90 : 68) && PickCorner(cover))
             {
                 Change(cover ? Act.Hide : Act.Lure, Range(5, 9));
                 return;
             }
-            gaze = Here + Vector3.up + Quaternion.Euler(0, Range(-120, 120), 0) * transform.forward * 5;
-            Change(Act.Watch, Range(1, 2.4f));
+            if (!Excursion()) { Change(Act.Follow, 0); Follow(Vector3.Distance(Here, Partner)); }
         }
 
         private bool PickCorner(bool cover)
@@ -454,19 +495,24 @@ namespace LethalIntelligence.Patches
             maskedEnemy.KillPlayerAnimationServerRpc((int)companion.playerClientId);
         }
 
+        // HeavyScrap's cooperative objects need two networked players. A one-agent grab would
+        // desynchronise their carry state. Ordinary two-handed items are supported below.
+        internal static bool MultiCarrier(GrabbableObject item) => item && item.GetType().FullName == "HeavyScrap.HeavyCargo";
+
         private bool Available(GrabbableObject item)
         {
             if (!item || !item.isActiveAndEnabled || !item.IsSpawned || !item.grabbable || item.isHeld ||
                 item.isHeldByEnemy || item.isInShipRoom || item.isPocketed || item.playerHeldBy || !item.itemProperties) return false;
             if (item is WalkieTalkie) return maskedPersonality == Personality.Deceiving && !item.isBeingUsed;
-            return item.itemProperties.isScrap && !item.itemProperties.twoHanded && !(item is LungProp);
+            return item.itemProperties.isScrap && !(item is LungProp) && !MultiCarrier(item);
         }
 
-        private GrabbableObject FindLoot()
+        private GrabbableObject FindLoot(bool independent = false)
         {
             if (!GlobalItemList.Instance) return null;
             GrabbableObject best = null;
-            float score = maskedPersonality == Personality.Cunning ? 121 : 64;
+            float radius2 = independent && escorting ? 324 : 121;
+            float score = independent || maskedPersonality == Personality.Cunning ? radius2 : 64;
             var eye = companion.gameplayCamera.transform;
             bool watched = Vector3.Dot(eye.forward, (Here + Vector3.up - eye.position).normalized) > .67f;
             foreach (var item in GlobalItemList.Instance.allitems)
@@ -474,7 +520,7 @@ namespace LethalIntelligence.Patches
                 if (!Available(item)) continue;
                 Vector3 point = item.transform.position;
                 float cost = (point - Here).sqrMagnitude;
-                if (cost > 121 || (point - Partner).sqrMagnitude > 144) continue;
+                if (cost > radius2 || (independent ? item is WalkieTalkie : (point - Partner).sqrMagnitude > 144)) continue;
                 if (item is WalkieTalkie) cost *= .05f;
                 else if (watched && Vector3.Dot(eye.forward, (point - eye.position).normalized) > .45f) cost *= .5f;
                 if (cost >= score || !Visible(Here + Vector3.up, point + Vector3.up * .2f)) continue;
@@ -556,8 +602,8 @@ namespace LethalIntelligence.Patches
             item.floorYRot = -1;
             item.fallTime = 0;
             item.hasHitGround = false;
-            if (int.TryParse(fields[5], out int index) && index >= 0 && index < round.allPlayerScripts.Length)
-                round.allPlayerScripts[index].SetItemInElevator(ship, ship, item);
+            // Vanilla non-player delivery calls CollectNewScrapForThisRound, including HUD and deduplication.
+            EnemyAI.SetItemInElevatorNonPlayer(ship, ship, item);
             heldGrabbable = closestGrabbable = null;
             isHoldingObject = false;
             itemDroped = true;
@@ -574,7 +620,7 @@ namespace LethalIntelligence.Patches
                 agent.SetDestination(maskedEnemy.destination);
                 return;
             }
-            if (!door && Now >= nextDoorCheck)
+            if (!door && Now >= nextDoorCheck && entrancesTeleportArray != null)
             {
                 nextDoorCheck = Now + 1;
                 float best = float.MaxValue;
@@ -590,7 +636,12 @@ namespace LethalIntelligence.Patches
                     door = exit;
                 }
             }
-            if (!door) return;
+            if (!door)
+            {
+                if (RoundManager.Instance && !maskedEnemy.isOutside && RoundManager.Instance.insideAINodes?.Length > 0)
+                    Patrol();
+                return;
+            }
             if ((Here - door.entrancePoint.position).sqrMagnitude > 5) { Walk(door.entrancePoint.position, true); return; }
             var other = getTeleportDestination(door);
             if (other.HasValue)
@@ -615,8 +666,8 @@ namespace LethalIntelligence.Patches
             Plugin.mls.LogInfo($"Crew {maskedId} delivered {heldGrabbable.name}");
             ReleaseCargo(true);
             delivered = true;
-            returning = false;
-            Change(Act.Betray, Range(.55f, 1.2f));
+            returning = escorting = false;
+            ReturnOrStay();
         }
     }
 }

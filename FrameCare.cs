@@ -8,7 +8,7 @@ using System.Reflection.Emit;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.3.0")]
+[BepInPlugin("celestix.framecare","CelestiX FrameCare FIXED","1.4.0")]
 [DefaultExecutionOrder(31000)]
 public sealed class FrameCare: BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.framecare");
@@ -68,7 +68,8 @@ public sealed class FrameCare: BaseUnityPlugin {
  s.Logger.LogInfo("LXMARK "+__state+" "+s.phase);
  }
  static void Done(System.Reflection.MethodBase __originalMethod,int __state){
- var s=instance;int d=Ms()-__state;if(s&&d>s.cost){s.cost=d;s.slowest=__originalMethod.Name;}
+ var s=instance;int d=Ms()-__state;if(s&&d>s.cost){s.cost=d;s.slowest=__originalMethod.Name.Replace("_","");}
+ if(s&&d>=100)s.Logger.LogInfo("LXLOAD "+__originalMethod.DeclaringType.Name+"."+__originalMethod.Name+" "+d+"ms");
  }
  void Measure(string area){
  int at=Ms();long ticks=phase=="orbit"?0:Cpu();long cpu=prevTicks==0||ticks==0?-1:ticks-prevTicks;prevTicks=ticks;int gc=GC.CollectionCount(0);
@@ -86,6 +87,10 @@ public sealed class FrameCare: BaseUnityPlugin {
  }
  void Instrument(){
  instance=this;
+ foreach(var method in new[]{"StartOfRound:SceneManager_OnLoadComplete1","UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded","Unity.Netcode.NetworkSceneManager:OnSceneLoaded","Unity.AI.Navigation.NavMeshSurface:UpdateNavMesh","RoundManager:LoadNewLevel","RoundManager:SpawnOutsideEnemies"}){
+  try{var m=AccessTools.Method(method);if(m!=null&&m.GetMethodBody()!=null)hooks.Patch(m,new HarmonyMethod(typeof(FrameCare),nameof(Enter)){priority=Priority.First},new HarmonyMethod(typeof(FrameCare),nameof(Done)){priority=Priority.Last});}
+  catch(Exception e){Logger.LogWarning(method+" "+e.Message);}
+ }
  foreach(var method in new[]{"StartOfRound:StartGame","StartOfRound:openingDoorsSequence","StartOfRound:OnShipLandedMiscEvents","StartOfRound:ShipLeave","StartOfRound:ShipHasLeft","RoundManager:GenerateNewFloor","RoundManager:FinishGeneratingLevel","RoundManager:SpawnScrapInLevel","RoundManager:SpawnMapObjects","RoundManager:SpawnSyncedProps","RoundManager:GeneratedFloorPostProcessing","RoundManager:SpawnOutsideHazards","LazyLanding+Runner:RunJobs"}){
  try{var m=AccessTools.Method(method);if(m!=null)hooks.Patch(m,new HarmonyMethod(typeof(FrameCare),nameof(Enter)),new HarmonyMethod(typeof(FrameCare),nameof(Done)));}
  catch(Exception e){Logger.LogWarning(method+" "+e.Message);}
@@ -98,12 +103,26 @@ public sealed class FrameCare: BaseUnityPlugin {
  if(level&&scene.name==level.sceneName)Logger.LogInfo("LXMARK "+Ms()+" scene");
  }
  Action<string> profileNote;
+ FieldInfo roomsInstance,roomPlayers;
+ float nextRoomCheck;
+ bool inRooms;
+ bool InsideRooms(ulong client,float now){
+  if(roomsInstance==null||roomPlayers==null)return false;
+  if(now<nextRoomCheck)return inRooms;
+  nextRoomCheck=now+.2f;
+  try{
+   var room=roomsInstance.GetValue(null) as Component;
+   inRooms=room&&roomPlayers.GetValue(room) is Unity.Netcode.NetworkList<ulong> ids&&ids.Contains(client);
+  }catch{inRooms=false;}
+  return inRooms;
+ }
  void Start(){profileNote=s=>Logger.LogInfo(s);CrewProfiler.Init(hooks,Mathf.Clamp(Config.Bind("Profiler","SampleEvery",7,"0 disables sampling; 1 samples every frame").Value,0,120),profileNote);UnityEngine.SceneManagement.SceneManager.sceneLoaded+=SceneLoaded;Instrument();
   foreach(var a in AppDomain.CurrentDomain.GetAssemblies()){
    if(a.IsDynamic||a.GetName().Name!="LC-Backrooms-Renewed"||a.ManifestModule.ModuleVersionId.ToString()!="5e23b726-f2cc-4177-b736-79460c71e521")continue;
    try{
     var t=a.GetType("VELDDev.BackroomsRenewed.Generation.CellBehaviour");
  var room=a.GetType("VELDDev.BackroomsRenewed.BackroomsManagement.Backrooms");
+ roomsInstance=AccessTools.Field(room,"Instance");roomPlayers=AccessTools.Field(room,"PlayersInBackrooms");
  foreach(var name in new[]{"SetupBackroomsClientRpc","BuildVariantLayout"}){
  var method=AccessTools.Method(room,name);
  if(method!=null)hooks.Patch(method,new HarmonyMethod(typeof(FrameCare),nameof(Enter)),new HarmonyMethod(typeof(FrameCare),nameof(Done)));
@@ -167,7 +186,7 @@ public sealed class FrameCare: BaseUnityPlugin {
    if(now>=m.next){m.next=Mathf.Max(now,m.next+1f/cap)+((now-m.next)>1f/cap?1f/cap:0);continue;}
    cam.enabled=false;m.paused=true;
   }
-  string z=pl.isPlayerDead?"spectator":pl.isInsideFactory?"facility":pl.isInHangarShipRoom?"ship":"outside";
+  string z=pl.isPlayerDead?"spectator":InsideRooms(pl.playerClientId,now)?"backrooms":pl.isInsideFactory?"facility":pl.isInHangarShipRoom?"ship":"outside";
   CrewProfiler.Tick(phase=="landed"?z:phase,Time.realtimeSinceStartup,profileNote);Measure(z);if(z!=zone){zone=z;sum=0;slow=count=0;foreach(var m in monitors)m.frames=0;return;}
   float dt=Time.unscaledDeltaTime;if(dt<=0)return;
   sum+=dt;samples[count++]=dt*1000;if(dt>.05f)slow++;

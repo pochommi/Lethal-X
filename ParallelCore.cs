@@ -8,14 +8,17 @@ using BepInEx;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-[BepInPlugin("celestix.parallelcore","CelestiX ParallelCore","0.1.0")]
-public sealed class ParallelCore:BaseUnityPlugin {
+[BepInPlugin("celestix.parallelcore","CelestiX ParallelCore","0.2.0")]
+public sealed partial class ParallelCore:BaseUnityPlugin {
  readonly Harmony hooks=new Harmony("celestix.parallelcore");
  int epoch,busy;
  float check,changed;
  string pending="",cached="",message;
  readonly Dictionary<string,int> scenes=new Dictionary<string,int>(StringComparer.OrdinalIgnoreCase);
  void Start(){
+ InitNative();
+ InstallModels();
+ StartCoroutine(MoonWarmup());
  for(int i=0;i<SceneManager.sceneCountInBuildSettings;i++){
  var path=SceneUtility.GetScenePathByBuildIndex(i);
  if(!string.IsNullOrEmpty(path))scenes[Path.GetFileNameWithoutExtension(path)]=i;
@@ -27,6 +30,7 @@ public sealed class ParallelCore:BaseUnityPlugin {
  var iterator=room.GetNestedType("<GenerateBackrooms>d__36",BindingFlags.NonPublic|BindingFlags.Public);
  var move=AccessTools.Method(iterator,"MoveNext");
  hooks.Patch(move,transpiler:new HarmonyMethod(typeof(ParallelCore),nameof(Slice)));
+ if(grid!=null)StartCoroutine(RoomWorker());
  Logger.LogInfo("Backrooms placement scheduler active");
  }catch(Exception e){Logger.LogWarning(e.Message);}
  }
@@ -68,5 +72,5 @@ public sealed class ParallelCore:BaseUnityPlugin {
  }catch(Exception e){Interlocked.Exchange(ref message,"LXWARM skipped "+e.GetType().Name);}
  finally{Interlocked.Exchange(ref busy,0);}
  }
- void OnDestroy(){Interlocked.Increment(ref epoch);hooks.UnpatchSelf();}
+ void OnDestroy(){Interlocked.Increment(ref epoch);release?.Invoke();hooks.UnpatchSelf();}
 }
