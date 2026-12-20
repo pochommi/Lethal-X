@@ -1,0 +1,2815 @@
+[​​​​​ - LethalLevelLoader Settings -]
+
+## Controls what type of debug logs you recieve, If you use mods, Keep this set to User, If you create content with LethalLeveLoader, set this to Developer
+# Setting type: DebugType
+# Default value: User
+# Acceptable values: User, Developer, IAmBatby, All
+LethalLevelLoader Debugging Mode = User
+
+## What LethalLevelLoader displays next to each moon in the >moons Terminal listing.
+# Setting type: PreviewInfoType
+# Default value: Weather
+# Acceptable values: Price, Difficulty, Weather, History, All, None, Vanilla, Override
+Terminal >Moons PreviewInfo Default = Weather
+
+## How LethalLevelLoader sorts each moon in the >moons Terminal listing.
+# Setting type: SortInfoType
+# Default value: None
+# Acceptable values: Price, Difficulty, Tag, LastTraveled, None
+Terminal >Moons SortInfo Default = None
+
+## How LethalLevelLoader filters each moon in the >moons Terminal listing.
+# Setting type: FilterInfoType
+# Default value: None
+# Acceptable values: Price, Weather, Tag, TraveledThisQuota, TraveledThisRun, None
+Terminal >Moons FilterInfo Default = None
+
+## The format used to display odds using the >simulate Terminal keyword.
+# Setting type: SimulateInfoType
+# Default value: Percentage
+# Acceptable values: Percentage, Rarity, All
+Terminal >Simulate Results Type Default = Percentage
+
+## The amount of moons that will be in each automatically generated group.
+# Setting type: Int32
+# Default value: 3
+Moons Catalogue Group Split Count = 3
+
+## Enable dynamic weights injection on every landing, based on Level & Dungeon MatchingProperties set by mod authors.
+# Setting type: Boolean
+# Default value: true
+Inject Dynamic Matching Weights = true
+
+## A list of bundles to skip from loading completely. NOTE: Not all bundles may be fine to skip, some may expect specific assets to be always loaded.
+# Setting type: String
+# Default value: examplebundle.lethalbundle
+Bundle Loading Blacklist = examplebundle.lethalbundle
+
+## Enable this to allow the following three settings to function.
+# Setting type: Boolean
+# Default value: false
+Override DungeonGenerator Parameters = false
+
+## Enable or disable asynchronous generation.
+# Setting type: Boolean
+# Default value: true
+Generate Asynchronously = true
+
+## Maximum delay every frame during generation, in milliseconds.
+# Setting type: Single
+# Default value: 1
+Max Async Frame Milliseconds = 1
+
+## Maximum number of generation attempts before failing to generate.
+# Setting type: Int32
+# Default value: 50
+Retry Count = 50
+
+[​​​​​​​​​Custom Dungeon:  Art Gallery]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Rend:300,Dine:120,Titan:30,Artifice:180,Embrion:200,Olympus:28,Seichi:2,Corrosion:10,Humidity:190,Collateral:45,Submersion:150,Pinnacle:235,Pineapple:300,Orion:300,Oreo:300,HAHAHAHHAHAHAHAHA OREO HAHAHAHAHA:300,Auralis:90,Summit:52,StarlancerZero:150,StarlancerZero:150,Drive:300,Temper:100,Cambrian:300,Celest:133,Experimentation:1,Assurance:1,March:1,Vow:1,Adamance:1,Offense:1,Archaic:30,Cubatres:9999999
+
+Dungeon Injection Settings - Dynamic Level Tags List = Paid:40,WMrichmanor:30000,WMforestmanor:3000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Asten Laboratory]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Lua:300,Alacrity:300,Thrive:150,Hyx:9999999,Sorrow:900,Coralation:3000
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMfacilities:5000,WMtoyfacilities:15000,WMlabs:30000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Atlantean Citadel]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Azure:150,Olympus:1200,StarlancerZero:150,Cambrian:100,Kiri:300
+
+Dungeon Injection Settings - Dynamic Level Tags List = Custom:10,Vanilla:10,WMtemple:30000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Carnival]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Manuland:150,Bozoros:300
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMcarnival:30000,WMall:30000,Custom:1,Vanilla:1
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Deep Sewers]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Narcotic:99999999,Artifice:150,March:180,Offense:150,Assurance:50,Hollowed:100,Cambrian:9999999
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMrichmanor:5000,WMprison:5000,WMsewer:30000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Expanded facility]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Researcher_6_x1753B:999999,Release:999999,Experimentation:300,March:300,Titan:300,Assurance:300,Adamance:300,Offense:300,Rend:5,Dine:7,Vow:300,Embrion:300,Artifice:64
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMwarstorage:5000,WMfacilities:30000,WMtoyfacilities:30000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Expanded Mineshaft]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 0
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Descent:9999999,Dine:300,Court:50,Experimentation:3,Assurance:40,Adamance:135,Offense:200,Rend:28,Dine:140,Vow:250,Titan:115,Embrion:44,Artifice:213
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMmines:30000,WMprison:5000,WMtemple:3000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Fractured Complex]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Experimentation:300,Vow:78,Assurance:125,March:65,Adamance:31,Offense:78,Rend:2,Dine:49,Titan:150,Embrion:266,Artifice:16,Court:100,Empra:9999999
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMwarstorage:5000,WMfacilities:30000,WMtoyfacilities:15000,WMlabs:15000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Grand Armory]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = true
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 3
+
+General Settings - Restrict Dungeon Size Scaler = 0
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = experimentation:30,assurance:30,vow:30,march:60,adamance:60,offense:150,rend:70,dine:70,titan:300,Artifice:250,Embrion:100,Gorgonzola:300,Collateral:25,Vertigo:160,Hydro:20,Icebound:43,Submersion:122,Devastation:41,Corrosion:300,Seichi:69,Bozoros:60,Kanema:69,Olympus:80,Arelion:170,Selector:999999999
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMwarstorage:30000,WMmines:500,WMsewer:5000,WMall:30000,WMfacilities:5000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Greenhouse]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = March:15,Court:100,Faith:999999,Spine:999999
+
+Dungeon Injection Settings - Dynamic Level Tags List = Custom:3,Vanilla:3,WMall:30000,WMrichmanor:40,WMwarstorage:40,WMfacilities:40,WMfun:40,WMcarnival:40,WMtoyfacilities:40,WMlabs:40,WMmines:40,WMprison:40,WMtemple:40,WMsewer:40,WMforestmanor:40
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Rubber Rooms]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Artifice:235,Elasticity:300,Kanema:300,Seichi:99,Psychsanctum:300,March:30,Vow:250,Arelion:30,StarlancerZero:150,Temper:200,Sorrow:300,Court:100,Xenphir:9999999
+
+Dungeon Injection Settings - Dynamic Level Tags List = Custom:40,Vanilla:40,WMfun:1000,WMmines:2000,WMprison:30000,WMtemple:1000,WMforestmanor:3000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Spooky manor]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Crowd:999999,Court:50,Experimentation:1,Adamance:13,Offense:4,Rend:300,Dine:300,Vow:3,Titan:57,Embrion:10,Artifice:151,Kiri:600,Manuland:600
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMrichmanor:30000,WMfacilities:500,WMforestmanor:30000,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​​Custom Dungeon:  Toy Store]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = experimentation:15,assurance:5,vow:100,march:80,adamance:220,offense:10,rend:300,dine:160,titan:30,Embrion:150,Artifice:150,Devastation:150,Collateral:25,Vertigo:43,Hydro:300,Icebound:111,Submersion:222,Devastation:18,Gorgonzola:300,Seichi:233,Kanema:300,Olympus:20,Arelion:1,Bozoros:252,Pinnacle:50,Fray:60,Temper:50,Archaic:30,Pelagia:400,Court:50
+
+Dungeon Injection Settings - Dynamic Level Tags List = WMfun:30000,WMcarnival:5000,WMtoyfacilities:15000,WMlabs:2500,WMall:30000
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​​Custom Level:  132 Trite]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 850
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 32
+
+Scrap Settings - Maximum Scrap Item Spawns = 36
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Plastic fish:1,Metal sheet:1,Laser pointer:1,Ring:1,Egg beater:1,Jar of pickles:1,Airhorn:1,Clown horn:1,Cash register:1,Candy:1,Gold bar:1,Homemade flashbang:1,Gift:1,Flask:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 9
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 9
+
+Enemy Settings - Inside Enemies Spawning List = Hoarding bug:27,Puffer:22,Crawler:15,Spring:16,Nutcracker:20,Clay Surgeon:17,Bunker Spider:5,Centipede:4,Flowerman:3,Blob:3,Jester:3
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:5,Manticoil:60,Docile Locust Bees:77
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Spring:16,MouthDog:44,Earth Leviathan:2,Nutcracker:5
+
+[​​​​​​​​Custom Level:  134 Oldred]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 720
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 28
+
+Scrap Settings - Maximum Scrap Item Spawns = 40
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Magic 7 ball:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Blob:35,Crawler:25,Girl:3,Flowerman:8,Hoarding bug:8,Jester:3,Masked:8,Nutcracker:19,Puffer:30,Spring:10
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:82,Manticoil:65
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Crawler:7,Masked:16,MouthDog:24,Spring:31,Baboon hawk:36,RadMech:80
+
+[​​​​​​​​Custom Level:  135 Duckstroid14]
+
+Content Author Disabled Automatic Configuration File Warning = false
+
+[​​​​​​​​Custom Level:  141 Filitrios]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 300
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 24
+
+Scrap Settings - Maximum Scrap Item Spawns = 28
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Toy robot:9,Teeth:11,Magic 7 ball:9,Laser pointer:11,Soccer ball:9,Toy train:11,Toy cube:9,Plastic cup:11,Zed Dog:1,Control pad:9,Clown horn:11,Airhorn:9
+
+Enemy Settings - Maximum Inside Enemy Power Count = 16
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Bunker Spider:52,Girl:30,Nutcracker:28,Blob:16,Butler:13,Hoarding bug:11,Crawler:10,Flowerman:5,Lasso:3,Jester:2
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:28,Manticoil:74,Docile Locust Bees:9,GiantKiwi:16
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Nutcracker:83,Masked:58,MouthDog:25,ForestGiant:2
+
+[​​​​​​​​Custom Level:  1412 Centrus]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 715
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 23
+
+Scrap Settings - Maximum Scrap Item Spawns = 26
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Fancy lamp:21,Golden cup:16,Flask:37,Mug:30,Hairdryer:10,Gift:31,Control pad:27,Gold bar:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 11
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Butler:64,Nutcracker:16,Bunker Spider:43,Spring:89,Centipede:30,Clay Surgeon:12,Blob:36
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:98,Docile Locust Bees:59
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:22,Spring:24
+
+[​​​​​​​​Custom Level:  147 Gratar]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 430
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 22
+
+Scrap Settings - Maximum Scrap Item Spawns = 24
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:4,V-type engine:8,Metal sheet:5,Big bolt:25,Gold bar:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Blob:24,Centipede:3,Crawler:31,Girl:1,Flowerman:6,Flowerman:6,Puffer:39,Bunker Spider:11
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:66,Manticoil:66,Red Locust Bees:9
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:62,Crawler:10,MouthDog:54
+
+[​​​​​​​​Custom Level:  154 Etern]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 750
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 26
+
+Scrap Settings - Maximum Scrap Item Spawns = 29
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Flask:18,Comedy:6,Tragedy:6,Teeth:2,Chemical jug:2,Toy robot:2,Remote:2,Clown horn:2,Airhorn:2,Egg beater:2,Laser pointer:2,Gold bar:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 17
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Blob:74,Centipede:75,Crawler:24,Jester:9,Masked:72,Nutcracker:49,Spring:12,Clay Surgeon:12
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:30,Manticoil:62,Nutcracker:6,Red Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:2,ForestGiant:70,Nutcracker:22
+
+[​​​​​​​​Custom Level:  164 Dreck]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 200
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 23
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:15,V-type engine:13,Plastic fish:12,Metal sheet:31,Laser pointer:31,Big bolt:24,Bottles:51,Ring:47,Steering wheel:19,Cookie pan:2,Egg beater:7,Jar of pickles:10,Dust pan:25,Airhorn:10,Clown horn:6,Cash register:14,Candy:9,Gold bar:7,Stop sign:15,Homemade flashbang:14,Gift:0,Flask:14,Old phone:20,Perfume bottle:28
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 4
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:24,Bunker Spider:25,Hoarding bug:21,Flowerman:3,Crawler:16,Blob:63,Girl:1,Puffer:10,Nutcracker:8,Clay Surgeon:8
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:22,Crawler:1
+
+[​​​​​​​​Custom Level:  214 Release]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1750
+
+General Settings - Day Speed Multiplier = 0.7
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 26
+
+Scrap Settings - Maximum Scrap Item Spawns = 32
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Plastic fish:9,Laser pointer:19,Big bolt:4,Bottles:24,Ring:34,Jar of pickles:12,Dust pan:2,Airhorn:12,Clown horn:24,Cash register:6,Candy:15,Gold bar:1,Stop sign:6,Homemade flashbang:6,Gift:2,Flask:42,Toy train:30,Control pad:23,Golden cup:31,Clock:9,Toy cube:18,Toy robot:27
+
+Enemy Settings - Maximum Inside Enemy Power Count = 21
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 17
+
+Enemy Settings - Inside Enemies Spawning List = Bunker Spider:82,Hoarding bug:77,Blob:56,Nutcracker:1,Jester:2,Spring:35,Clay Surgeon:36
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:59,Manticoil:56,Docile Locust Bees:4,GiantKiwi:68
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:41,Earth Leviathan:4,Baboon hawk:25
+
+[​​​​​​​​Custom Level:  234 Motra]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 15
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 17
+
+Scrap Settings - Maximum Scrap Item Spawns = 20
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:1,V-type engine:1,Plastic fish:1,Metal sheet:1,Laser pointer:1,Big bolt:1,Bottles:1,Ring:1,Steering wheel:1,Cookie pan:1,Egg beater:1,Jar of pickles:1,Dust pan:1,Airhorn:1,Clown horn:1,Cash register:1,Candy:1,Gold bar:1,Yield sign:1,Homemade flashbang:1,Gift:1,Flask:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 5
+
+Enemy Settings - Inside Enemies Spawning List = Hoarding bug:7,Bunker Spider:6,Flowerman:62,Crawler:11,Blob:11,Centipede:2,Spring:1,Masked:24
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:34,Manticoil:86,Docile Locust Bees:4
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:68,ForestGiant:20
+
+[​​​​​​​​Custom Level:  235 Calist]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 25
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Big bolt:6,Metal sheet:8,Large axle:5,Red soda:9,Mug:13
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 3
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 12
+
+Enemy Settings - Inside Enemies Spawning List = Spring:4,Bunker Spider:43,Nutcracker:15,Masked:10,Jester:2,Blob:30,Crawler:8
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = RadMech:100
+
+[​​​​​​​​Custom Level:  240 Alcatras]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 400
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 22
+
+Scrap Settings - Maximum Scrap Item Spawns = 30
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Big bolt:2,Bell:9,Teeth:2,Golden cup:10
+
+Enemy Settings - Maximum Inside Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 13
+
+Enemy Settings - Inside Enemies Spawning List = Bunker Spider:52,Hoarding bug:49,Centipede:32,Flowerman:16,Butler:14,Masked:14,Crawler:6,Maneater:4
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:71,Tulip Snake:54,Red Locust Bees:24,Docile Locust Bees:6,GiantKiwi:50
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:48,ForestGiant:19,MouthDog:1,Earth Leviathan:11
+
+[​​​​​​​​Custom Level:  25 FissionC]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 600
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 28
+
+Scrap Settings - Maximum Scrap Item Spawns = 34
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = V-type engine:13,Bottles:12,Gold bar:2,Yield sign:9
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 7
+
+Enemy Settings - Inside Enemies Spawning List = Blob:40,Centipede:31,Crawler:21,Docile Locust Bees:41,Girl:1,Butler Bees:2,Hoarding bug:18,Jester:2,Masked:18,MouthDog:2,Nutcracker:28,Bunker Spider:19,Spring:8,Butler:14,Clay Surgeon:8
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Blob:11,Docile Locust Bees:4,Manticoil:14,Jester:100,Red Locust Bees:39
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Blob:30,Crawler:2,Nutcracker:2,MouthDog:22
+
+[​​​​​​​​Custom Level:  288 Berunah]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 120
+
+General Settings - Day Speed Multiplier = 0.75
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 11
+
+Scrap Settings - Maximum Scrap Item Spawns = 18
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:55,V-type engine:70,Plastic fish:12,Metal sheet:40,Laser pointer:4,Big bolt:70,Bottles:29,Ring:11,Steering wheel:35,Cookie pan:28,Egg beater:29,Jar of pickles:23,Dust pan:32,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:0,Yield sign:32,Homemade flashbang:0,Gift:0,Easter egg:5
+
+Enemy Settings - Maximum Inside Enemy Power Count = 4
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:39,Bunker Spider:78,Hoarding bug:4,Flowerman:32,Crawler:3,Blob:4,Puffer:34,Nutcracker:1,Masked:3,Hoarding bug:1
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:75,Earth Leviathan:28
+
+[​​​​​​​​Custom Level:  29 Faith]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 410
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 26
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Plastic fish:12,Laser pointer:4,Big bolt:30,Bottles:19,Ring:18,Steering wheel:18,Jar of pickles:51,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:1,Gift:1,Flask:42,Perfume bottle:13,Fancy lamp:18,Golden cup:18,Magnifying glass:18
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 10
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:54,Bunker Spider:63,Hoarding bug:53,Flowerman:33,Blob:21,Puffer:14,Butler:34
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:55,Manticoil:77,Docile Locust Bees:61,Earth Leviathan:8,GiantKiwi:85
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:28,Earth Leviathan:69
+
+[​​​​​​​​Custom Level:  328 Crowd]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 120
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 23
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Plastic fish:9,Laser pointer:19,Big bolt:4,Bottles:24,Ring:34,Jar of pickles:12,Dust pan:2,Airhorn:12,Clown horn:24,Cash register:6,Candy:15,Gold bar:1,Stop sign:6,Homemade flashbang:6,Gift:2,Flask:42,Toy train:30,Control pad:23,Golden cup:31,Clock:9,Toy cube:18,Toy robot:27
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:6,Bunker Spider:59,Hoarding bug:40,Blob:31,Girl:1,Puffer:12,Nutcracker:1,Jester:2,Spring:15
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:9,Manticoil:35,Docile Locust Bees:35,GiantKiwi:60
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:75,ForestGiant:27,Earth Leviathan:4
+
+[​​​​​​​​Custom Level:  35 Lecaro]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 630
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 50
+
+Scrap Settings - Maximum Scrap Item Spawns = 60
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:1,V-type engine:1,Plastic fish:1,Metal sheet:1,Laser pointer:1,Big bolt:1,Bottles:1,Ring:1,Steering wheel:1,Cookie pan:1,Egg beater:1,Jar of pickles:1,Dust pan:1,Airhorn:1,Clown horn:1,Cash register:1,Candy:1,Gold bar:1,Yield sign:1,Homemade flashbang:1,Gift:1,Flask:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Bunker Spider:58,Flowerman:19,Blob:31,Nutcracker:18,Crawler:10,Girl:1,Puffer:6,Docile Locust Bees:6,Spring:13,Clay Surgeon:6
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:100
+
+[​​​​​​​​Custom Level:  354 Demetrica]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1200
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 25
+
+Scrap Settings - Maximum Scrap Item Spawns = 35
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:2,V-type engine:3,Plastic fish:4,Metal sheet:5,Laser pointer:4,Big bolt:5,Bottles:4,Ring:3,Steering wheel:3,Cookie pan:2,Egg beater:4,Jar of pickles:2,Dust pan:4,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:1,Yield sign:2,Homemade flashbang:5,Gift:5,Flask:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 69
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 3
+
+Enemy Settings - Inside Enemies Spawning List = Clay Surgeon:12,Nutcracker:17,Spring:33,Jester:20,Girl:2,Hoarding bug:23,Maneater:19
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:2,Spring:37
+
+[​​​​​​​​Custom Level:  36 Gloom]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 220
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 26
+
+Scrap Settings - Maximum Scrap Item Spawns = 32
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = V-type engine:2,Big bolt:2,Remote:2,Stop sign:2,Tea kettle:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 3
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 4
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:45,Crawler:9,Girl:2,Flowerman:58,ForestGiant:1,Butler:33,Hoarding bug:49,Puffer:75,Bunker Spider:85,Maneater:100
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Flowerman:100,GiantKiwi:18
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Centipede:8,Flowerman:17,Bunker Spider:71,Clay Surgeon:3
+
+[​​​​​​​​Custom Level:  363 Dormant]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 360
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 25
+
+Scrap Settings - Maximum Scrap Item Spawns = 30
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:25,V-type engine:11,Plastic fish:17,Metal sheet:2,Laser pointer:24,Chemical jug:34,Bottles:32,Gold bar:4,Cash register:3,Fancy lamp:9,Golden cup:16,Zed Dog:3,Big bolt:21,Cookie pan:17,Stop sign:9
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 7
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:0,Hoarding bug:20,Flowerman:88,Puffer:65,Bunker Spider:62,Docile Locust Bees:21,Blob:65
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:12,Red Locust Bees:68
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:21
+
+[​​​​​​​​Custom Level:  397 Chasm]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 220
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 21
+
+Scrap Settings - Maximum Scrap Item Spawns = 25
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:5,V-type engine:2,Metal sheet:7,Laser pointer:2,Big bolt:4,Bottles:6,Ring:7,Steering wheel:6,Cookie pan:5,Egg beater:6,Jar of pickles:1,Dust pan:5,Airhorn:4,Clown horn:3,Cash register:1,Candy:1,Gold bar:5
+
+Enemy Settings - Maximum Inside Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:20,Bunker Spider:26,Flowerman:40,Blob:24,Hoarding bug:54,Cadaver Growths:4,Stingray:33
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:38,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:20,Baboon hawk:48
+
+[​​​​​​​​Custom Level:  398 Roart]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 680
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 9
+
+Scrap Settings - Maximum Scrap Item Spawns = 12
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Gold bar:100
+
+Enemy Settings - Maximum Inside Enemy Power Count = 9
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 9
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 5
+
+Enemy Settings - Inside Enemies Spawning List = Flowerman:22,Blob:47,Girl:1,Puffer:47,Spring:26,Clay Surgeon:26,Maneater:2
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Docile Locust Bees:48,GiantKiwi:38
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:40
+
+[​​​​​​​​Custom Level:  4 Thalasso]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 350
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 30
+
+Scrap Settings - Maximum Scrap Item Spawns = 38
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:1,V-type engine:1,Plastic fish:1,Metal sheet:1,Laser pointer:1,Big bolt:1,Bottles:1,Ring:1,Steering wheel:1,Cookie pan:1,Egg beater:1,Jar of pickles:1,Dust pan:1,Airhorn:1,Clown horn:1,Cash register:1,Candy:1,Gold bar:1,Yield sign:1,Homemade flashbang:1,Gift:1,Flask:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 0
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Blob:58,Crawler:25,Centipede:23,Girl:4,Maneater:12,Docile Locust Bees:10,Jester:3,Hoarding bug:18
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Bunker Spider:4,Hoarding bug:10,MouthDog:16
+
+[​​​​​​​​Custom Level:  42 Cosmocos]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 2300
+
+General Settings - Day Speed Multiplier = 0.5
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 50
+
+Scrap Settings - Maximum Scrap Item Spawns = 66
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:4,V-type engine:4,Flask:4,Magnifying glass:4,Stop sign:4,Homemade flashbang:4,Big bolt:4
+
+Enemy Settings - Maximum Inside Enemy Power Count = 22
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 3
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:44,Girl:3,Flowerman:90,Hoarding bug:3,Jester:1,MouthDog:1,Puffer:19,Bunker Spider:54,Spring:16,Maneater:4,Clay Surgeon:25
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:70,Flowerman:100
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Flowerman:90,Jester:1
+
+[​​​​​​​​Custom Level:  42 Hyx]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 3000
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 30
+
+Scrap Settings - Maximum Scrap Item Spawns = 50
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:1,V-type engine:1,Plastic fish:1,Metal sheet:1,Laser pointer:1,Big bolt:1,Bottles:1,Ring:1,Steering wheel:1,Cookie pan:1,Egg beater:1,Jar of pickles:1,Dust pan:1,Airhorn:1,Clown horn:1,Cash register:1,Candy:1,Gold bar:1,Yield sign:2,Homemade flashbang:2,Gift:3,Flask:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 25
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 20
+
+Enemy Settings - Inside Enemies Spawning List = Blob:20,Butler:20,Centipede:20,Clay Surgeon:20,Crawler:20,Girl:5,Flowerman:20,Hoarding bug:20,Jester:5,Lasso:5,Masked:20,MouthDog:20,Nutcracker:20,Puffer:20,Bunker Spider:20,Spring:20,Earth Leviathan:5,Maneater:16
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:63,ForestGiant:19,Earth Leviathan:5,Maneater:1
+
+[​​​​​​​​Custom Level:  422 Glimmer]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 2100
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 25
+
+Scrap Settings - Maximum Scrap Item Spawns = 35
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Bottles:2,Ring:2,Steering wheel:1,Cookie pan:1,Egg beater:1,Jar of pickles:1,Dust pan:1,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:1,Homemade flashbang:2,Gift:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:44,Girl:3,Flowerman:2,Hoarding bug:3,Jester:1,MouthDog:1,Puffer:19,Bunker Spider:54,Spring:16,Maneater:4,Clay Surgeon:25
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:70,Flowerman:7
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Flowerman:5
+
+[​​​​​​​​Custom Level:  426 Dune]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 550
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 25
+
+Scrap Settings - Maximum Scrap Item Spawns = 33
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:1,V-type engine:1,Plastic fish:1,Metal sheet:1,Laser pointer:1,Chemical jug:4,Bottles:1,Gold bar:1,Cash register:1,Fancy lamp:17,Golden cup:22,Ring:1,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 10
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:3,Hoarding bug:7,Puffer:79,Bunker Spider:80,Masked:81,Stingray:53,Girl:2,Clay Surgeon:9,Butler:30
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:66,Red Locust Bees:29
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:100,Earth Leviathan:180,RadMech:1,Baboon hawk:55
+
+[​​​​​​​​Custom Level:  44 Atlantica]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 130
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 19
+
+Scrap Settings - Maximum Scrap Item Spawns = 22
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Plastic fish:7,Jar of pickles:3,Bell:4,Gift:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 15
+
+Enemy Settings - Inside Enemies Spawning List = Blob:31,Centipede:11,Crawler:27,Flowerman:7,Butler:8,Hoarding bug:36,Jester:4,Puffer:37,Bunker Spider:12
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:36,Manticoil:74
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:16,Centipede:1,Hoarding bug:93
+
+[​​​​​​​​Custom Level:  452 Selector]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1400
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 30
+
+Scrap Settings - Maximum Scrap Item Spawns = 39
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:10,V-type engine:4,Plastic fish:10,Metal sheet:8,Laser pointer:16,Chemical jug:20,Bottles:6,Gold bar:13,Cash register:10,Fancy lamp:11,Golden cup:16,Ring:11,Zed Dog:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:41,Hoarding bug:63,Flowerman:88,Puffer:49,Spring:42,Jester:3,Spring:10,Bunker Spider:47,Masked:30
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:20,Docile Locust Bees:12,Red Locust Bees:150,GiantKiwi:140
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:11,ForestGiant:21
+
+[​​​​​​​​Custom Level:  455 Heap]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 16
+
+Scrap Settings - Maximum Scrap Item Spawns = 22
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:17,V-type engine:16,Plastic fish:10,Metal sheet:5,Laser pointer:22,Bottles:6,Cookie pan:16,Cash register:10,Dust pan:11,Golden cup:1,Ring:1,Zed Dog:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Hoarding bug:80,Puffer:34,Cadaver Growths:2,Centipede:38,Bunker Spider:47,Maneater:2
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:34
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:21
+
+[​​​​​​​​Custom Level:  46 Infernis]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 280
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 17
+
+Scrap Settings - Maximum Scrap Item Spawns = 21
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Stop sign:9,Airhorn:4,Clown horn:4,Ring:7,Gold bar:1,Ring:4
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Blob:7,Centipede:26,Crawler:12,Girl:2,Flowerman:15,Hoarding bug:40,Red Locust Bees:20,Bunker Spider:61
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:74,Manticoil:52,Red Locust Bees:17,Bunker Spider:29
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:57,MouthDog:37,Bunker Spider:44,RadMech:3
+
+[​​​​​​​​Custom Level:  475 Extort]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 520
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 23
+
+Scrap Settings - Maximum Scrap Item Spawns = 27
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:22,V-type engine:22,Plastic fish:3,Metal sheet:3,Laser pointer:16,Big bolt:54,Bottles:32,Ring:1,Steering wheel:31,Cookie pan:22,Egg beater:38,Jar of pickles:2,Dust pan:50,Airhorn:7,Clown horn:11,Cash register:3,Candy:18,Gold bar:1,Yield sign:25,Homemade flashbang:6,Gift:1,Stop sign:18,Fancy lamp:11,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 17
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Flowerman:9,Puffer:2,Nutcracker:2,Clay Surgeon:4,Masked:20,Butler:32,Spring:6
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:73,Manticoil:59,Docile Locust Bees:24,GiantKiwi:16
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:17,ForestGiant:17
+
+[​​​​​​​​Custom Level:  48 Desolation]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 510
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 19
+
+Scrap Settings - Maximum Scrap Item Spawns = 27
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Flask:23,Big bolt:4,Homemade flashbang:3,Stop sign:3,Gold bar:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 17
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:12,Crawler:31,Jester:2,Nutcracker:22,Red Locust Bees:18,Bunker Spider:36,Spring:4,Maneater:20,Lasso:1
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:52,Manticoil:74,Red Locust Bees:22,GiantKiwi:34
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:65
+
+[​​​​​​​​Custom Level:  495 Narcotic]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1500
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 26
+
+Scrap Settings - Maximum Scrap Item Spawns = 31
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:5,V-type engine:5,Plastic fish:12,Laser pointer:26,Big bolt:1,Bottles:2,Ring:23,Steering wheel:5,Cookie pan:1,Egg beater:3,Jar of pickles:10,Zed Dog:1,Airhorn:7,Clown horn:6,Cash register:6,Candy:1,Gold bar:10,Yield sign:8,Homemade flashbang:3,Gift:4,Flask:42,Chemical jug:10,Toy robot:47,Toy train:47,Control pad:16,Clock:20,Fancy lamp:13,Golden cup:39
+
+Enemy Settings - Maximum Inside Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 15
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 13
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:5,Bunker Spider:67,Flowerman:99,Crawler:4,Blob:40,Girl:1,Nutcracker:1,Jester:1,Spring:10
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:42,Manticoil:46,Docile Locust Bees:52,GiantKiwi:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:27,ForestGiant:4,Baboon hawk:76
+
+[​​​​​​​​Custom Level:  537 Cubatres]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1500
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 26
+
+Scrap Settings - Maximum Scrap Item Spawns = 28
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:3,V-type engine:3,Plastic fish:3,Metal sheet:3,Laser pointer:3,Big bolt:3,Bottles:3,Ring:3,Steering wheel:3,Cookie pan:5,Egg beater:3,Jar of pickles:3,Dust pan:3,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:1,Yield sign:3,Homemade flashbang:3,Gift:17,Flask:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 25
+
+Enemy Settings - Inside Enemies Spawning List = Clay Surgeon:25,Masked:14,Nutcracker:25,Bunker Spider:13,Girl:1,Flowerman:10,Maneater:47
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52,GiantKiwi:68
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = RadMech:25,MouthDog:43,ForestGiant:45,Baboon hawk:47
+
+[​​​​​​​​Custom Level:  555 Empra]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 2500
+
+General Settings - Day Speed Multiplier = 0.5
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 28
+
+Scrap Settings - Maximum Scrap Item Spawns = 28
+
+Scrap Settings - Minimum Total Scrap Value = 200
+
+Scrap Settings - Maximum Total Scrap Value = 9999
+
+Scrap Settings - Scrap Spawning List = Gold bar:60,Bell:88,Magnifying glass:88,Ring:60,Zed Dog:1,Golden cup:88
+
+Enemy Settings - Maximum Inside Enemy Power Count = 9
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Jester:56,Nutcracker:56,Spring:56,Clay Surgeon:56,Bunker Spider:56,Baboon hawk:23
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52,GiantKiwi:4
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:60,ForestGiant:3,Earth Leviathan:15
+
+[​​​​​​​​Custom Level:  57 Asteroid13]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 23
+
+Scrap Settings - Maximum Scrap Item Spawns = 25
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Mug:7,Remote:6,Old phone:4,Magnifying glass:4,Fancy lamp:3,Cash register:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 1
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 20
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:2,Girl:1,Hoarding bug:2,Bunker Spider:2,Spring:96,Maneater:6
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Spring:100
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Masked:4,Spring:100
+
+[​​​​​​​​Custom Level:  58 Hyve]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 22
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Gift:40,Easter egg:15,Garbage lid:35,Teeth:24,Flask:34,Plastic cup:26,Chemical jug:16,Metal sheet:8,Toy train:6,V-type engine:10,Zed Dog:1,Cash register:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 18
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 18
+
+Enemy Settings - Inside Enemies Spawning List = Red Locust Bees:65,Butler:66,Crawler:4,Masked:1,Bunker Spider:23,Clay Surgeon:23
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:100
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Red Locust Bees:35,Hoarding bug:35
+
+[​​​​​​​​Custom Level:  648 Repress]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1250
+
+General Settings - Day Speed Multiplier = 0.75
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 28
+
+Scrap Settings - Maximum Scrap Item Spawns = 38
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:12,V-type engine:13,Plastic fish:12,Comedy:17,Laser pointer:12,Gift:17,Bottles:24,Ring:31,Teeth:19,Gold bar:6,Hairdryer:7,Magnifying glass:20,Perfume bottle:23,Old phone:18,Red soda:3,Steering wheel:16,Toothpaste:2,Toy cube:6,Toy train:12,Tragedy:16,Yield sign:8,Zed Dog:1,Bell:8,Chemical jug:10
+
+Enemy Settings - Maximum Inside Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 3
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 4
+
+Enemy Settings - Inside Enemies Spawning List = Flowerman:1,Crawler:16,Spring:7,Blob:32,Clay Surgeon:30,Jester:4,Girl:1,Bunker Spider:18,Nutcracker:31
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:43,Docile Locust Bees:46,GiantKiwi:2
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:36,ForestGiant:4
+
+[​​​​​​​​Custom Level:  67 Utril]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 180
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 20
+
+Scrap Settings - Maximum Scrap Item Spawns = 27
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Large axle:1,V-type engine:1,Plastic fish:1,Metal sheet:1,Laser pointer:1,Big bolt:1,Bottles:1,Ring:1,Steering wheel:1,Cookie pan:1,Egg beater:1,Jar of pickles:1,Dust pan:1,Airhorn:1,Clown horn:1,Cash register:1,Candy:1,Gold bar:1,Yield sign:1,Homemade flashbang:1,Gift:1,Flask:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 24
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 9
+
+Enemy Settings - Inside Enemies Spawning List = Bunker Spider:80,Puffer:69,Hoarding bug:12,Centipede:7,Flowerman:7,Girl:6,Blob:5
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:66,Bunker Spider:72,Puffer:72,Manticoil:48,Red Locust Bees:3,GiantKiwi:40
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Puffer:57,Bunker Spider:43
+
+[​​​​​​​​Custom Level:  672 Vindict]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 580
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 22
+
+Scrap Settings - Maximum Scrap Item Spawns = 28
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:10,V-type engine:4,Plastic fish:10,Metal sheet:8,Laser pointer:4,Chemical jug:20,Bottles:6,Gold bar:10
+
+Enemy Settings - Maximum Inside Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 5
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:10,Hoarding bug:21,Flowerman:24,Crawler:4,Blob:7,Puffer:41,Nutcracker:1,Spring:20
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:11,Baboon hawk:3
+
+[​​​​​​​​Custom Level:  724 Descent]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 520
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 24
+
+Scrap Settings - Maximum Scrap Item Spawns = 28
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:22,V-type engine:22,Plastic fish:3,Metal sheet:3,Laser pointer:16,Big bolt:54,Bottles:32,Ring:1,Steering wheel:31,Cookie pan:22,Egg beater:38,Jar of pickles:2,Dust pan:50,Airhorn:7,Clown horn:11,Cash register:3,Candy:18,Gold bar:1,Yield sign:25,Homemade flashbang:6,Gift:1,Stop sign:18,Fancy lamp:11,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 15
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 17
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:4,Bunker Spider:74,Flowerman:26,Crawler:3,Blob:37,Girl:1,Puffer:8,Nutcracker:4,Clay Surgeon:4,Masked:10,Butler:2
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:61,Manticoil:38,Docile Locust Bees:61,GiantKiwi:7
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:19,ForestGiant:1,Earth Leviathan:43,Baboon hawk:23
+
+[​​​​​​​​Custom Level:  733 Spine]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 660
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 25
+
+Scrap Settings - Maximum Scrap Item Spawns = 30
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:4,V-type engine:0,Plastic fish:2,Metal sheet:1,Laser pointer:1,Chemical jug:2,Bottles:1,Gold bar:1,Cash register:1,Fancy lamp:1,Golden cup:1,Ring:1,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 14
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:64,Hoarding bug:93,Puffer:49,Bunker Spider:76,Blob:71,Maneater:12,Cadaver Growths:31
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:20,Docile Locust Bees:12,Red Locust Bees:69
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:43,ForestGiant:88,Earth Leviathan:11
+
+[​​​​​​​​Custom Level:  76 Acidir]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 580
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 33
+
+Scrap Settings - Maximum Scrap Item Spawns = 38
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 900
+
+Scrap Settings - Scrap Spawning List = Ring:2,Airhorn:1,Clown horn:1,Magnifying glass:2,Golden cup:4,Magic 7 ball:2,Comedy:3,Tragedy:3,Painting:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Crawler:48,Girl:10,Flowerman:21,Hoarding bug:57,Jester:14,Masked:22,Butler:38,Puffer:66,Spring:4,Clay Surgeon:20
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:94,Manticoil:41,Red Locust Bees:6,GiantKiwi:75
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:29,ForestGiant:46,Puffer:74,Clay Surgeon:5
+
+[​​​​​​​​Custom Level:  84 Junic]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 23
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Bell:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 9
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Baboon hawk:8,Blob:31,Centipede:57,Flowerman:6,Hoarding bug:55,Masked:17,Puffer:38,Bunker Spider:51,Butler:8,Maneater:2
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Docile Locust Bees:55,Manticoil:36,Red Locust Bees:10,Tulip Snake:50,GiantKiwi:35
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Tulip Snake:82,ForestGiant:36,Bunker Spider:48,Puffer:7
+
+[​​​​​​​​Custom Level:  842 Core]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 900
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 24
+
+Scrap Settings - Maximum Scrap Item Spawns = 32
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:18,V-type engine:38,Laser pointer:22,Big bolt:4,Bottles:17,Ring:50,Steering wheel:4,Cookie pan:1,Dust pan:3,Airhorn:6,Clown horn:8,Cash register:28,Candy:1,Gold bar:18,Yield sign:1,Homemade flashbang:5,Gift:17,Flask:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Bunker Spider:11,Girl:3,Nutcracker:6,Jester:2,Masked:7,Clay Surgeon:7,Spring:20,Butler:24,Crawler:31
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:85,ForestGiant:5
+
+[​​​​​​​​Custom Level:  842 Roart]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 680
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 9
+
+Scrap Settings - Maximum Scrap Item Spawns = 12
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Gold bar:100
+
+Enemy Settings - Maximum Inside Enemy Power Count = 11
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 9
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Flowerman:22,Blob:47,Girl:1,Puffer:47,Spring:26,Clay Surgeon:26,Maneater:2,Cadaver Growths:4
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Docile Locust Bees:48,GiantKiwi:38
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Baboon hawk:81,Feiopar:53
+
+[​​​​​​​​Custom Level:  934 Carnate]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1600
+
+General Settings - Day Speed Multiplier = 0.85
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 38
+
+Scrap Settings - Maximum Scrap Item Spawns = 45
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Toy cube:59,Toy robot:49,Airhorn:8,Clown horn:11,Toy train:28,Bottles:36
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 12
+
+Enemy Settings - Inside Enemies Spawning List = Jester:13,Nutcracker:31,Spring:35,Puffer:106,Clay Surgeon:16,Stingray:96,Girl:1,Hoarding bug:70,Masked:40
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:106,Manticoil:34,Docile Locust Bees:80
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:45,ForestGiant:75,Clay Surgeon:30,Masked:12
+
+[​​​​​​​​Custom Level:  94 Polarus]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 650
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 22
+
+Scrap Settings - Maximum Scrap Item Spawns = 25
+
+Scrap Settings - Minimum Total Scrap Value = 900
+
+Scrap Settings - Maximum Total Scrap Value = 2000
+
+Scrap Settings - Scrap Spawning List = Ring:14,Cash register:3,Magnifying glass:5,Fancy lamp:6,Golden cup:8,Perfume bottle:9
+
+Enemy Settings - Maximum Inside Enemy Power Count = 18
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 17
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Blob:31,Crawler:16,Girl:1,Flowerman:13,Hoarding bug:28,Nutcracker:31,Puffer:30,Earth Leviathan:8,Spring:14,Butler:29,Clay Surgeon:6
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Blob:18,Docile Locust Bees:26,Manticoil:87,GiantKiwi:17
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Blob:68,ForestGiant:7,MouthDog:50,Earth Leviathan:32,RadMech:3
+
+[​​​​​​​​Custom Level:  942 Glace]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 780
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 25
+
+Scrap Settings - Maximum Scrap Item Spawns = 30
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:14,Bottles:19,Tragedy:6,Toy train:15,Toy cube:18,Toy robot:26,Perfume bottle:5,Magnifying glass:6,Hairdryer:12,Gift:6,Fancy lamp:16,Golden cup:14,Gold bar:3,Painting:23,Clown horn:16,Cash register:1,Airhorn:14
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 7
+
+Enemy Settings - Inside Enemies Spawning List = Maneater:4,Hoarding bug:21,Masked:16,Crawler:11,Blob:15,Bunker Spider:37,Nutcracker:22,Centipede:27,Butler:8
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:74,Docile Locust Bees:52,Red Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:24,ForestGiant:16,Bunker Spider:16
+
+[​​​​​​​​Custom Level:  98 Galetry]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = false
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 8
+
+Scrap Settings - Maximum Scrap Item Spawns = 12
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:80,V-type engine:90,Plastic fish:12,Metal sheet:88,Laser pointer:4,Big bolt:80,Bottles:19,Ring:3,Steering wheel:32,Cookie pan:5,Egg beater:10,Jar of pickles:10,Dust pan:32,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:1,Yield sign:6,Homemade flashbang:22,Gift:17,Flask:42
+
+Enemy Settings - Maximum Inside Enemy Power Count = 4
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:51,Bunker Spider:58,Hoarding bug:28,Flowerman:13,Crawler:16,Blob:31,Girl:1,Puffer:28,Nutcracker:1
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:75,ForestGiant:0,Earth Leviathan:56
+
+[​​​​​​​​Custom Level:  994 Xenphir]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 2200
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 35
+
+Scrap Settings - Maximum Scrap Item Spawns = 44
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:10,V-type engine:4,Plastic fish:10,Metal sheet:8,Laser pointer:16,Chemical jug:20,Bottles:6,Gold bar:13,Cash register:10,Fancy lamp:11,Golden cup:16,Ring:11,Zed Dog:3
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 0
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Masked:30,Girl:2,Flowerman:46,Maneater:25,Butler:40,Butler:40
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:15
+
+[​​​​​​​​Custom Level:  End]
+
+Content Author Disabled Automatic Configuration File Warning = false
+
+[​​​​​​​​Custom Level:  Researcher6x1753B]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = true
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 16
+
+Scrap Settings - Maximum Scrap Item Spawns = 19
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:4,V-type engine:20,Big bolt:36,Metal sheet:32,Chemical jug:14,Gold bar:1,Flask:17,Dust pan:27,Egg beater:18
+
+Enemy Settings - Maximum Inside Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 0
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 1
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:127,Hoarding bug:134,Bunker Spider:132,Crawler:24,Cadaver Growths:1
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Spring:135
+
+[​​​​​​​Vanilla Dungeon:  Facility (Level1Flow)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Experimentation:300,Assurance:300,Vow:300,Adamance:300,Rend:5,Dine:7,Offense:64,Titan:300,Artifice:64,Liquidation:118,Embrion:300,Duckstroid-14:4,Descent:300,Extort:100,Acidir:3,Alcatras:220,Galetry:300,Hyve:100,Asteroid-13:140,Atlantica:50,Berunah:75,Calist:180,Core:240,Cosmocos:150,Crowd:1,Cubatres:110,Demetrica:150,Desolation:220,Dreck:300,Empra:300,End:300,Etern:200,Faith:10,Filitrios:20,Fission-C:180,Gloom:30,Gratar:290,Thalasso:80,Hyx:150,Infernis:78,Junic:120,Lecaro:1,Motra:200,Narcotic:300,Oldred:279,Polarus:150,Release:300,Repress:300,Roart:250,Trite:140,Utril:140
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​Vanilla Dungeon:  Facility (Level1Flow3Exits)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = March:300,March:300
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​Vanilla Dungeon:  Facility (Level1FlowExtraLarge)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​Vanilla Dungeon:  Facility3Exits (Level1Flow3Exits)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = March:300,March:300
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​Vanilla Dungeon:  FacilityExtraLarge (Level1FlowExtraLarge)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​Vanilla Dungeon:  Haunted Mansion (Level2Flow)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Experimentation:1,Assurance:3,Vow:3,Adamance:8,Rend:300,Dine:300,Offense:4,Titan:57,Artifice:151,Liquidation:300,Embrion:10,Duckstroid-14:295,Descent:1,Extort:200,Acidir:294,Alcatras:50,Galetry:1,Hyve:50,Asteroid-13:30,Atlantica:200,Berunah:125,Calist:100,Core:1,Cosmocos:150,Crowd:300,Cubatres:10,Demetrica:1,Desolation:20,Dreck:1,Empra:0,End:1,Etern:1,Faith:289,Filitrios:200,Fission-C:1,Gloom:70,Gratar:5,Thalasso:200,Hyx:150,Infernis:2,Junic:70,Lecaro:1,Motra:30,Narcotic:1,Oldred:1,Polarus:120,Release:1,Repress:20,Roart:50,Trite:130,Utril:20
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​​Vanilla Dungeon:  Mineshaft (Level3Flow)]
+
+Enable Content Configuration = false
+
+General Settings - Enable Dynamic Dungeon Size Restriction = false
+
+General Settings - Minimum Dungeon Size Multiplier = 1
+
+General Settings - Maximum Dungeon Size Multiplier = 1
+
+General Settings - Restrict Dungeon Size Scaler = 1
+
+Dungeon Injection Settings - Manual Mod Names List = Default Values Were Empty
+
+Dungeon Injection Settings - Manual Level Names List = Experimentation:3,Assurance:40,Vow:192,Adamance:48,Rend:28,Dine:17,Offense:300,Titan:115,Artifice:213,Embrion:44,Duckstroid-14:1,Descent:1,Extort:1,Acidir:3,Alcatras:30,Galetry:0,Hyve:150,Asteroid-13:130,Atlantica:50,Berunah:1,Calist:20,Core:60,Cosmocos:0,Crowd:1,Cubatres:180,Demetrica:149,Desolation:60,Dreck:1,Empra:0,End:1,Etern:99,Faith:1,Filitrios:0,Fission-C:120,Gloom:200,Gratar:5,Thalasso:120,Hyx:150,Infernis:220,Junic:110,Lecaro:298,Motra:70,Narcotic:1,Oldred:20,Polarus:30,Release:1,Repress:1,Roart:0,Trite:30,Utril:140
+
+Dungeon Injection Settings - Dynamic Level Tags List = Default Values Were Empty
+
+Dungeon Injection Settings - Dynamic Route Price List = Default Values Were Empty
+
+[​​​​​​Vanilla Level:  20 Adamance]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 14
+
+Scrap Settings - Maximum Scrap Item Spawns = 17
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:30,V-type engine:40,Plastic fish:32,Metal sheet:16,Big bolt:31,Toy cube:17,Laser pointer:8,Bottles:44,Remote:24,Cookie pan:40,Toy robot:9,Magnifying glass:21,Stop sign:40,Tea kettle:32,Jar of pickles:20,Mug:12,Red soda:12,Steering wheel:12,Old phone:4,Rubber Ducky:25,Egg beater:50,Brush:46,Bottles:24,Bell:37,Chemical jug:41,Airhorn:13,Clown horn:9,Cash register:7,Yield sign:16,Homemade flashbang:21,Gift:23,Flask:30,Whoopie cushion:20,Easter egg:50,Toilet paper:40,Plastic cup:16,Garbage lid:19,Control pad:16
+
+Enemy Settings - Maximum Inside Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 11
+
+Enemy Settings - Inside Enemies Spawning List = Girl:1,Lasso:0,Bunker Spider:61,Centipede:41,Blob:36,Flowerman:33,Spring:17,Crawler:27,Hoarding bug:41,Jester:1,Puffer:33,Nutcracker:2,Masked:2,Clay Surgeon:14,Maneater:5,Cadaver Growths:200,Stingray:17
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:63,Docile Locust Bees:28,Red Locust Bees:12,Tulip Snake:7,GiantKiwi:4
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:14,MouthDog:19,Earth Leviathan:6,RadMech:3,Baboon hawk:52
+
+[​​​​​​Vanilla Level:  21 Offense]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 14
+
+Scrap Settings - Maximum Scrap Item Spawns = 19
+
+Scrap Settings - Minimum Total Scrap Value = 100
+
+Scrap Settings - Maximum Total Scrap Value = 250
+
+Scrap Settings - Scrap Spawning List = Large axle:94,V-type engine:80,Plastic fish:28,Metal sheet:65,Big bolt:89,Toy cube:18,Laser pointer:10,Bottles:46,Remote:15,Cookie pan:6,Toy robot:9,Magnifying glass:20,Stop sign:27,Tea kettle:24,Teeth:11,Old phone:8,Airhorn:15,Clown horn:18,Yield sign:28,Homemade flashbang:13,Gift:19,Easter egg:19,Comedy:10,Flask:40,Control pad:40,Toilet paper:18,Plastic cup:19,Garbage lid:31,Clock:6,Toy train:6,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 12
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:30,Bunker Spider:46,Hoarding bug:16,Flowerman:3,Crawler:54,Blob:35,Spring:27,Puffer:7,Nutcracker:2,Maneater:7,Stingray:16
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:100
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:100,ForestGiant:9,Earth Leviathan:37,Baboon hawk:60,RadMech:5
+
+[​​​​​​Vanilla Level:  220 Assurance]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 13
+
+Scrap Settings - Maximum Scrap Item Spawns = 16
+
+Scrap Settings - Minimum Total Scrap Value = 100
+
+Scrap Settings - Maximum Total Scrap Value = 250
+
+Scrap Settings - Scrap Spawning List = Large axle:30,V-type engine:40,Plastic fish:10,Metal sheet:23,Big bolt:59,Toy cube:31,Laser pointer:8,Bottles:58,Remote:13,Cookie pan:49,Toy robot:6,Magnifying glass:17,Stop sign:34,Tea kettle:32,Jar of pickles:20,Mug:12,Red soda:12,Steering wheel:19,Old phone:7,Hairdryer:4,Egg beater:34,Brush:26,Bottles:53,Bell:16,Clown horn:10,Airhorn:10,Cash register:3,Yield sign:17,Homemade flashbang:14,Gift:13,Flask:12,Whoopie cushion:11,Comedy:5,Tragedy:3,Easter egg:32,Toilet paper:19,Control pad:15,Plastic cup:19,Garbage lid:31,Soccer ball:23,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 6
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:93,Bunker Spider:69,Hoarding bug:78,Flowerman:14,Crawler:24,Blob:28,Girl:1,Puffer:14,Nutcracker:1,Clay Surgeon:3,Maneater:15,Stingray:10
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:100,Docile Locust Bees:46,Red Locust Bees:43,Tulip Snake:3,GiantKiwi:8
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:78,ForestGiant:1,Earth Leviathan:95,Baboon hawk:20
+
+[​​​​​​Vanilla Level:  41 Experimentation]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 8
+
+Scrap Settings - Maximum Scrap Item Spawns = 12
+
+Scrap Settings - Minimum Total Scrap Value = 80
+
+Scrap Settings - Maximum Total Scrap Value = 450
+
+Scrap Settings - Scrap Spawning List = Large axle:80,V-type engine:90,Plastic fish:12,Metal sheet:88,Laser pointer:4,Big bolt:80,Bottles:19,Ring:3,Steering wheel:32,Cookie pan:5,Egg beater:10,Jar of pickles:10,Dust pan:32,Airhorn:3,Clown horn:3,Cash register:3,Candy:2,Gold bar:1,Yield sign:6,Homemade flashbang:22,Gift:17,Flask:42,Easter egg:5
+
+Enemy Settings - Maximum Inside Enemy Power Count = 4
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 5
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 8
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:51,Bunker Spider:58,Hoarding bug:28,Flowerman:13,Crawler:16,Blob:31,Girl:1,Puffer:28,Nutcracker:1,Stingray:2
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Red Locust Bees:22,Manticoil:74,Docile Locust Bees:52
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:75,ForestGiant:1,Earth Leviathan:56,RadMech:3
+
+[​​​​​​Vanilla Level:  44 Liquidation]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = false
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 28
+
+Scrap Settings - Maximum Scrap Item Spawns = 45
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:37,V-type engine:40,Plastic fish:16,Big bolt:55,Fancy lamp:27,Toy cube:20,Jar of pickles:8,Laser pointer:10,Golden cup:27,Painting:14,Bell:49,Ring:15,Toy robot:49,Toothpaste:31,Brush:16,Pill bottle:15,Perfume bottle:14,Mug:21,Bottles:42,Magnifying glass:37,Hairdryer:49,Old phone:45,Red soda:48,Teeth:37,Magic 7 ball:30,Rubber Ducky:47,Tea kettle:47,Airhorn:39,Clown horn:31,Homemade flashbang:13,Gift:17,Tragedy:46,Comedy:43,Whoopie cushion:43
+
+Enemy Settings - Maximum Inside Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 13
+
+Enemy Settings - Inside Enemies Spawning List = Girl:28,Lasso:0,Bunker Spider:59,Centipede:54,Blob:20,Flowerman:62,Spring:44,Crawler:54,Hoarding bug:38,Jester:56,Puffer:16,Nutcracker:71,Masked:32
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Default Values Were Empty
+
+[​​​​​​Vanilla Level:  5 Embrion]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 150
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 14
+
+Scrap Settings - Maximum Scrap Item Spawns = 17
+
+Scrap Settings - Minimum Total Scrap Value = 100
+
+Scrap Settings - Maximum Total Scrap Value = 250
+
+Scrap Settings - Scrap Spawning List = Large axle:81,V-type engine:80,Plastic fish:28,Metal sheet:100,Big bolt:66,Toy cube:25,Laser pointer:6,Bottles:52,Remote:28,Cookie pan:52,Toy robot:43,Magnifying glass:14,Stop sign:28,Tea kettle:23,Teeth:12,Old phone:8,Airhorn:23,Clown horn:18,Yield sign:14,Homemade flashbang:9,Gift:17,Easter egg:52,Control pad:14,Toilet paper:45,Soccer ball:26
+
+Enemy Settings - Maximum Inside Enemy Power Count = 8
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 70
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:15,Bunker Spider:23,Hoarding bug:86,Flowerman:3,Crawler:30,Blob:42,Spring:25,Puffer:35,Nutcracker:22,Clay Surgeon:36
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = MouthDog:3,ForestGiant:3,Earth Leviathan:9,RadMech:100
+
+[​​​​​​Vanilla Level:  56 Vow]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 12
+
+Scrap Settings - Maximum Scrap Item Spawns = 15
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:25,V-type engine:25,Plastic fish:30,Metal sheet:16,Big bolt:31,Toy cube:17,Laser pointer:8,Bottles:30,Remote:19,Cookie pan:49,Toy robot:6,Magnifying glass:21,Stop sign:40,Tea kettle:40,Jar of pickles:27,Mug:18,Red soda:12,Steering wheel:17,Old phone:7,Rubber Ducky:24,Egg beater:56,Brush:46,Bottles:24,Bell:33,Chemical jug:46,Airhorn:10,Clown horn:35,Cash register:5,Yield sign:16,Homemade flashbang:14,Gift:12,Flask:30,Whoopie cushion:38,Easter egg:28,Toilet paper:34,Garbage lid:27,Control pad:12,Plastic cup:22,Soccer ball:22,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 7
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 17
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:48,Bunker Spider:40,Hoarding bug:63,Flowerman:80,Crawler:9,Blob:28,Spring:6,Puffer:19,Clay Surgeon:14,Maneater:53,Stingray:19
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:100,Red Locust Bees:36,Docile Locust Bees:40,Tulip Snake:3,GiantKiwi:14
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:100,MouthDog:3,Earth Leviathan:7,Baboon hawk:22,Feiopar:100,RadMech:1
+
+[​​​​​​Vanilla Level:  61 March]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 13
+
+Scrap Settings - Maximum Scrap Item Spawns = 17
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:77,V-type engine:72,Plastic fish:28,Metal sheet:83,Big bolt:89,Toy cube:18,Laser pointer:3,Bottles:67,Remote:16,Cookie pan:24,Toy robot:2,Magnifying glass:4,Stop sign:29,Tea kettle:24,Gold bar:4,Cash register:3,Clown horn:43,Airhorn:34,Candy:3,Red soda:2,Yield sign:8,Gift:24,Flask:42,Easter egg:65,Garbage lid:20,Control pad:11,Plastic cup:27,Toilet paper:32,Soccer ball:21,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 14
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 12
+
+Enemy Settings - Inside Enemies Spawning List = Centipede:38,Bunker Spider:64,Hoarding bug:36,Flowerman:47,Crawler:66,Blob:15,Spring:10,Puffer:9,Jester:1,Nutcracker:3,Maneater:9,Stingray:65
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:83,Docile Locust Bees:39,Red Locust Bees:70,Tulip Snake:1
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:64,MouthDog:49,Earth Leviathan:10,Baboon hawk:35,Feiopar:28
+
+[​​​​​​Vanilla Level:  68 Artifice]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 1500
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 26
+
+Scrap Settings - Maximum Scrap Item Spawns = 31
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:31,V-type engine:30,Plastic fish:16,Big bolt:26,Fancy lamp:53,Toy cube:20,Jar of pickles:33,Laser pointer:10,Golden cup:55,Painting:62,Bell:56,Ring:42,Toy robot:64,Toothpaste:42,Brush:16,Pill bottle:15,Perfume bottle:14,Mug:10,Bottles:16,Magnifying glass:42,Hairdryer:55,Old phone:25,Red soda:20,Teeth:27,Magic 7 ball:30,Rubber Ducky:60,Tea kettle:30,Airhorn:39,Clown horn:31,Homemade flashbang:13,Gift:15,Tragedy:53,Comedy:51,Whoopie cushion:43,Gold bar:32,Cash register:26,Easter egg:19,Soccer ball:39,Toilet paper:20,Garbage lid:11,Toy train:22,Clock:39,Zed Dog:1
+
+Enemy Settings - Maximum Inside Enemy Power Count = 13
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 15
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 13
+
+Enemy Settings - Inside Enemies Spawning List = Girl:35,Lasso:0,Bunker Spider:100,Centipede:77,Blob:73,Flowerman:100,Spring:86,Crawler:92,Hoarding bug:95,Jester:92,Puffer:90,Nutcracker:100,Masked:89,Butler:91,Clay Surgeon:43,Maneater:14,Stingray:49,Cadaver Growths:34
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Manticoil:90,Red Locust Bees:30,Tulip Snake:5,Docile Locust Bees:67
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:23,MouthDog:19,Earth Leviathan:6,RadMech:45,Baboon hawk:7
+
+[​​​​​​Vanilla Level:  7 Dine]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 600
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 200
+
+Scrap Settings - Maximum Scrap Item Spawns = 250
+
+Scrap Settings - Minimum Total Scrap Value = 250
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Whoopie cushion:1,Easter egg:1,Hand:100,Bone:79,Ribcage:79,Ear:41,Foot:100,Knee:55,Heart:6,Tongue:32
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 9
+
+Enemy Settings - Inside Enemies Spawning List = Girl:3,Lasso:0,Bunker Spider:4,Centipede:7,Blob:7,Flowerman:9,Spring:5,Crawler:3,Hoarding bug:7,Jester:6,Puffer:3,Nutcracker:6,Butler:17,Clay Surgeon:11,Maneater:2,Stingray:2,Cadaver Growths:12
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:100,MouthDog:19,RadMech:3,Earth Leviathan:10
+
+[​​​​​​Vanilla Level:  71 Gordion]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 0
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = false
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 5
+
+Scrap Settings - Maximum Scrap Item Spawns = 11
+
+Scrap Settings - Minimum Total Scrap Value = 100
+
+Scrap Settings - Maximum Total Scrap Value = 250
+
+Scrap Settings - Scrap Spawning List = Default Values Were Empty
+
+Enemy Settings - Maximum Inside Enemy Power Count = 0
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 0
+
+Enemy Settings - Inside Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = Default Values Were Empty
+
+[​​​​​​Vanilla Level:  8 Titan]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 700
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 28
+
+Scrap Settings - Maximum Scrap Item Spawns = 32
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:37,V-type engine:40,Plastic fish:16,Big bolt:47,Fancy lamp:27,Toy cube:20,Jar of pickles:8,Laser pointer:10,Golden cup:27,Painting:34,Bell:37,Ring:27,Toy robot:35,Toothpaste:36,Brush:31,Pill bottle:15,Perfume bottle:14,Mug:21,Bottles:33,Magnifying glass:25,Hairdryer:30,Old phone:22,Red soda:38,Teeth:21,Magic 7 ball:16,Rubber Ducky:24,Tea kettle:30,Airhorn:24,Clown horn:16,Homemade flashbang:9,Gift:17,Tragedy:46,Comedy:43,Whoopie cushion:26,Plastic cup:19,Toilet paper:8
+
+Enemy Settings - Maximum Inside Enemy Power Count = 18
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 7
+
+Enemy Settings - Inside Enemies Spawning List = Girl:17,Lasso:0,Bunker Spider:59,Centipede:54,Blob:20,Flowerman:62,Spring:59,Crawler:54,Hoarding bug:38,Jester:71,Puffer:16,Nutcracker:71,Masked:32,Stingray:57
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:32,MouthDog:80,Earth Leviathan:4,RadMech:7
+
+[​​​​​​Vanilla Level:  85 Rend]
+
+Enable Content Configuration = false
+
+General Settings - Planet Route Price = 550
+
+General Settings - Day Speed Multiplier = 1
+
+General Settings - Does Planet Have Time = true
+
+General Settings - Is Level Hidden In Terminal = false
+
+General Settings - Is Level Registered In Terminal = true
+
+Scrap Settings - Minimum Scrap Item Spawns = 18
+
+Scrap Settings - Maximum Scrap Item Spawns = 26
+
+Scrap Settings - Minimum Total Scrap Value = 300
+
+Scrap Settings - Maximum Total Scrap Value = 700
+
+Scrap Settings - Scrap Spawning List = Large axle:2,V-type engine:2,Plastic fish:16,Big bolt:4,Fancy lamp:49,Toy cube:33,Jar of pickles:4,Laser pointer:5,Golden cup:24,Painting:56,Bell:48,Ring:19,Toy robot:46,Toothpaste:24,Brush:25,Pill bottle:4,Perfume bottle:28,Mug:44,Bottles:46,Magnifying glass:35,Hairdryer:43,Old phone:17,Red soda:26,Teeth:31,Magic 7 ball:23,Rubber Ducky:16,Tea kettle:25,Cash register:16,Airhorn:8,Clown horn:8,Candy:14,Gift:19,Comedy:53,Tragedy:25,Easter egg:57,Control pad:33,Garbage lid:7,Toilet paper:13,Plastic cup:29,Soccer ball:28,Toy train:35,Clock:35,Zed Dog:2,Foot:2
+
+Enemy Settings - Maximum Inside Enemy Power Count = 10
+
+Enemy Settings - Maximum Outside, Daytime Enemy Power Count = 20
+
+Enemy Settings - Maximum Outside, Nighttime Enemy Power Count = 6
+
+Enemy Settings - Inside Enemies Spawning List = Girl:20,Lasso:0,Bunker Spider:43,Centipede:31,Blob:6,Flowerman:51,Spring:43,Jester:60,Puffer:7,Nutcracker:100,Masked:25,Butler:16,Clay Surgeon:11,Cadaver Growths:6,Stingray:8
+
+Enemy Settings - Outside Daytime Enemies Spawning List = Default Values Were Empty
+
+Enemy Settings - Outside Nighttime Enemies Spawning List = ForestGiant:60,MouthDog:74
+
