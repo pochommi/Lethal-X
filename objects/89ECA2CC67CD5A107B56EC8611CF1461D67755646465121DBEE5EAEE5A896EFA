@@ -1,0 +1,10 @@
+## Settings file was created by plugin Lategame Upgrades FIXED v1.0.0
+## Plugin GUID: celestix.lgu
+
+[Diagnostics]
+
+## Раз в минуту писать в журнал счётчики работы интерфейса LGU при наличии данных.
+# Setting type: Boolean
+# Default value: true
+ReportCounters = true
+
