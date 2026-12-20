@@ -1,0 +1,13 @@
+[package]
+name = "celestix_cache"
+version = "1.0.0"
+edition = "2021"
+[lib]
+crate-type = ["cdylib","rlib"]
+[profile.release]
+opt-level = 3
+strip = "symbols"
+[dependencies]
+lzma-rust2 = {version = "0.15", default-features=false, features=["std"]}
+lz4_flex = {version = "0.13", default-features=false, features=["std","safe-decode","safe-encode"]}
+sha2 = "0.10"
