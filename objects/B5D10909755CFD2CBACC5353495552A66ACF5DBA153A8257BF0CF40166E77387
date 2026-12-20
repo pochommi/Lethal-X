@@ -1,0 +1,19 @@
+[General]
+Enabled = true
+Verbose Logging = false
+
+[Terminal]
+Enable Custom Terminal = true
+Menu Title = CELESTIX // ГЛАВНЫЙ ТЕРМИНАЛ
+Show Fuel Costs = true
+
+[Fuel]
+Enabled = true
+Tank Capacity = 100
+
+[Fuel Pricing]
+Fuel Only Travel = true
+
+[Fuel Items]
+Spawn Fuel Items = true
+
