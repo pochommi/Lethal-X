@@ -1,0 +1,1611 @@
+[1. Masked held item configuration]
+
+## Percent chance for a masked enemy to spawn with an item. This is automatically disabled when LethalIntelligence is installed to allow it to control held items instead.
+# Setting type: Int32
+# Default value: 80
+# Acceptable value range: From 0 to 100
+Chance to spawn with item = 80
+
+## When a masked enemy spawns with an item, this config is the percent chance for the item to be a store item. When it fails the roll, it becomes a scrap item instead (using the current round's scrap weights).
+# Setting type: Int32
+# Default value: 50
+# Acceptable value range: From 0 to 100
+Chance to roll as store item = 50
+
+## Percent chance for a masked enemy to drop its held item on death (if it's a store item).
+# Setting type: Int32
+# Default value: 0
+# Acceptable value range: From 0 to 100
+Chance to drop held store item on death = 0
+
+## Percent chance for a masked enemy to drop its held item on death (if it's a scrap item).
+# Setting type: Int32
+# Default value: 100
+# Acceptable value range: From 0 to 100
+Chance to drop held scrap item on death = 100
+
+## Percent chance for flashlights to emit light while being held by a masked enemy.
+# Setting type: Int32
+# Default value: 50
+# Acceptable value range: From 0 to 100
+Chance for flashlights to emit light = 50
+
+## Value multiplier to use on scrap items that drop from masked enemies.
+# Setting type: Double
+# Default value: 1
+Scrap value multiplier = 1
+
+[2. Store Item Weights]
+
+# Setting type: Int32
+# Default value: 3
+Walkie-talkie = 3
+
+# Setting type: Int32
+# Default value: 0
+Flashlight = 0
+
+# Setting type: Int32
+# Default value: 15
+Shovel = 15
+
+# Setting type: Int32
+# Default value: 0
+Lockpicker = 0
+
+# Setting type: Int32
+# Default value: 10
+Pro-flashlight = 10
+
+# Setting type: Int32
+# Default value: 1
+Stun grenade = 1
+
+# Setting type: Int32
+# Default value: 0
+Boombox = 0
+
+# Setting type: Int32
+# Default value: 0
+TZP-Inhalant = 0
+
+# Setting type: Int32
+# Default value: 0
+Zap gun = 0
+
+# Setting type: Int32
+# Default value: 0
+Jetpack = 0
+
+# Setting type: Int32
+# Default value: 1
+Extension ladder = 1
+
+# Setting type: Int32
+# Default value: 0
+Radar-booster = 0
+
+# Setting type: Int32
+# Default value: 1
+Spray paint = 1
+
+# Setting type: Int32
+# Default value: 0
+Weed killer = 0
+
+# Setting type: Int32
+# Default value: 0
+Belt bag = 0
+
+# Setting type: Int32
+# Default value: 0
+Medic Bag = 0
+
+# Setting type: Int32
+# Default value: 0
+Night Vision Goggles = 0
+
+# Setting type: Int32
+# Default value: 0
+Strange Device = 0
+
+# Setting type: Int32
+# Default value: 0
+Geiger counter = 0
+
+[3. Scrap Item Blacklist (Enable to prevent masked from holding these items)]
+
+Apparatus = true
+
+Magic 7 ball = false
+
+Airhorn = false
+
+Bell = false
+
+Big bolt = false
+
+Bottles = false
+
+Brush = false
+
+Candy = false
+
+Cash register = false
+
+Chemical jug = false
+
+Clown horn = false
+
+Large axle = false
+
+Teeth = false
+
+Dust pan = false
+
+Egg beater = false
+
+V-type engine = false
+
+Golden cup = false
+
+Fancy lamp = false
+
+Painting = false
+
+Plastic fish = false
+
+Laser pointer = false
+
+Gold bar = false
+
+Hairdryer = false
+
+Magnifying glass = false
+
+Metal sheet = false
+
+Cookie pan = false
+
+Mug = false
+
+Perfume bottle = false
+
+Old phone = false
+
+Jar of pickles = false
+
+Pill bottle = false
+
+Remote = false
+
+Ring = false
+
+Toy robot = false
+
+Rubber Ducky = false
+
+Red soda = false
+
+Steering wheel = false
+
+Stop sign = false
+
+Tea kettle = false
+
+Toothpaste = false
+
+Toy cube = false
+
+Hive = false
+
+Yield sign = false
+
+Shotgun = false
+
+Homemade flashbang = false
+
+Gift = false
+
+Flask = false
+
+Tragedy = false
+
+Comedy = false
+
+Whoopie cushion = false
+
+Kitchen knife = false
+
+Easter egg = false
+
+Soccer ball = false
+
+Control pad = false
+
+Garbage lid = false
+
+Plastic cup = false
+
+Toilet paper = false
+
+Clock = false
+
+Toy train = false
+
+Zed Dog = false
+
+Egg = false
+
+Hand = false
+
+Bone = false
+
+Ribcage = false
+
+Ear = false
+
+Foot = false
+
+Knee = false
+
+Heart = false
+
+Tongue = false
+
+Fuel Can (5 L) = false
+
+Fuel Can (10 L) = false
+
+Fuel Drum (20 L) = false
+
+Gore bucket = false
+
+Beholders eye = false
+
+Blatodara commander = false
+
+Iron crucible = false
+
+Golden crucible = false
+
+Silver crucible = false
+
+Dungeon key = false
+
+Ancient atlantean crown = false
+
+Atlantean crown = false
+
+Golden atlantean crown = false
+
+Gantronium flower = false
+
+Haltronium flower = false
+
+Rotten gantronium flower = false
+
+Golden bone = false
+
+Idolised cube = false
+
+Match = false
+
+Old idolised cube = false
+
+Plasma apparatus = false
+
+Pristine idolised cube = false
+
+Silver sheet = false
+
+Snatcher egg = false
+
+Fertile snatcher egg = false
+
+Rotten snatcher egg = false
+
+Snatcher skullplate = false
+
+The painting = false
+
+Crystal of wicked soul = false
+
+Assimilated bracken arm = false
+
+Assimilated maneater = false
+
+Accident log 1 = false
+
+Accident log 2 = false
+
+Accident log 3 = false
+
+Accident log 4 = false
+
+Acid canister = false
+
+Acidir videotape = false
+
+Assimilated concrete leg = false
+
+Action figure = false
+
+Assimilated concrete torso = false
+
+Advanced nightstick = false
+
+Assimilated hoarding bug head = false
+
+Assimilated jester skull = false
+
+Ambers diary = false
+
+Amethyst cluster = false
+
+Ancient basket = false
+
+Ancient pot = false
+
+Assimilated spore lizard leg = false
+
+Apple = false
+
+Anomalous object = false
+
+Apparatus concept = false
+
+Wooden arrow = false
+
+Asteroid-13 videotape = false
+
+Atlantica videotape = false
+
+Autopsy = false
+
+Stars Criminal Record = false
+
+Banana = false
+
+Batley action figure = false
+
+Legally distinct batley = false
+
+Battery = false
+
+Beanie action figure = false
+
+Bee action figure = false
+
+Large bone = false
+
+Huge harold = false
+
+Big golden nail = false
+
+Big nail = false
+
+Big nut = false
+
+Big red Button = false
+
+Big red button = false
+
+Big screw = false
+
+Big steel nail = false
+
+BIO-HXNV7 = false
+
+Biomonty = false
+
+Birdcage = false
+
+Gold coin = false
+
+Black missile = false
+
+Blank floppy disc = false
+
+Bloodied diamond = false
+
+Blood petri dish = false
+
+Bloody apparatus = false
+
+Bloody sawblade = false
+
+Blue folder = false
+
+Blue test tube = false
+
+Small bone = false
+
+Book = false
+
+Bottle = false
+
+Boulder = false
+
+Box cutter = false
+
+Brain coral = false
+
+Brain jar = false
+
+Branch = false
+
+Bronze trophy = false
+
+Brooding seed = false
+
+Brown action figure = false
+
+Assimilated bunker spider = false
+
+Bucket = false
+
+Bucket of coal = false
+
+Bucket of gold = false
+
+Bucket of iron = false
+
+Bucket of Shards = false
+
+Bunny action figure = false
+
+Bee action figure.. = false
+
+Burnt action figure = false
+
+Burnt note 1 = false
+
+Burnt note 2 = false
+
+Burnt note 3 = false
+
+Burnt note 4 = false
+
+Business card = false
+
+Silent package = false
+
+Cables = false
+
+Cadaver heart = false
+
+Calculator = false
+
+Camera = false
+
+Candle holder = false
+
+Canister = false
+
+Cardboard box = false
+
+Crystalline chisel = false
+
+Cell bars = false
+
+Chainsaw = false
+
+Chair = false
+
+Charred diamond = false
+
+Chemical container = false
+
+Chisel = false
+
+Chunk of Celestial Brain = false
+
+Chunk of Overseer = false
+
+Circuit board = false
+
+Circular saw = false
+
+Clam = false
+
+Bag of clothes = false
+
+Coconikki = false
+
+Coconut = false
+
+Coil = false
+
+The Collector = false
+
+Company trouble = false
+
+Intruder = false
+
+The great mystery = false
+
+Dread = false
+
+Standing hive = false
+
+Comb sunglasses = false
+
+Comedy action figure = false
+
+Circuit board container = false
+
+Concrete block = false
+
+Concrete pillar = false
+
+Concrete slab = false
+
+Construction helmet = false
+
+Copper gear = false
+
+Copper wiring = false
+
+Corner pipe = false
+
+Cosmic apparatus = false
+
+Cosmic Flashlight = false
+
+Cosmic Growth = false
+
+Cosmic Shard = false
+
+Cosmochad = false
+
+Crankshaft = false
+
+Crystalized note = false
+
+Crescent of curses = false
+
+Crystal ball = false
+
+Crystalline Large Bone = false
+
+Crystalline bone = false
+
+Crystalline notebook = false
+
+Crystalline pickaxe = false
+
+Crystalline ribcage = false
+
+Crystalline rock = false
+
+Crystalline skull = false
+
+Crystal cube = false
+
+Cube findings = false
+
+Cunninghams travel log 1 = false
+
+Cunninghams travel log 2 = false
+
+Cunninghams travel log 3 = false
+
+Cunninghams travel log 4 = false
+
+Cursed coin = false
+
+Cursed videotape = false
+
+Cyan action figure = false
+
+Dead ice crystal = false
+
+Demon candle = false
+
+Desmonds note 1 = false
+
+Desmonds note 2 = false
+
+Desmonds note 3 = false
+
+Diamond = false
+
+Homemade spore-emitter = false
+
+Documents = false
+
+Donnahues note = false
+
+Dormant floppy disc = false
+
+Childrens drawing 1 = false
+
+Childrens drawing 2 = false
+
+Childrens drawing 3 = false
+
+Childrens drawing 4 = false
+
+Childrens drawing 5 = false
+
+Childrens drawing 6 = false
+
+Childrens drawing 7 = false
+
+Childrens drawing 8 = false
+
+Childrens drawing 9 = false
+
+Drinking bird = false
+
+Dune floppy disc = false
+
+Dying cosmic flashlight = false
+
+Dying cosmic growth = false
+
+Dying grown petri dish = false
+
+Dynamite = false
+
+Egg container = false
+
+Empra videotape = false
+
+Empty haunted relic = false
+
+Etern videotape = false
+
+Evil cosmochad = false
+
+Evil cosmo = false
+
+Experiment log BIO HXNV7 = false
+
+Experiment log comedy mask = false
+
+Experiment log cursed coin = false
+
+Experiment log golden dagger = false
+
+Experiment log hyper acid = false
+
+Explorers note 1 = false
+
+Explorers note 2 = false
+
+Explorers note 3 = false
+
+Failsafe floppy disk = false
+
+False articles = false
+
+Insanity = false
+
+Destiny = false
+
+Filitrios news = false
+
+Filitrios videotape = false
+
+Findings 1 = false
+
+Findings 2 = false
+
+Fire extinguisher = false
+
+Used first aid kit = false
+
+Fish bones = false
+
+Flintlock = false
+
+Floppy disk = false
+
+Flow pipe = false
+
+Forgotten Log 1 = false
+
+Forgotten Log 2 = false
+
+Forgotten Log 3 = false
+
+Forgotten Log 4 = false
+
+Kind crew = false
+
+Freezer box = false
+
+Frog = false
+
+Fuse = false
+
+Gas mask = false
+
+Gas tank = false
+
+Propane tank = false
+
+Geigercounter = false
+
+Generator = false
+
+Generic action figure = false
+
+Generic apple = false
+
+Geoffreys log 1 = false
+
+Geoffreys log 2 = false
+
+Geoffreys log 3 = false
+
+Geoffreys log 4 = false
+
+Geoffreys final message = false
+
+Emmas body = false
+
+Emmas head = false
+
+Glasses = false
+
+Glass eye = false
+
+Glass maze trophy = false
+
+Gloom logging poster = false
+
+Gloom videotape = false
+
+Glowing orb = false
+
+Gold action figure = false
+
+Gold chalice = false
+
+Golden boulder = false
+
+Chunk of harold = false
+
+Golden honey bear = false
+
+Golden mask = false
+
+Golden relic = false
+
+Golden skull = false
+
+Golden spider = false
+
+Gold fang = false
+
+Gold plate = false
+
+Gold pot = false
+
+Gold sun = false
+
+Gold trophy = false
+
+Grapes = false
+
+Gratar videotape = false
+
+Green action figure = false
+
+Green test tube = false
+
+Grown Petri Dish = false
+
+Guards note = false
+
+Gunkfish plushie = false
+
+Gunpowder barrel = false
+
+Generics Criminal Record = false
+
+Teach the disloyal videotape = false
+
+Medicate the unwell videotape = false
+
+Incinerate the lies videotape = false
+
+Grind the deluded videotape = false
+
+Bury the child videotape = false
+
+Reshape the incapable videotape = false
+
+Hammer = false
+
+Handcuffs = false
+
+Hand drill = false
+
+Harold hammer = false
+
+Harringtons Crash Log = false
+
+Harringtons research 1 = false
+
+Harringtons research 2 = false
+
+Harringtons research 3 = false
+
+Harringtons research 4 = false
+
+Harrington log 1 = false
+
+Harrington log 2 = false
+
+Harrington log 3 = false
+
+Harrington log 4 = false
+
+Haunted relic = false
+
+Hazmat mask = false
+
+Heap floppy disc = false
+
+Heavy Flashlight = false
+
+Hivecicle = false
+
+Hive rock = false
+
+Hole coral = false
+
+Honey bear = false
+
+Honeycomb = false
+
+Honey dipper = false
+
+Honey stinger plushie = false
+
+Horned shell = false
+
+Hydrogen peroxide = false
+
+Human heart = false
+
+Hyve videotape = false
+
+Hyx videotape = false
+
+Ice crystal = false
+
+Ice chunk = false
+
+Infernis videotape = false
+
+Iron Gear = false
+
+Iron ingot = false
+
+Jacks skull = false
+
+Jacob action figure = false
+
+Jar of growth = false
+
+Jar of honey = false
+
+Jewel box = false
+
+Jewel case = false
+
+Journal = false
+
+Junic videotape = false
+
+Jacobs Criminal Record = false
+
+Kenji action figure = false
+
+Keyring = false
+
+Laptop = false
+
+Large ancient pot = false
+
+Large cable rolls = false
+
+Large cardboard box = false
+
+Large chemical container = false
+
+Large lithium container = false
+
+Large plant = false
+
+Large plastic stock = false
+
+Large pot = false
+
+Large steel bars = false
+
+Large wire roll = false
+
+Laundry basket = false
+
+Laundy basket = false
+
+Lava crystal = false
+
+Legs action figure = false
+
+Letter = false
+
+Leviathan tooth = false
+
+Lil Cosmo = false
+
+Lithium container = false
+
+Diamond filled liver = false
+
+Lost note 1 = false
+
+Lost note 2 = false
+
+Lost note 3 = false
+
+Lost note 4 = false
+
+Luggage = false
+
+Lunatics translations = false
+
+Machine parts = false
+
+Mary action figure = false
+
+Magnificent crystal ball = false
+
+Maneater plushie = false
+
+Mango = false
+
+Mango fries = false
+
+Map of Cosmocos = false
+
+Marble = false
+
+Crystalline measuring tape = false
+
+Medical syringe = false
+
+Color action figure = false
+
+Metal detector = false
+
+Metal rod = false
+
+Metal skull = false
+
+Michaels statement = false
+
+Michaels report 1 = false
+
+Michaels report 2 = false
+
+Michaels report 3 = false
+
+Microphone = false
+
+Microscope = false
+
+Microwave = false
+
+Minecart = false
+
+Missile = false
+
+Missing poster = false
+
+Morse bleeper = false
+
+Mortors mortar = false
+
+Mortar hammer = false
+
+Motra videotape = false
+
+Mrov action figure = false
+
+Mycete case = false
+
+Nikki action figure = false
+
+Ninelamb action figure = false
+
+Nurple action figure = false
+
+Nutcracker eye = false
+
+Nikkis Criminal Record = false
+
+Oil barrel = false
+
+Oil can = false
+
+Oil lantern = false
+
+Oil shale = false
+
+Oil Tank = false
+
+Old candle holder = false
+
+Old chest = false
+
+Old computer = false
+
+Old Pipe = false
+
+Old radio = false
+
+Oldred videotape = false
+
+Solovers recording = false
+
+Orca plushie = false
+
+Untampered operating panel = false
+
+Outlet = false
+
+Oval vial = false
+
+Painful pencil = false
+
+Papaya = false
+
+Pedros note 1 = false
+
+Pedros note 2 = false
+
+Pedros note 3 = false
+
+Pedros note 4 = false
+
+Pedros note 5 = false
+
+Pedros note 6 = false
+
+Pencil = false
+
+Pencil sharpener = false
+
+Petri Dish = false
+
+Pickaxe = false
+
+Picture frame = false
+
+Pink spinel crystal = false
+
+Plastic box = false
+
+Plastic stock = false
+
+Pocketwatch = false
+
+PolarMilk™ = false
+
+Badge = false
+
+Police helmet = false
+
+Police walkie = false
+
+Porcelain bottle = false
+
+Porcelain perfume bottle = false
+
+Porcelain teacup = false
+
+Possessed haunted relic = false
+
+Possessed walkie = false
+
+Pot = false
+
+Pot of pots = false
+
+Potted plant = false
+
+The presence 1 = false
+
+The presence 2 = false
+
+The presence 3 = false
+
+Prisoners note 1 = false
+
+Prisoners note 2 = false
+
+Prisoners note 3 = false
+
+Puffbulb = false
+
+Pumpkin = false
+
+Purple action figure = false
+
+Purplegreen action figure = false
+
+Pyntrus lotus = false
+
+Quick start floppy disk = false
+
+Radioactive barrel = false
+
+Radioactive rod = false
+
+Radio message 1 = false
+
+Radio message 2 = false
+
+Radio message 3 = false
+
+Radio message 4 = false
+
+Random Miners Recording = false
+
+Raven skull = false
+
+Raw gold = false
+
+Recovered secret log = false
+
+Recovery order = false
+
+Red action figure = false
+
+Red onyx crystal = false
+
+Red folder = false
+
+Red test tube = false
+
+Large ribcage = false
+
+Ritual dagger = false
+
+Robot arm = false
+
+Rock = false
+
+Rose = false
+
+Round vial = false
+
+Royal apparatus = false
+
+Rubber chunk = false
+
+Rubber roll = false
+
+Ruined crystal ball = false
+
+Rum bottle = false
+
+Rusty missile = false
+
+Pikachu = false
+
+Sulfuric Acid = false
+
+Safe = false
+
+Salt action figure = false
+
+Saw blade = false
+
+Scalpel = false
+
+Scissors = false
+
+Big dynamite = false
+
+Secret coordinates = false
+
+Secret files = false
+
+Security camera = false
+
+Selector floppy disc = false
+
+Police shield = false
+
+Community manager action figure = false
+
+Sieve = false
+
+Silent dynamite = false
+
+Silver bug = false
+
+Silver coin = false
+
+Silver key = false
+
+Skull = false
+
+Fate = false
+
+Friends = false
+
+Life = false
+
+Love = false
+
+Crystalline sledgehammer = false
+
+Slotmachine = false
+
+Small diamond = false
+
+Small pipe = false
+
+Bag of Soil = false
+
+The entity = false
+
+Stone of purification = false
+
+Soul Orb = false
+
+Spine coral = false
+
+Spine floppy disc = false
+
+Spooky shotgun = false
+
+Spotlight = false
+
+Spring action figure = false
+
+Square vial = false
+
+The apartment = false
+
+The city = false
+
+The metro = false
+
+Stapler = false
+
+Starfish = false
+
+Steel Gear = false
+
+Steel ingot = false
+
+Stethoscope = false
+
+Stick = false
+
+Stones of purification = false
+
+Stun baton = false
+
+Suitcase = false
+
+Sulfur bottle = false
+
+Sulfur container = false
+
+Very secret coordinates = false
+
+S1ckboys Criminal Record = false
+
+Syringe = false
+
+Syringe gun = false
+
+Tall candlestick = false
+
+Tall lamp = false
+
+Tape player log 1 = false
+
+Tape player log 2 = false
+
+Tape player log 3 = false
+
+Tape player log 4 = false
+
+Tape player protocol wipeout = false
+
+My task 4 = false
+
+My task 5 = false
+
+Teserex action figure = false
+
+Test tube = false
+
+Test tube rack = false
+
+The plan 1 = false
+
+The plan 2 = false
+
+The plan 3 = false
+
+The plan 4 = false
+
+The purifying shrine = false
+
+Thermometer = false
+
+The seed of assimilation = false
+
+Three action figure = false
+
+Reshape the incapable ticket = false
+
+Teach the disloyal ticket = false
+
+Medicate the unwell ticket = false
+
+Incinerate the lies ticket = false
+
+Grind the deluded ticket = false
+
+Toaster = false
+
+Tobacco pipe = false
+
+Torch = false
+
+Torso action figure = false
+
+Toxic Apparatus = false
+
+Toy nutcracker = false
+
+Toy Phone = false
+
+Toy piano = false
+
+Toy police car = false
+
+Toy Pyramid = false
+
+Tragedy action figure = false
+
+Transcript 1 = false
+
+Transcript 2 = false
+
+Transcript 3 = false
+
+Transcript 4 = false
+
+Translated message 1 = false
+
+Translated message 2 = false
+
+Translated message 3 = false
+
+Translated message 4 = false
+
+Trowel = false
+
+Turtle shell = false
+
+Typewriter = false
+
+Undelivered letter 1 = false
+
+Undelivered letter 2 = false
+
+Undelivered letter 3 = false
+
+Undelivered letter 4 = false
+
+Utril videotape = false
+
+Vase = false
+
+Vindict videotape = false
+
+Vintage robot = false
+
+BIO-JHCF3 = false
+
+BIO-HNEX5 = false
+
+BIO-GZHX4 = false
+
+Cunninghams visit = false
+
+Walking cane = false
+
+Wallet = false
+
+Webleys Criminal Record = false
+
+Watching petri dish = false
+
+Watch = false
+
+Watermelon = false
+
+Webley action figure = false
+
+Webley = false
+
+Wet note 1 = false
+
+Wet note 2 = false
+
+Wet note 3 = false
+
+Wet note 4 = false
+
+Spinning top = false
+
+White action figure = false
+
+Wood horse = false
+
+Wrench = false
+
+Xenphir floppy disc = false
+
+Yellow action figure = false
+
+Yellow citrine crystal = false
+
+Yellow test tube = false
+
+Cursed bronze medallion = false
+
+Coffin key = false
+
+Finger = false
+
+Cursed gold medallion = false
+
+Gutting knife = false
+
+Haunted apparatus = false
+
+Cursed silver medallion = false
+
+Void big bolt = false
+
+Void golden cup = false
+
+Void fancy lamp = false
+
+Void toy cube = false
+
+Void ring = false
+
+Void metal sheet = false
+
+Void tongue = false
+
+Void Zed Dog = false
+
+Bloody shotgun = false
+
+Dirty disturbed = false
+
+Gold disturbed = false
+
+Disturbed = false
+
+Pink apparatus = false
+
+Toy vault key = false
+
+Floor safe = false
+
+Bronze statue = false
+
+Old jukebox = false
+
+Bronze skater = false
+
+Strange Device = false
+
+Snare Flea Sample = false
+
+Bunker Spider Sample = false
+
+Hoarding Bug Sample = false
+
+Bracken Sample = false
+
+Eyeless Dog Sample = false
+
+Baboon Hawk Sample = false
+
+Thumper Sample = false
+
+Forest Keeper Sample = false
+
+Manticoil Sample = false
+
+Tulip Snake Sample = false
+
+Kidnapper Fox Sample = false
+
+Spore Lizard Sample = false
+
+Maneater Sample = false
+
+Lost Scavenger = false
+
+Hoarder Bug Egg = false
+
+Data Disc = false
+
+Demonic Tome = false
+
+Bomb = false
+
+Dead Hoarder Bug = false
+
+Dead Bunker Spider = false
+
+Dead Thumper = false
+
+Dead Snare Flea = false
+
+Dead Nutcracker = false
+
+Bracken Remains = false
+
+Dead Baboon Hawk = false
+
+Eyeless Dog Teeth = false
+
+Coil-Head Core = false
+
+Vials of Ectoplasm = false
+
+Forest Keeper Sapling = false
+
+Jester Box = false
+
+Dead Hygrodere = false
+
+Dead Spore Lizard = false
+
+Dead Manticoil = false
+
+Old Bird Core = false
+
+Dead Tulip Snake = false
+
+Clay Surgeon Scissors = false
+
+Kidnapper Fox Tail = false
+
+Dead Maneater = false
+
+Dead Backwater Gunkfish = false
+
+Cadaver Flower = false
+
+Feiopar Head = false
+
+Common Enemy Remains = false
+
+Rare Enemy Remains = false
+
+UltraRare Enemy Remains = false
+
