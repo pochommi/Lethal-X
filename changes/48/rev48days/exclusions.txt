@@ -1,0 +1,24 @@
+Adamance|Cactus Budling
+Assurance|ForestGiant
+Assurance|Driftwood Menace
+Assurance|Redwood Titan
+Assurance|Real Enemy SnailCat
+Assurance|Tulip Snake
+Dine|Redwood Titan
+Embrion|ForestGiant
+Embrion|Driftwood Menace
+Embrion|Redwood Titan
+Embrion|Real Enemy SnailCat
+Embrion|Cactus Budling
+Experimentation|ForestGiant
+Experimentation|Driftwood Menace
+Experimentation|Redwood Titan
+Experimentation|Real Enemy SnailCat
+March|Cactus Budling
+Offense|ForestGiant
+Offense|Driftwood Menace
+Offense|Redwood Titan
+Offense|Real Enemy SnailCat
+Rend|Redwood Titan
+Vow|Cactus Budling
+Vow|RadMech
