@@ -1,0 +1,24 @@
+## Settings file was created by plugin CelestiX FrameCare FIXED v1.7.0
+## Plugin GUID: celestix.framecare
+
+[Exterior]
+
+## Reduce outdoor LOD and terrain detail after sustained low FPS. Set 0 to disable.
+# Setting type: Int32
+# Default value: 180
+Target = 180
+
+[Monitors]
+
+## MapCamera and HeadMountedCamera only. Set 0 to disable.
+# Setting type: Int32
+# Default value: 20
+RefreshHz = 20
+
+[Profiler]
+
+## 0 disables sampling; 1 samples every frame
+# Setting type: Int32
+# Default value: 7
+SampleEvery = 7
+

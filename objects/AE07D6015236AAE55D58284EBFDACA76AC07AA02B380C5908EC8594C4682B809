@@ -1,0 +1,862 @@
+## Settings file was created by plugin ShipSystems v1.0.4
+## Plugin GUID: com.y4ngz.company.shipsystems
+
+[Battery]
+
+## Host battery durability in damage units (1-30); player hits and supported monster attacks share it.
+# Setting type: Int32
+# Default value: 6
+# Acceptable value range: From 1 to 30
+Hits to Break = 6
+
+## Host seconds between monster damage pulses while in contact (0.8-6); multiple monsters do not multiply this rate.
+# Setting type: Single
+# Default value: 1.6
+# Acceptable value range: From 0,8 to 6
+Monster Hit Interval = 1.6
+
+## Local seconds to hold interact to request a host-controlled power restore with an apparatus or spare battery (0.5-12).
+# Setting type: Single
+# Default value: 2
+# Acceptable value range: From 0,5 to 12
+Apparatus Dock Time = 2
+
+## Local seconds a player holds interact to repair the battery without an item: anyone on the first break each landing, a Field Mechanic III on later breaks (1-30).
+# Setting type: Single
+# Default value: 6
+# Acceptable value range: From 1 to 30
+Technician Repair Time = 6
+
+## Host maximum distance in metres a moved exterior battery may sit from its default hull mount (2-60). The battery must also stay on the hull and face outside the ship room. This machine's value also colours its own build-mode ghost.
+# Setting type: Single
+# Default value: 30
+# Acceptable value range: From 2 to 60
+Max Placement Distance = 30
+
+[Battery Sabotage]
+
+## Host comma-separated exact enemy or AI class names that may damage the battery within reach (e.g. Nutcracker). Built-in attackers are Masked, Bundy, Eyeless Dog and Baboon Hawk; this list only adds contact damage. Does not add navigation or animations.
+# Setting type: String
+# Default value: 
+Additional Nearby Attackers = 
+
+## Host percent chance every 1.5 seconds for an untargeted outdoor Masked, Bundy, Eyeless Dog or Baboon Hawk to target the battery while a living player shelters behind the closed ship door (0-10); 0.35 means 0.35 percent. Zero disables closed-door camping rolls while keeping ship-noise triggers.
+# Setting type: Single
+# Default value: 0.35
+# Acceptable value range: From 0 to 10
+Closed Door Retry Chance Percent = 0.35
+
+## Host radius in metres used to identify a nearby saboteur (1-12); contact and obstruction checks still gate damage.
+# Setting type: Single
+# Default value: 4.2
+# Acceptable value range: From 1 to 12
+Approach Radius = 4.2
+
+## Host distance in metres within which a visible player distracts an approaching saboteur, including one inside the ship while the hangar doors are open (1-30); Bundy is capped at 5 metres.
+# Setting type: Single
+# Default value: 5
+# Acceptable value range: From 1 to 30
+Player Distraction Range = 5
+
+## Host distance in metres at which a distracted saboteur resumes approaching the battery, or sooner when the player becomes untargetable or the hangar doors close between them (2-60).
+# Setting type: Single
+# Default value: 15
+# Acceptable value range: From 2 to 60
+Resume Sabotage Distance = 15
+
+## Host range in metres for ship voice/door noise to draw one Masked, Bundy or Baboon Hawk (5-80); Eyeless Dogs use vanilla hearing.
+# Setting type: Single
+# Default value: 30
+# Acceptable value range: From 5 to 80
+Noise Hearing Range = 30
+
+## Host seconds between successful ship-noise battery targets, also the per-player voice-message throttle (5-120).
+# Setting type: Single
+# Default value: 20
+# Acceptable value range: From 5 to 120
+Noise Trigger Cooldown = 20
+
+[Fuel]
+
+## Opt in to fuel costs, fuel pickups and the chute. The battery remains active while General Enabled is on. Clients follow the host's setting.
+# Setting type: Boolean
+# Default value: false
+Enabled = true
+
+## Host maximum tank capacity in fuel units (25-300); landing deducts the quoted route cost once.
+# Setting type: Single
+# Default value: 100
+# Acceptable value range: From 25 to 300
+Tank Capacity = 100
+
+[Fuel Display]
+
+## Locally show a live ship fuel monitor. Uses GeneralImprovements with Better Monitors enabled or a spare stock screen; does not overwrite GI with Better Monitors off or unknown replacement walls.
+# Setting type: Boolean
+# Default value: true
+Monitor Enabled = true
+
+## Local GeneralImprovements Better Monitors screen name, Screen1-Screen12 (or number), dedicated to fuel; default Screen9. Set that GI screen to None; stock walls use Vanilla Screen instead.
+# Setting type: String
+# Default value: Screen9
+Better Monitors Screen = Screen9
+
+## Local stock wall monitor: 1 is upper-left small screen, 2 the next small screen right. Quota, deadline and camera screens stay untouched. Restart after changing this setting.
+# Setting type: Int32
+# Default value: 1
+# Acceptable value range: From 1 to 2
+Vanilla Screen = 1
+
+## Local fuel-countdown bleep volume at the monitor when landing doors open (0-1); zero mutes it.
+# Setting type: Single
+# Default value: 0.35
+# Acceptable value range: From 0 to 1
+Countdown Sound Volume = 0.35
+
+[Fuel Items]
+
+## Host: add fuel items to each moon's scrap pool. Spawn weights below are relative to all scrap, not percentages or guaranteed counts. Restart after changing item settings.
+# Setting type: Boolean
+# Default value: true
+Spawn Fuel Items = true
+
+## Host fuel units added by one Fuel Can (5 L) (0-300); its label does not change with the configured yield.
+# Setting type: Single
+# Default value: 4
+# Acceptable value range: From 0 to 300
+Light Fuel - Fuel Units = 4
+
+## Host fuel units added by one Fuel Can (10 L) (0-300); its label does not change with the configured yield.
+# Setting type: Single
+# Default value: 7
+# Acceptable value range: From 0 to 300
+Dense Fuel - Fuel Units = 7
+
+## Host fuel units added by one Fuel Drum (20 L) (0-300); its label does not change with the configured yield.
+# Setting type: Single
+# Default value: 12
+# Acceptable value range: From 0 to 300
+Natural Fuel - Fuel Units = 12
+
+## Host base scrap sale value in credits of Fuel Can (5 L), before the Company's buying rate (0-1000).
+# Setting type: Int32
+# Default value: 18
+# Acceptable value range: From 0 to 1000
+Light Fuel - Sell Value = 18
+
+## Host base scrap sale value in credits of Fuel Can (10 L), before the Company's buying rate (0-1000).
+# Setting type: Int32
+# Default value: 32
+# Acceptable value range: From 0 to 1000
+Dense Fuel - Sell Value = 32
+
+## Host base scrap sale value in credits of Fuel Drum (20 L), before the Company's buying rate (0-1000).
+# Setting type: Int32
+# Default value: 55
+# Acceptable value range: From 0 to 1000
+Natural Fuel - Sell Value = 55
+
+## Host relative scrap spawn weight of Fuel Can (5 L) (0-1000); zero prevents natural spawning.
+# Setting type: Int32
+# Default value: 12
+# Acceptable value range: From 0 to 1000
+Light Fuel - Spawn Weight = 12
+
+## Host relative scrap spawn weight of Fuel Can (10 L) (0-1000); zero prevents natural spawning.
+# Setting type: Int32
+# Default value: 7
+# Acceptable value range: From 0 to 1000
+Dense Fuel - Spawn Weight = 7
+
+## Host relative scrap spawn weight of Fuel Drum (20 L) (0-1000); zero prevents natural spawning.
+# Setting type: Int32
+# Default value: 3
+# Acceptable value range: From 0 to 1000
+Natural Fuel - Spawn Weight = 3
+
+[Fuel Moon Prices]
+
+## Fuel spent landing on 41 Experimentation. Generated at launch from the risk tier (D) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+41 Experimentation = 0
+
+## Fuel spent landing on 220 Assurance. Generated at launch from the risk tier (C) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+220 Assurance = 0
+
+## Fuel spent landing on 56 Vow. Generated at launch from the risk tier (C) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+56 Vow = 0
+
+## Fuel spent landing on 71 Gordion. Generated at launch from the risk tier (Safe) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+71 Gordion = 0
+
+## Fuel spent landing on 61 March. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+61 March = 18
+
+## Fuel spent landing on 20 Adamance. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+20 Adamance = 18
+
+## Fuel spent landing on 85 Rend. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+85 Rend = 26
+
+## Fuel spent landing on 7 Dine. Generated at launch from the risk tier (S) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+7 Dine = 34
+
+## Fuel spent landing on 21 Offense. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+21 Offense = 18
+
+## Fuel spent landing on 8 Titan. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+8 Titan = 34
+
+## Fuel spent landing on 68 Artifice. Generated at launch from the risk tier (S++) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+68 Artifice = 34
+
+## Fuel spent landing on 44 Liquidation. Generated at launch from the risk tier (S++) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+44 Liquidation = 34
+
+## Fuel spent landing on 5 Embrion. Generated at launch from the risk tier (S) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+5 Embrion = 34
+
+## Fuel spent landing on 135 Duckstroid-14. Generated at launch from the risk tier (QUACK) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+135 Duckstroid-14 = 26
+
+## Fuel spent landing on 724 Descent. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+724 Descent = 26
+
+## Fuel spent landing on 475 Extort. Generated at launch from the risk tier (A+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+475 Extort = 26
+
+## Fuel spent landing on 76 Acidir. Generated at launch from the risk tier (S) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+76 Acidir = 34
+
+## Fuel spent landing on 240 Alcatras. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+240 Alcatras = 26
+
+## Fuel spent landing on 98 Galetry. Generated at launch from the risk tier (Safe) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+98 Galetry = 0
+
+## Fuel spent landing on 58 Hyve. Generated at launch from the risk tier (B.. for Bees) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+58 Hyve = 34
+
+## Fuel spent landing on 57 Asteroid-13. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+57 Asteroid-13 = 18
+
+## Fuel spent landing on 44 Atlantica. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+44 Atlantica = 18
+
+## Fuel spent landing on 288 Berunah. Generated at launch from the risk tier (C) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 10
+# Acceptable value range: From 0 to 300
+288 Berunah = 10
+
+## Fuel spent landing on 235 Calist. Generated at launch from the risk tier (B+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+235 Calist = 18
+
+## Fuel spent landing on 934 Carnate. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+934 Carnate = 34
+
+## Fuel spent landing on 141-2 Centrus. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+141-2 Centrus = 26
+
+## Fuel spent landing on 397 Chasm. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+397 Chasm = 34
+
+## Fuel spent landing on 842 Core. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+842 Core = 26
+
+## Fuel spent landing on 42 Cosmocos. Generated at launch from the risk tier (???) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 12
+# Acceptable value range: From 0 to 300
+42 Cosmocos = 12
+
+## Fuel spent landing on 328 Crowd. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+328 Crowd = 18
+
+## Fuel spent landing on 537 Cubatres. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+537 Cubatres = 34
+
+## Fuel spent landing on 354 Demetrica. Generated at launch from the risk tier (Safe) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+354 Demetrica = 0
+
+## Fuel spent landing on 48 Desolation. Generated at launch from the risk tier (A+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+48 Desolation = 26
+
+## Fuel spent landing on 363 Dormant. Generated at launch from the risk tier (A+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+363 Dormant = 26
+
+## Fuel spent landing on 164 Dreck. Generated at launch from the risk tier (B+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+164 Dreck = 18
+
+## Fuel spent landing on 426 Dune. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+426 Dune = 18
+
+## Fuel spent landing on 555 Empra. Generated at launch from the risk tier (S++++) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+555 Empra = 34
+
+## Fuel spent landing on End. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+End = 34
+
+## Fuel spent landing on 154 Etern. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+154 Etern = 34
+
+## Fuel spent landing on 42-2 Glimmer. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+42-2 Glimmer = 34
+
+## Fuel spent landing on 29 Faith. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+29 Faith = 18
+
+## Fuel spent landing on 141 Filitrios. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+141 Filitrios = 26
+
+## Fuel spent landing on 25 Fission-C. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+25 Fission-C = 26
+
+## Fuel spent landing on 94-2 Glace. Generated at launch from the risk tier (A+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+94-2 Glace = 26
+
+## Fuel spent landing on 36 Gloom. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+36 Gloom = 18
+
+## Fuel spent landing on 147 Gratar. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+147 Gratar = 26
+
+## Fuel spent landing on 455 Heap. Generated at launch from the risk tier (D) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 6
+# Acceptable value range: From 0 to 300
+455 Heap = 6
+
+## Fuel spent landing on 4 Thalasso. Generated at launch from the risk tier (B++) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+4 Thalasso = 18
+
+## Fuel spent landing on -42 Hyx. Generated at launch from the risk tier (I see you) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+-42 Hyx = 34
+
+## Fuel spent landing on 46 Infernis. Generated at launch from the risk tier (B+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+46 Infernis = 18
+
+## Fuel spent landing on 84 Junic. Generated at launch from the risk tier (C) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 10
+# Acceptable value range: From 0 to 300
+84 Junic = 10
+
+## Fuel spent landing on 35 Lecaro. Generated at launch from the risk tier (A+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+35 Lecaro = 26
+
+## Fuel spent landing on 234 Motra. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+234 Motra = 18
+
+## Fuel spent landing on 495 Narcotic. Generated at launch from the risk tier (S++) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+495 Narcotic = 34
+
+## Fuel spent landing on 134 Oldred. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+134 Oldred = 34
+
+## Fuel spent landing on 94 Polarus. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+94 Polarus = 26
+
+## Fuel spent landing on 214 Release. Generated at launch from the risk tier (S) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+214 Release = 34
+
+## Fuel spent landing on 648 Repress. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+648 Repress = 34
+
+## Fuel spent landing on Researcher_6_x1753B. Generated at launch from the risk tier (B) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+Researcher_6_x1753B = 18
+
+## Fuel spent landing on 84-2 Roart. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+84-2 Roart = 26
+
+## Fuel spent landing on 452 Selector. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+452 Selector = 26
+
+## Fuel spent landing on 733 Spine. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+733 Spine = 26
+
+## Fuel spent landing on 132 Trite. Generated at launch from the risk tier (S+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+132 Trite = 34
+
+## Fuel spent landing on 67 Utril. Generated at launch from the risk tier (B+) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 18
+# Acceptable value range: From 0 to 300
+67 Utril = 18
+
+## Fuel spent landing on 67-2 Vindict. Generated at launch from the risk tier (A) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 26
+# Acceptable value range: From 0 to 300
+67-2 Vindict = 26
+
+## Fuel spent landing on 994 Xenphir. Generated at launch from the risk tier (S) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 34
+# Acceptable value range: From 0 to 300
+994 Xenphir = 34
+
+## Fuel spent landing on 745 Oxyde. Generated at launch from the risk tier (Safe) using 'Moon Prices by Risk', so leaving it alone keeps the tier pricing. Editing it makes this moon's price explicit, which outranks Free Travel Moons, the constellation price and the tier table. Entries for moons you later uninstall are kept, not deleted, so re-installing the pack restores this value.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 300
+745 Oxyde = 0
+
+[Fuel Pricing]
+
+## Host fallback fuel units spent crossing into a real constellation (0-100). Ungrouped moons have no entry fee; detected groups get their own Fuel Constellations entries.
+# Setting type: Single
+# Default value: 14
+# Acceptable value range: From 0 to 100
+Default Constellation Entry Fee = 14
+
+## Host comma-separated partial moon names eligible for the emergency landing price; these defaults provide free escape routes unless a moon has an explicit override.
+# Setting type: String
+# Default value: Experimentation,Assurance,Vow
+Emergency Moons = Experimentation,Assurance,Vow
+
+## Host landing price in fuel units for Emergency Moons on every visit (0-20), not only when the tank is empty; explicit moon overrides take priority.
+# Setting type: Single
+# Default value: 0
+# Acceptable value range: From 0 to 20
+Emergency Moon Price = 0
+
+## Host comma-separated partial moon names whose routes cost no fuel, including constellation entry; explicitly edited moon prices take priority.
+# Setting type: String
+# Default value: 
+Free Travel Moons = 
+
+## Host setting. When true, routing the ship to any moon costs no credits but still costs fuel. Covers every moon, modded moons included, in both the custom terminal and the vanilla terminal. Needs the fuel system: while General Enabled or Fuel Enabled is off this setting does nothing. Clients use the host's value; their own value has no effect. Set it back to false to restore the normal route prices.
+# Setting type: Boolean
+# Default value: false
+Fuel Only Travel = true
+
+## Host default moon landing prices in fuel units by risk tier for newly detected moons. Edit Fuel Moon Prices for a particular moon; persisted overrides are kept.
+# Setting type: String
+# Default value: Company=0,D=6,C=10,B=18,A=26,S=34,Unknown=12
+Moon Prices by Risk = Company=0,D=6,C=10,B=18,A=26,S=34,Unknown=12
+
+[General]
+
+## Host master switch for fuel and breakable-battery gameplay; clients wait for the host's fuel-state snapshot rather than using their own toggle. Terminal, layout registration and ship upgrades still initialize when off.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Log extra fuel, battery and ship-system diagnostics on this machine; leave off unless troubleshooting.
+# Setting type: Boolean
+# Default value: false
+Verbose Logging = false
+
+[Ship Upgrades]
+
+## Host setting for whether the Wider Ship upgrade is offered for purchase; requires Wider Ship Mod. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Wider Ship Enabled = true
+
+## Host credit price of the Wider Ship upgrade when offered in the ship-upgrade catalogue (0-5000); requires Wider Ship Mod.
+# Setting type: Int32
+# Default value: 500
+# Acceptable value range: From 0 to 5000
+Wider Ship Price = 500
+
+## Host setting for whether the Two-Story Ship upgrade is offered for purchase; requires 2 Story Ship. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Two-Story Ship Enabled = true
+
+## Host credit price of the Two-Story Ship upgrade when offered in the ship-upgrade catalogue (0-5000); requires 2 Story Ship.
+# Setting type: Int32
+# Default value: 600
+# Acceptable value range: From 0 to 5000
+Two-Story Ship Price = 600
+
+## Host setting for whether the Paint Jobs upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Paint Jobs Enabled = true
+
+## Host credit price of the Paint Jobs upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 250
+# Acceptable value range: From 0 to 5000
+Paint Jobs Price = 250
+
+## Host setting for whether the Battery Shield upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Battery Shield Enabled = true
+
+## Host credit price of the Battery Shield upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 400
+# Acceptable value range: From 0 to 5000
+Battery Shield Price = 400
+
+## Host setting for whether the Surge Guard upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Surge Guard Enabled = true
+
+## Host credit price of the Surge Guard upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 500
+# Acceptable value range: From 0 to 5000
+Surge Guard Price = 500
+
+## Host setting for whether the Reserve Cell upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Reserve Cell Enabled = true
+
+## Host credit price of the Reserve Cell upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 600
+# Acceptable value range: From 0 to 5000
+Reserve Cell Price = 600
+
+## Host setting for whether the Fuel Efficiency upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Fuel Efficiency Enabled = true
+
+## Host credit price of the Fuel Efficiency upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 400
+# Acceptable value range: From 0 to 5000
+Fuel Efficiency Price = 400
+
+## Host setting for whether the Door Capacitor upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Door Capacitor Enabled = true
+
+## Host credit price of the Door Capacitor upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 300
+# Acceptable value range: From 0 to 5000
+Door Capacitor Price = 300
+
+## Host setting for whether the Ship Cameras upgrade is offered for purchase; requires LethalCCTV. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Ship Cameras Enabled = true
+
+## Host credit price of the Ship Cameras upgrade when offered in the ship-upgrade catalogue (0-5000); requires LethalCCTV.
+# Setting type: Int32
+# Default value: 300
+# Acceptable value range: From 0 to 5000
+Ship Cameras Price = 300
+
+## Host setting for whether the Flashlight Shelf upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Flashlight Shelf Enabled = true
+
+## Host credit price of the Flashlight Shelf upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 200
+# Acceptable value range: From 0 to 5000
+Flashlight Shelf Price = 200
+
+## Host setting for whether the Beacon upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Beacon Enabled = true
+
+## Host credit price of the Beacon upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 250
+# Acceptable value range: From 0 to 5000
+Beacon Price = 250
+
+## Host setting for whether the Turret upgrade is offered for purchase. The host controls upgrade ownership.
+# Setting type: Boolean
+# Default value: true
+Turret Enabled = true
+
+## Host credit price of the Turret upgrade when offered in the ship-upgrade catalogue (0-5000).
+# Setting type: Int32
+# Default value: 900
+# Acceptable value range: From 0 to 5000
+Turret Price = 900
+
+## Brighter Floodlights level 1+: multiplies the roof floodlights' intensity. Visual only; each player's own value applies (not synced from the host).
+# Setting type: Single
+# Default value: 2
+# Acceptable value range: From 1 to 8
+Beacon Intensity Multiplier = 2
+
+## Brighter Floodlights level 1+: multiplies the roof floodlights' range. Visual only; each player's own value applies (not synced from the host).
+# Setting type: Single
+# Default value: 1.5
+# Acceptable value range: From 1 to 4
+Beacon Range Multiplier = 1.5
+
+## Brighter Floodlights level 2: sweep speed of the roof floodlights in turns per minute; 0 keeps them still. Visual only; each player's own value applies (not synced from the host).
+# Setting type: Single
+# Default value: 12
+# Acceptable value range: From 0 to 60
+Beacon Spin RPM = 12
+
+## Host setting. Ship upgrades every save starts with, for free. Comma-separated upgrade names as shown in the terminal or in this section's Enabled keys, for example: Wider Ship, Fuel Efficiency:2. Case, spaces and punctuation do not matter. A name alone gives the highest level; Name:N gives level N, capped at the highest. Paint Jobs alone gives the first color scheme (Company Standard) and Paint Jobs:N gives scheme N, but only while the ship has no paint job; a scheme the crew already owns is never changed. Applied each time the host loads a save, new or existing; when the crew is fired, the ship starts over with just this list. It only adds: an upgrade the save already has at the same or a higher level is left as it is, and nothing is lowered, refunded or charged. Upgrades turned off with their Enabled setting, and upgrades whose required mod is not installed, are skipped. Quota locks do not apply. Unknown names, and levels that are not a whole number of 1 or more, are logged and skipped. Clients follow the host's list; their own value has no effect.
+# Setting type: String
+# Default value: 
+Starting Upgrades = 
+
+[Ship Upgrades: Battery Shield]
+
+## Host multiplier on every hit to the external battery while the Battery Shield upgrade is owned and enabled (0.1-1); results round up, so a hit never drops to zero.
+# Setting type: Single
+# Default value: 0.5
+# Acceptable value range: From 0,1 to 1
+Damage Factor = 0.5
+
+## Host multiplier on the seconds between monster damage pulses on the battery while the Battery Shield upgrade is owned and enabled (1-5); scales Battery/Monster Hit Interval.
+# Setting type: Single
+# Default value: 1.5
+# Acceptable value range: From 1 to 5
+Attack Interval Factor = 1.5
+
+## Locally show the translucent shield field and its hit pulse around the battery; the emitter, its hum and the host's protection stay either way.
+# Setting type: Boolean
+# Default value: true
+Field Visible = true
+
+## Local volume of the shield emitter's looping hum (0-1); zero mutes it.
+# Setting type: Single
+# Default value: 0.35
+# Acceptable value range: From 0 to 1
+Hum Volume = 0.35
+
+[Ship Upgrades: Flashlight Shelf]
+
+## Host: replace lost shelf flashlights while the upgrade is owned and enabled; never replace flashlights carried by any player. When false, missing slots stay empty after loading an owned shelf; a new purchase still supplies four basic flashlights.
+# Setting type: Boolean
+# Default value: true
+Refill = true
+
+[Terminal]
+
+## Locally replace the vanilla terminal screen with the arrow-key ship terminal (moons, store, ship upgrades). When false, use the vanilla terminal or another terminal mod: type upgrades to list the ship upgrades and buy <upgrade> to buy one. Does not change host gameplay. Turns itself off while ClickableTerminal is installed; the saved value is kept.
+# Setting type: Boolean
+# Default value: true
+Enable Custom Terminal = true
+
+## Title on this machine's custom terminal home menu; only visible when Enable Custom Terminal is on.
+# Setting type: String
+# Default value: FORTUNE-93 // MAIN TERMINAL
+Menu Title = CELESTIX // ГЛАВНЫЙ ТЕРМИНАЛ
+
+## Maximum selectable rows on this machine's custom terminal menu before scrolling (8-24).
+# Setting type: Int32
+# Default value: 14
+# Acceptable value range: From 8 to 24
+Visible Rows = 14
+
+## Local special-moon group in MOONS. A routable moon is included automatically when it spawns no enemies or scrap (spawnEnemiesAndScrap=false), has no interior that can generate (it lists dungeon flows and every rarity is 0; an empty list is not special), or has a scrap drop-off desk (seen while the ship is landed there, remembered for the session); comma-separated moon names add others in listed order. A leading planet number followed by whitespace is ignored (71 Gordion matches Gordion); planet names, display names and route noun aliases then match case-insensitively, keeping only letters, digits and '/'. Prefix a name with '-' to exclude it; exclusions override automatic and named inclusion. Does not change routes; with Contracted installed, the host's list also decides which moons never get a contract.
+# Setting type: String
+# Default value: Gordion, Galetry, Oxyde
+Special Moons = Gordion, Galetry, Oxyde
+
+## Locally show the fuel icon and quoted route cost in terminal moon lists and planet information when fuel is enabled; the host still decides actual charges.
+# Setting type: Boolean
+# Default value: true
+Show Fuel Costs = true
+
+## Local to this machine: comma-separated Name=Upgrade|Furniture|Hide entries override how the custom terminal sorts store entries. Without an override every buy entry is sorted into one of four kinds: Upgrade (SHIP UPGRADES; the game's own under SYSTEMS, other mods' under SHIP), Furniture (SHIP UPGRADES / FURNITURE), Item (STORE / ITEMS) or Vehicle (STORE / VEHICLES). Upgrade lists an entry under SHIP UPGRADES / SYSTEMS and Furniture under SHIP UPGRADES / FURNITURE; Hide removes it from the custom terminal's lists. Names match the store name or buy word, case-insensitive; does not change what the host sells.
+# Setting type: String
+# Default value: 
+Upgrade Classification Overrides = 
+
+[Turret]
+
+## Host setting: seconds each turret gun waits between its shots. Clients use the host's value.
+# Setting type: Single
+# Default value: 7
+# Acceptable value range: From 1 to 30
+Shot Cooldown Seconds = 7
+
+## Host setting: how close, in metres, the operator must stand to a turret console to take it over and fire. Clients use the host's value.
+# Setting type: Single
+# Default value: 1.5
+# Acceptable value range: From 0,5 to 4
+Console Reach Metres = 1.5
+

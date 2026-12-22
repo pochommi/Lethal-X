@@ -1,0 +1,22 @@
+## Settings file was created by plugin CelestiX Memory v1.4.0
+## Plugin GUID: 000.celestix.memory
+
+[Menu]
+
+## 0 keeps game quality, 1 skips highest mip for supported textures, 2 skips two.
+# Setting type: Int32
+# Default value: 1
+TextureMipLimit = 1
+
+## Report memory after the main menu stabilizes.
+# Setting type: Boolean
+# Default value: true
+ReportMemory = true
+
+[Models]
+
+## During idle orbit release unused HSR cache entries after a sequence of suit changes.
+# Setting type: Boolean
+# Default value: true
+PruneIdlePrefabs = true
+
