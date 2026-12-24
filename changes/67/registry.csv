@@ -1,0 +1,156 @@
+﻿Registry,Namespace,Key,Name
+Enemies,code_rebirth,cactus_budling,Cactus Budling
+Enemies,code_rebirth,rabbit_magician,Rabbit Magician
+Enemies,code_rebirth,peace_keeper,Peace Keeper
+Enemies,code_rebirth,lord_of_the_manor,Lord Of The Manor
+Enemies,code_rebirth,janitor,Janitor
+Enemies,code_rebirth,driftwood_menace,Driftwood Menace
+Enemies,code_rebirth,nancy,Nancy
+Enemies,code_rebirth,cutiefly,CutieFly
+Enemies,code_rebirth,monarch,Monarch
+Enemies,code_rebirth,mistress,Mistress
+Enemies,code_rebirth,redwood_titan,Redwood Titan
+Enemies,code_rebirth,real_enemy_snailcat,Real Enemy SnailCat
+Enemies,code_rebirth,duck,Duck
+Enemies,code_rebirth,transporter,Transporter
+Enemies,code_rebirth,debt_collector,Debt Collector
+Enemies,code_rebirth,guardsman,Guardsman
+Enemies,code_rebirth,tornado,Tornado
+Enemies,observer,observer,Observer
+Enemies,lethal_company,red_pill,Red pill
+Enemies,lethal_company,flowerman,Flowerman
+Enemies,lethal_company,centipede,Centipede
+Enemies,lethal_company,mouthdog,MouthDog
+Enemies,lethal_company,crawler,Crawler
+Enemies,lethal_company,hoarding_bug,Hoarding bug
+Enemies,lethal_company,bunker_spider,Bunker Spider
+Enemies,lethal_company,blob,Blob
+Enemies,lethal_company,forestgiant,ForestGiant
+Enemies,lethal_company,girl,Girl
+Enemies,lethal_company,lasso,Lasso
+Enemies,lethal_company,spring,Spring
+Enemies,lethal_company,earth_leviathan,Earth Leviathan
+Enemies,lethal_company,jester,Jester
+Enemies,lethal_company,puffer,Puffer
+Enemies,lethal_company,manticoil,Manticoil
+Enemies,lethal_company,docile_locust_bees,Docile Locust Bees
+Enemies,lethal_company,red_locust_bees,Red Locust Bees
+Enemies,lethal_company,baboon_hawk,Baboon hawk
+Enemies,lethal_company,nutcracker,Nutcracker
+Enemies,lethal_company,masked,Masked
+Enemies,lethal_company,radmech,RadMech
+Enemies,lethal_company,butler,Butler
+Enemies,lethal_company,butler_bees,Butler Bees
+Enemies,lethal_company,tulip_snake,Tulip Snake
+Enemies,lethal_company,clay_surgeon,Clay Surgeon
+Enemies,lethal_company,maneater,Maneater
+Enemies,lethal_company,giantkiwi,GiantKiwi
+Enemies,lethal_company,stingray,Stingray
+Enemies,lethal_company,bush_wolf,Bush Wolf
+Enemies,lethal_company,feiopar,Feiopar
+Enemies,lethal_company,cadaver_growths,Cadaver Growths
+Enemies,lethal_company,cadaver_bloom,Cadaver Bloom
+Enemies,duckstroidonefour,baboon_duck,Baboon duck
+Enemies,magic_wesleysmod,runninglasso,RunningLasso
+Enemies,magicwesleysmod,aquastingray,AquaStingray
+Enemies,magicwesleysmod,arachnohead,Arachnohead
+Enemies,magicwesleysmod,assimilated_employee,Assimilated employee
+Enemies,magicwesleysmod,assimilated_growth,Assimilated growth
+Enemies,magicwesleysmod,blackwhiteconfetbees,BlackwhiteConfetbees
+Enemies,magicwesleysmod,confetbees,Confetbees
+Enemies,magicwesleysmod,contaminatedcentipede,ContaminatedCentipede
+Enemies,magicwesleysmod,corpse_crawler,Corpse Crawler
+Enemies,magicwesleysmod,cosmicflowerman,CosmicFlowerman
+Enemies,magicwesleysmod,creaker,Creaker
+Enemies,magicwesleysmod,cryostingray,CryoStingray
+Enemies,magicwesleysmod,dark_spring,Dark Spring
+Enemies,magicwesleysmod,smile,Smile
+Enemies,magicwesleysmod,droopman,DroopMan
+Enemies,magicwesleysmod,duck,Duck
+Enemies,magicwesleysmod,elder,Elder
+Enemies,magicwesleysmod,floating_head,Floating head
+Enemies,magicwesleysmod,gilded_jester,Gilded jester
+Enemies,magicwesleysmod,hailey,Hailey
+Enemies,magicwesleysmod,emma,Emma
+Enemies,magicwesleysmod,honey_stinger,Honey stinger
+Enemies,magicwesleysmod,lavastingray,LavaStingray
+Enemies,magicwesleysmod,ice_leviathan,Ice Leviathan
+Enemies,magicwesleysmod,infected_bunker_spider,Infected Bunker Spider
+Enemies,magicwesleysmod,oilstingray,OilStingray
+Enemies,magicwesleysmod,skinned_crawler,Skinned Crawler
+Enemies,magicwesleysmod,snatcher,Snatcher
+Enemies,toy_store,dirty_disturbed_masked,Dirty disturbed masked
+Enemies,toy_store,disturbed_masked,Disturbed masked
+Enemies,toy_store,gold_disturbed_masked,Gold disturbed masked
+Enemies,toy_store,key_wielding_nutcracker,Key wielding Nutcracker
+Enemies,toy_store,toy_face_jester,Toy face jester
+Enemies,unknown_lib,walker,Walker
+Enemies,lethallib,locker,Locker
+Enemies,unknown_lib,soul_devourer,Soul_Devourer
+Enemies,lethallib,soul_devourer_inside,Soul Devourer Inside
+Enemies,lethallib,thing,Thing
+Enemies,unknown_lib,firestorm,FireStorm
+Enemies,unknown_lib,hurricane,Hurricane
+Map Objects,code_rebirth,emerging_cactus_one,EmergingCactus1
+Map Objects,code_rebirth,emerging_cactus_two,EmergingCactus2
+Map Objects,code_rebirth,emerging_cactus_three,EmergingCactus3
+Map Objects,code_rebirth,trash_can,RealTrashCan
+Map Objects,code_rebirth,oxyde_crashed_ship,OxydeShipCrash
+Map Objects,code_rebirth,compactor_toby,CompactorToby
+Map Objects,code_rebirth,gunslinger_greg,GregNotSAM
+Map Objects,code_rebirth,kamikaze_jimothy,Jimifice
+Map Objects,code_rebirth,shredder_sarah,ShreddingSarah
+Map Objects,code_rebirth,military_plane,MilitaryPlane
+Map Objects,code_rebirth,coin,NewCoinPrefab
+Map Objects,code_rebirth,crisp_dollar_bill,DollaBill
+Map Objects,code_rebirth,wallet,Wallet
+Map Objects,code_rebirth,common_vending_machine,CommonVendingMachine
+Map Objects,code_rebirth,legendary_vending_machine,LegendaryVendingMachine
+Map Objects,code_rebirth,rare_vending_machine,RareVendingMachine
+Map Objects,code_rebirth,uncommon_vending_machine,UncommonVendingMachine
+Map Objects,code_rebirth,merchant,OxydeMerchant
+Map Objects,code_rebirth,normal_metal_crate,Metal Crate
+Map Objects,code_rebirth,mimic_metal_crate,Mimic Metal Crate
+Map Objects,code_rebirth,mimic_wooden_crate,Mimic Wooden Crate
+Map Objects,code_rebirth,normal_wooden_crate,Wooden Crate
+Map Objects,code_rebirth,air_control_unit,AirControlUnit
+Map Objects,code_rebirth,flash_turret,FlashTurretUpdated
+Map Objects,code_rebirth,boom_trap,BoomBearTrap
+Map Objects,code_rebirth,grass_bear_trap,GrassBearTrap
+Map Objects,code_rebirth,gravel_bear_trap,GravelBearTrap
+Map Objects,code_rebirth,snow_bear_trap,SnowBearTrap
+Map Objects,code_rebirth,functional_microwave,FunctionalMicrowave
+Map Objects,code_rebirth,autonomous_crane,Crane
+Map Objects,code_rebirth,laser_turret,LaserTurret
+Map Objects,code_rebirth,industrial_fan,FanTrapAnimated
+Map Objects,lethal_company,landmine,Landmine
+Map Objects,lethal_company,turretcontainer,TurretContainer
+Map Objects,lethal_lib,medkitmap,MedKitMap
+Map Objects,lethal_lib,scavextract,ScavExtract
+Map Objects,lethal_lib,hoardingbugeggs,HoardingBugEggs
+Map Objects,lethal_lib,datapc,DataPC
+Map Objects,lethal_lib,heart,Heart
+Map Objects,lethal_lib,crucifix,Crucifix
+Map Objects,lethal_lib,candelabra,candelabra
+Map Objects,lethal_lib,teddy_bear,Teddy Bear
+Map Objects,lethal_lib,bones,Bones
+Map Objects,lethal_lib,pentagram,Pentagram
+Map Objects,lethal_lib,bomb,Bomb
+Map Objects,lethal_company,spikerooftraphazard,SpikeRoofTrapHazard
+Map Objects,lethal_company,snowman,Snowman
+Map Objects,lethal_company,snowmantall,SnowmanTall
+Map Objects,lethal_company,largerockone,LargeRock1
+Map Objects,lethal_company,largerocktwo,LargeRock2
+Map Objects,lethal_company,largerockthree,LargeRock3
+Map Objects,lethal_company,largerockfour,LargeRock4
+Map Objects,lethal_company,treeleaflessbrownzerozeroone_variant,treeLeaflessBrown.001 Variant
+Map Objects,lethal_company,greyrockgroupingtwo,GreyRockGrouping2
+Map Objects,lethal_company,giantpumpkin,GiantPumpkin
+Map Objects,lethal_company,largerockonegrey,LargeRock1Grey
+Map Objects,lethal_company,largerocktwogrey,LargeRock2Grey
+Map Objects,lethal_company,largerockthreegrey,LargeRock3Grey
+Map Objects,lethal_company,largerockfourgrey,LargeRock4Grey
+Map Objects,lethal_company,tree,tree
+Map Objects,lethal_company,greyrockgroupingfour,GreyRockGrouping4
+Map Objects,lethal_company,treeleaflesszerozerotwo_lodzero,treeLeafless.002_LOD0
+Map Objects,lethal_company,treeleaflesszerozerothree_lodzero,treeLeafless.003_LOD0
