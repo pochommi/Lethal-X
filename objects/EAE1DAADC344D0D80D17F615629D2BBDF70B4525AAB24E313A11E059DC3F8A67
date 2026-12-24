@@ -1,0 +1,973 @@
+## Settings file was created by plugin Paranoia v2.8.1
+## Plugin GUID: local.paranoiamod
+
+[Audio]
+
+## Гучність звуків мода (0..1).
+# Setting type: Single
+# Default value: 0.7
+Volume = 0.7
+
+[Avenger]
+
+## Увімкнути "Кривавого месника": 3D-силует з червоними очима й усмішкою, що переслідує тебе під час червоного ліхтарика. Тест: Shift+F5.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Яка частка автоматичних подій "червоний ліхтарик" відбувається з месником (0..1). 1 = кожна автоматична подія йде з месником (при RedLight.ChancePerRound 0.45 це в середньому раз на ~2.2 дня). Клавіша F5 запускає звичайну подію без месника, Shift+F5 завжди з ним.
+# Setting type: Single
+# Default value: 1
+Chance = 1
+
+## Мінімальна тривалість події з месником, секунд (не менше 20).
+# Setting type: Single
+# Default value: 55
+MinSeconds = 55
+
+## Максимальна тривалість події з месником, секунд.
+# Setting type: Single
+# Default value: 75
+MaxSeconds = 75
+
+## Мінімальна відстань від тебе, на якій він з'являється (метри).
+# Setting type: Single
+# Default value: 14
+SpawnMinDistance = 14
+
+## Максимальна відстань від тебе, на якій він з'являється (метри).
+# Setting type: Single
+# Default value: 22
+SpawnMaxDistance = 22
+
+## true = месник з'являється поза твоїм полем зору, за кутом (де шлях до тебе довший за пряму), і кричить, коли побачить тебе. false = старий режим: з'являється на очах там, куди ти дивишся. Якщо підходящого місця за кутом нема, береться найкраще з тих, що є.
+# Setting type: Boolean
+# Default value: false
+SpawnOutOfSight = false
+
+## Удар у розв'язці: коли месник наздогнав, він робить ривок і б'є рукою (глухий удар і урон), а потім розсипається димом, "телепортується" і полює знову, поки не використає всі удари полювання (див. StrikeCount). false = без ударів, лише спалах.
+# Setting type: Boolean
+# Default value: true
+Strike = true
+
+## Найбільше ударів за одне полювання (1..6). З 1.11.0 жоден удар не гарантований: він б'є лише тоді, коли наздогнав тебе; час події вийшов = зникає без удару. Після удару полює знову, якщо до кінця ще 12+ с. Скільки максимум, залежить і від довжини події (див. StrikeByDuration).
+# Setting type: Int32
+# Default value: 3
+StrikeCount = 3
+
+## true = кількість ударів залежить від довжини цієї події (вона випадкова між [Avenger] MinSeconds і MaxSeconds): коротка = 1 удар, середня = 2, найдовша = 3 (до StrikeCount). false = завжди рівно StrikeCount ударів.
+# Setting type: Boolean
+# Default value: true
+StrikeByDuration = true
+
+## Скільки здоров'я забирає один удар (0..100). 30 (2.8.0) = три удари лишають 10 здоров'я: месник вбиває лише вже пораненого (або з StrikeCount 4+). 34 = три удари вбивають гравця зі 100 здоров'я. Для м'якшого варіанту постав 25 (до 75 за полювання). StrikeLethal = false лишає після удару щонайменше 1 здоров'я. 0 = без урону. Урон зараховує сама гра (як від звичайного монстра), тож його бачать і інші гравці.
+# Setting type: Int32
+# Default value: 30
+StrikeDamage = 30
+
+## true = удари можуть вбити (смертельна подія). false = удар ніколи не вбиває: після нього лишається щонайменше 1 здоров'я.
+# Setting type: Boolean
+# Default value: true
+StrikeLethal = true
+
+## true = якщо в темряві розв'язки ти трохи відступив (до ~3.5 м далі за CatchDistance), у мить спалаху месник опиняється перед тобою й б'є. Устиг відбігти далі = удар промахнеться (з 1.11.0). false = він б'є з того місця, де зупинився.
+# Setting type: Boolean
+# Default value: true
+StrikeFollows = true
+
+## Швидкість, м/с, поки ти на нього дивишся (він повзе й іноді завмирає). Діє лише при FreezeInLight = false.
+# Setting type: Single
+# Default value: 1.2
+WatchedSpeed = 1.2
+
+## Базова швидкість, м/с, коли він поза променем ліхтарика або ліхтарик вимкнений, а гравець стоїть. Коли гравець іде, месник швидший за нього на ChaseMargin; коли біжить, швидкість обмежує ChaseMaxSpeed. Під час збою ліхтарика ще на 30% швидше. Якщо інакше він не встигне до розв'язки, швидкість збільшується сама, але не більше ChaseMaxSpeed.
+# Setting type: Single
+# Default value: 3.1
+HiddenSpeed = 3.1
+
+## На скільки м/с месник швидший за гравця, що йде (щоб наздоганяти й обганяти того, хто просто йде). Гравця, що біжить, він не наздожене, бо упирається в ChaseMaxSpeed.
+# Setting type: Single
+# Default value: 0.8
+ChaseMargin = 0.8
+
+## Найбільша швидкість погоні, м/с. Має бути більшою за швидкість ходьби гравця (близько 4.5) і меншою за швидкість бігу (близько 8-10), тоді від месника можна втекти бігом.
+# Setting type: Single
+# Default value: 5.8
+ChaseMaxSpeed = 5.8
+
+## Відстань, на якій він "наздоганяє": ліхтарик гасне й настає розв'язка (метри).
+# Setting type: Single
+# Default value: 3.2
+CatchDistance = 3.2
+
+## Розмір фігури (0.6..1.6). 1 = близько 2.6 м заввишки.
+# Setting type: Single
+# Default value: 1
+Scale = 1
+
+## true = месник іноді пересувається поповзом на чотирьох, як павук (у першій появі зрідка, після удару частіше), а перед ударом підводиться. false = завжди ходить.
+# Setting type: Boolean
+# Default value: true
+Crawl = true
+
+## true = "пожирання світла": чим ближче месник (з 11 м), тим тьмяніший ліхтарик і тим сильніше він тремтить; впритул лишається близько половини яскравості. Лише візуально: промінь тримає його на місці як і раніше.
+# Setting type: Boolean
+# Default value: true
+LightEater = true
+
+## Чорний дим, що йде від фігури й лишається шлейфом позаду.
+# Setting type: Boolean
+# Default value: true
+Smoke = true
+
+## Гучність звуків месника (0..1), додатково до загальної Audio.Volume. 0 = без звуку.
+# Setting type: Single
+# Default value: 1
+SoundVolume = 1
+
+## Поки на месника падає червоне світло твого ліхтарика (він у промені), він стоїть на місці. Щойно він поза променем, іде до тебе. false = старий режим: повзе, поки дивишся на нього (див. WatchedSpeed).
+# Setting type: Boolean
+# Default value: true
+FreezeInLight = true
+
+## Ліхтарик час від часу збоїть: блимає й на мить гасне (частіше, чим ближче месник). У цій темряві він може телепортуватись (див. TeleportChance).
+# Setting type: Boolean
+# Default value: true
+FlashlightGlitch = true
+
+## Найменша пауза між збоями ліхтарика, секунд (коли месник далеко; близько паузи вдвічі коротші).
+# Setting type: Single
+# Default value: 3
+GlitchMinSeconds = 3
+
+## Найбільша пауза між збоями ліхтарика, секунд.
+# Setting type: Single
+# Default value: 7
+GlitchMaxSeconds = 7
+
+## Найкоротша повна темрява під час збою ліхтарика, секунд (перед нею ліхтарик ще 0.5-0.8 с блимає). У цій темряві месник іде до тебе, тож що довша вона, то ближче він підійде.
+# Setting type: Single
+# Default value: 0.8
+GlitchDarkMinSeconds = 0.8
+
+## Найдовша повна темрява під час збою ліхтарика, секунд.
+# Setting type: Single
+# Default value: 1.4
+GlitchDarkMaxSeconds = 1.4
+
+## Імовірність (0..1), що під час збою ліхтарика месник перестрибне в інше місце. 0 = ніколи. Між стрибками щонайменше 9 секунд.
+# Setting type: Single
+# Default value: 0.5
+TeleportChance = 0.5
+
+## Найменша відстань від тебе, на яку він може перестрибнути (метри). Не менша за CatchDistance + 1.5.
+# Setting type: Single
+# Default value: 6
+TeleportMinDistance = 6
+
+## Найбільша відстань від тебе, на яку він може перестрибнути (метри). Бажані місця: за кутом, поза полем зору.
+# Setting type: Single
+# Default value: 13
+TeleportMaxDistance = 13
+
+## Гучність зловісної музики події з месником (0..1), додатково до загальної Audio.Volume. 0 = без музики.
+# Setting type: Single
+# Default value: 1
+MusicVolume = 1
+
+## Голос месника (синтезований кодом; з 1.7.0 голос звіра/демона з перероблених безкоштовних записів, див. PackSounds). Гарчання, що переходить у крик, лунає, коли месник помітив гравця (ти потрапив у його поле зору), далі гарчання й крики раз на кілька секунд, поки він іде до тебе в темряві, і крик у мить розв'язки. При самій появі він мовчить. false = без голосу.
+# Setting type: Boolean
+# Default value: true
+VoiceEnabled = true
+
+## Гучність голосу месника (0..1), додатково до SoundVolume й загальної Audio.Volume.
+# Setting type: Single
+# Default value: 0.7
+VoiceVolume = 0.7
+
+## Лише для особистої збірки (INSTALL.bat), де в мод вшито власний запис Audio/avenger_voice.wav: true = замість синтезованого голосу лунає цей запис. У збірці для Thunderstore запису нема, тому там параметр нічого не міняє.
+# Setting type: Boolean
+# Default value: false
+UseRecording = false
+
+## Найменша пауза між криками, поки він іде до тебе, секунд.
+# Setting type: Single
+# Default value: 9
+VoiceMinSeconds = 9
+
+## Найбільша пауза між криками після того, як він тебе помітив, секунд.
+# Setting type: Single
+# Default value: 16
+VoiceMaxSeconds = 16
+
+## Струс камери: слабкий, коли месник помітив тебе зблизька чи з'явився поруч, і сильний у мить удару. Використовується вбудований струс гри. false = без струсу.
+# Setting type: Boolean
+# Default value: true
+CameraShake = true
+
+## Затемнення країв екрана (тунельний зір): росте з наближенням месника, б'ється разом із серцем і майже закриває екран у розв'язці. Бачиш лише ти. false = вимкнено.
+# Setting type: Boolean
+# Default value: true
+Vignette = true
+
+## У мить удару його крикливе обличчя різко росте з темряви прямо перед камерою. false = вимкнено.
+# Setting type: Boolean
+# Default value: true
+JumpScare = true
+
+## Обманні голоси: частина його криків лунає в тебе за спиною чи збоку, хоча сам він далеко. false = крики завжди лунають від нього.
+# Setting type: Boolean
+# Default value: true
+DecoyVoices = true
+
+## Імовірність (0..1), що телепорт під час збою ліхтарика буде не 'подалі й за кутом', а прямо поруч: 4-7 м перед тобою чи позаду. Світло повертається, а він уже стоїть. 0 = як раніше (завжди далеко).
+# Setting type: Single
+# Default value: 0.4
+CloseTeleportChance = 0.4
+
+## Імовірність (0..1), що збій ліхтарика обернеться довгою темрявою на 2.6-4.2 с (замість 0.8-1.4 с), у якій він біжить на тебе. 0 = вимкнено.
+# Setting type: Single
+# Default value: 0.25
+LongBlackoutChance = 0.25
+
+## false = нова модель (з 1.3.0): баранячий череп із закрученими рогами й червоними очима, тіло з темно-червоних волокон, ланцюги на грудях і поясі, кайдани зі звислими ланцюгами. true = стара чорна фігура з рогами.
+# Setting type: Boolean
+# Default value: false
+ClassicModel = false
+
+## Яскравість нової моделі (0.2..3). Вона 'освітлюється' твоїм ліхтариком: у промені видно череп і тіло, у темряві лише очі. Якщо в тебе вона занадто темна чи світиться, зміни це число.
+# Setting type: Single
+# Default value: 1
+ModelBrightness = 1
+
+## Звислі ланцюги з кайданів і пояса, що гойдаються й волочаться по підлозі (нова модель). false = без них.
+# Setting type: Boolean
+# Default value: true
+HangingChains = true
+
+## Брязкіт ланцюгів на кожному кроці, коли він тремтить у промені, і при ударі (нова модель). false = без брязкоту.
+# Setting type: Boolean
+# Default value: true
+ChainSounds = true
+
+## Хрипкий голос (з 1.4.0, синтезований): коли він тебе помітив, різкий гарк, як у вовка (3 варіанти); поки йде в темряві, довгі й короткі хрипи, глухе бурмотіння, булькотіння, шипіння, хрипкий смішок, гарчання й крики (з 1.5.0 по кілька варіантів кожного, частину чути ще до того, як він тебе помітив); у світлі клацає щелепою; замість гулу хрипке дихання. З 1.6.0 'битий mp3': крик задом наперед перед ударом. З 1.7.0 голос звіра/демона (див. PackSounds), при PackSounds = true цей параметр діє лише на запасний голос. false = старий голос (гарчання, що переходить у крик).
+# Setting type: Boolean
+# Default value: true
+RaspyVoice = true
+
+## Голос звіра/демона (з 1.7.0): великі рики з потріскуванням у горлі, ричання, глибоке гарчання, клацання горлом у темряві, важкий видих і дихання, сміх і бурмотіння, звуки задом наперед, наростання перед ударом. Основа: лише звуки монстрів із безкоштовних записів (Pixabay) і синтез мода, перероблені: кілька шарів, октава нижче, 'легіон', звук старої касети (висота пливе, приглушений верх, шипіння); без луни, кожен звук сам плавно затухає. Два стилі (VoiceStyle), у кожному понад 30 довгих звуків. false = голос як у 1.6.0.
+# Setting type: Boolean
+# Default value: true
+PackSounds = true
+
+## Стиль голосу звіра/демона (з 1.9.0): 3 = звір (з 2.3.0: живі рики лева, дихання ведмедя й "динозавра" нижче, на старій касеті; без сміху, бурмотіння й клацань); 2 = кошмар (рики з фільтрами й страшилками: перед риком його ж початок задом наперед, глибокий бум, шепіт під голосом, повільний проліт, кілька голосів); 1 = як Bon Bon (повільний протягнутий хрипкий голос на старій касеті, що пливе й западає; низький сміх, нерозбірлива мова, мова задом наперед); 0 = щоразу випадковий на полювання. В обох: потріскування в горлі, довгі звуки, що плавно затухають, без луни. Якщо в збірці вшито лише один стиль, звучить він.
+# Setting type: Int32
+# Default value: 3
+VoiceStyle = 3
+
+## Шия ламається (з 2.3.0): коли месник завмирає в червоному промені, тіло стоїть, а голова кількома різкими ривками з хрустом кісток повертається до того, хто світить, і застигає під неприродним кутом. Лише з новою моделлю. false = голова як в анімації.
+# Setting type: Boolean
+# Default value: true
+NeckSnap = true
+
+## Наскільки голова в кінці звернута набік (градуси, 0..120). Більше = неприродніше.
+# Setting type: Single
+# Default value: 75
+NeckTiltDegrees = 75
+
+## Важкі кроки (з 2.3.0) під кожну лапу в анімації ходи й бігу: кроки велетня й Тампера з самої гри, нижче й глухіше (файли гри не вшиті в мод). false = без кроків.
+# Setting type: Boolean
+# Default value: true
+Footsteps = true
+
+## Гучність кроків месника (0..1).
+# Setting type: Single
+# Default value: 0.9
+FootstepVolume = 0.9
+
+## Рики десь далеко в коридорах під час полювання (з 1.8.0): на початку й раз на 20-35 с, а коли він повертається після удару, рик звідти, де він тепер. false = вимкнено.
+# Setting type: Boolean
+# Default value: true
+DistantRoars = true
+
+## Гучність далеких риків (0..1), додатково до SoundVolume й загальної Audio.Volume.
+# Setting type: Single
+# Default value: 0.8
+DistantRoarVolume = 0.8
+
+[Debug]
+
+## Писати стан шкали параної в лог/консоль BepInEx.
+# Setting type: Boolean
+# Default value: true
+LogMeter = true
+
+## Як часто (секунди) писати стан шкали в лог.
+# Setting type: Single
+# Default value: 5
+LogIntervalSeconds = 5
+
+[Director]
+
+## Режисер (з 2.1.0): глобальна шкала-таймер 0..100 вирішує, КОЛИ буде подія, а локальна шкала параної, ПО КОМУ (поки без мережі: завжди по тобі). Шкала росте, поки ти в комплексі (надворі лише ввечері/вночі), на кораблі стоїть, з новим днем з нуля. На відмітках LightMark і MediumMark легка/середня подія, на 100 важка (червоний ліхтарик, якщо він запланований на день). false = стара логіка: кожна подія сама кидає кубик щосекунди.
+# Setting type: Boolean
+# Default value: true
+UseGlobalTimer = true
+
+## Мережевий режисер (з 2.2.0): якщо в хоста теж стоїть Paranoia, глобальну шкалу веде хост (росте, поки хоч хтось із модом у комплексі), а подію отримує гравець з найвищою шкалою параної. Без мода в хоста все працює локально, як 2.1.0. false = завжди локально.
+# Setting type: Boolean
+# Default value: true
+Network = true
+
+## За скільки секунд у комплексі глобальна шкала доходить від 0 до 100 (тобто як часто важка подія). 450 (2.8.0) = легка через ~2.5 хв у комплексі, середня через ~5, важка через ~7.5 (раз за день, якщо довго всередині). Поки йде подія, шкала стоїть.
+# Setting type: Single
+# Default value: 450
+FillSeconds = 1350
+
+## Відмітка глобальної шкали для легкої події (фантомний звук).
+# Setting type: Single
+# Default value: 35
+LightMark = 35
+
+## Відмітка глобальної шкали для середньої події (двері/радіо, якщо ввімкнені, інакше звук).
+# Setting type: Single
+# Default value: 65
+MediumMark = 65
+
+## Скільки секунд відмітка чекає, якщо подія зараз не може статися (ти не сам, ліхтарик вимкнений тощо). Потім пропадає.
+# Setting type: Single
+# Default value: 90
+MarkWaitSeconds = 270
+
+## 2.4.0: ближче за скільки метрів має бути інший живий гравець, щоб жертва вважалась "у команді". Далі = "сама": їй дістаються локальні події для самотніх (стукіт у двері, червоний ліхтарик тощо), у команді лише ті, що бачить тільки вона (фальшивий HUD).
+# Setting type: Single
+# Default value: 15
+IsolationDistance = 15
+
+## 2.4.0: шанс (0..1), що легка чи середня відмітка дасть глобальну подію (для всіх гравців з модом), а не локальну. Лише коли в раунді 2+ гравці з модом; важка відмітка завжди локальна.
+# Setting type: Single
+# Default value: 0.45
+GlobalChance = 0.45
+
+## 2.4.0: на скільки секунд гасне світло комплексу в глобальній події "кліпання".
+# Setting type: Single
+# Default value: 4
+BlinkSeconds = 4
+
+[Doors]
+
+## Увімкнути двері, що зникають за спиною (до [Doors] AtOnce дверей і пройомів стають стіною з матеріалом кожного боку). З 2.8.0 знову ввімкнено за замовчуванням (стіни переписано в 2.4.x).
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Чи зникають двері самі (за шкалою параної). Якщо false - лише вручну клавішею тесту.
+# Setting type: Boolean
+# Default value: true
+AutoTrigger = true
+
+## Скільки секунд після запуску гри двері не зникають.
+# Setting type: Single
+# Default value: 120
+StartDelaySeconds = 120
+
+## Мінімальне значення шкали параної (0..100), з якого двері можуть зникнути.
+# Setting type: Single
+# Default value: 35
+MinParanoia = 35
+
+## Мінімум секунд між двома зникненнями дверей.
+# Setting type: Single
+# Default value: 150
+CooldownSeconds = 150
+
+## Базовий шанс щосекунди, поки є підходящі двері (ти щойно пройшов повз них і вони за спиною). Росте разом зі шкалою.
+# Setting type: Single
+# Default value: 0.05
+ChancePerSecond = 0.05
+
+## Мінімум секунд, на які двері зникають.
+# Setting type: Single
+# Default value: 5
+MinSeconds = 5
+
+## Максимум секунд, на які двері зникають. Якщо ти в цей час дивишся на пройом або стоїш у ньому, двері повертаються пізніше.
+# Setting type: Single
+# Default value: 10
+MaxSeconds = 10
+
+## 2.4.4: скільки дверей / пройомів за спиною (поза полем зору) зникають за раз, 1..4. Обернувся: позаду замість дверей стіни.
+# Setting type: Int32
+# Default value: 2
+AtOnce = 2
+
+## Поки двері зникли, прибирати в них і колізію (щоб можна було пройти крізь порожній пройом, а не вдаритись об невидиму стіну). Лише в тебе на клієнті. Діє, лише якщо FillWall = false.
+# Setting type: Boolean
+# Default value: true
+RemoveCollision = true
+
+## Замість зниклих дверей з'являється суцільна стіна (плита з матеріалом сусідньої стіни, з колізією). Якщо мод не зміг визначити пройом, лишається порожній пройом. Лише в тебе на клієнті.
+# Setting type: Boolean
+# Default value: true
+FillWall = true
+
+## Так само закладати стіною пройоми без дверей, де є лише дверна рама (мод помічає їх, коли ти проходиш крізь них). Лише в тебе на клієнті.
+# Setting type: Boolean
+# Default value: true
+FrameOnlyDoorways = true
+
+[Fear]
+
+## Страх від справжніх монстрів і трупів (з 0.13.0). З 0.14.1 ВИМКНЕНО за замовчуванням, поки не перевірено в грі. false = шкала реагує лише на те, що ти сам і де ти.
+# Setting type: Boolean
+# Default value: false
+Enabled = false
+
+## На якій відстані (метри) монстр поруч підіймає шкалу. Нешкідливі (Docile Locust Bees, Manticoil) і монстри в іншому середовищі (він надворі, а ти в комплексі) не враховуються.
+# Setting type: Single
+# Default value: 22
+MonsterRange = 22
+
+## Наскільки росте шкала за секунду, коли монстр зовсім поруч і добре видно (спадає з відстанню; поза видимістю втричі слабше).
+# Setting type: Single
+# Default value: 3
+MonsterRise = 3
+
+## Додатковий ріст шкали за секунду, поки монстр переслідує саме тебе.
+# Setting type: Single
+# Default value: 5
+ChaseRise = 5
+
+## Скільки секунд після погоні (або близької зустрічі) шкала ще росте: відчуття, що він десь поруч. Діє, лише коли ти сам.
+# Setting type: Single
+# Default value: 60
+AfterChaseSeconds = 60
+
+## Наскільки росте шкала за секунду в цей післяпогонний час.
+# Setting type: Single
+# Default value: 0.6
+AfterChaseRise = 0.6
+
+## true = поки монстр переслідує тебе або дивиться на тебе зблизька, автоматичні події мода не стартують: під час справжньої небезпеки мають лунати лише справжні звуки.
+# Setting type: Boolean
+# Default value: true
+BlocksEvents = true
+
+## На скільки стрибає шкала, коли ти вперше бачиш тіло загиблого товариша (один раз на тіло за раунд). 0 = не реагує.
+# Setting type: Single
+# Default value: 12
+CorpseJump = 12
+
+## З якої відстані (метри) тіло вважається побаченим (воно має бути в полі зору без перешкод).
+# Setting type: Single
+# Default value: 18
+CorpseRange = 18
+
+## Наскільки росте шкала за секунду, поки ти стоїш ближче 8 м і дивишся на тіло.
+# Setting type: Single
+# Default value: 1
+CorpseRise = 1
+
+[General]
+
+## Головний вимикач мода.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Гаряча клавіша: тимчасово вимкнути/увімкнути ефекти (на випадок, якщо стало занадто жорстко).
+# Setting type: Key
+# Default value: F8
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+KillSwitchKey = F8
+
+[Meta]
+
+## Службове: номер ревізії налаштувань. Не змінюй.
+# Setting type: Int32
+# Default value: 0
+ConfigRevision = 16
+
+[Paranoia]
+
+## Якщо жоден живий гравець не ближче цієї відстані (метри) - вважаємо, що ти сам.
+# Setting type: Single
+# Default value: 35
+AloneDistance = 35
+
+## Наскільки росте шкала (0..100) за секунду, поки ти сам. 0.35 = приблизно 5 хвилин до максимуму надворі вночі (до 0.13.0 було 0.8). Всередині комплексу множиться на FactoryMultiplier.
+# Setting type: Single
+# Default value: 0.35
+RisePerSecond = 0.11667
+
+## Множник росту шкали всередині комплексу: 0.35 x 1.6 = ~0.56 за секунду, приблизно 3 хвилини до максимуму (до 0.13.0 було 0.8 x 1.5 = 1.2, тобто ~1.5 хвилини).
+# Setting type: Single
+# Default value: 1.6
+FactoryMultiplier = 1.6
+
+## Частка доби (0 = початок дня, 1 = опівніч), до якої надворі безпечно: шкала не росте, а повільно спадає. 0.55 приблизно відповідає 16-17 годині ігрового часу. Всередині комплексу не діє.
+# Setting type: Single
+# Default value: 0.55
+OutdoorSafeUntil = 0.55
+
+## Частка доби, з якої надворі шкала росте на повну швидкість (вечір і ніч). Між OutdoorSafeUntil і цим значенням ріст плавно збільшується. 0.8 приблизно відповідає 20-21 годині.
+# Setting type: Single
+# Default value: 0.8
+OutdoorFullAt = 0.8
+
+## Удень надворі (коли безпечно) шкала спадає зі швидкістю FallPerSecond x це число. 0 = удень надворі шкала просто не росте й не спадає.
+# Setting type: Single
+# Default value: 0.5
+OutdoorDayFall = 0.5
+
+## На кораблі ввечері й уночі, коли ти сам і двері корабля ВІДЧИНЕНІ, шкала росте як надворі (RisePerSecond x небезпека доби) x це число. Зачинив двері, і шкала спадає. Удень на кораблі завжди безпечно. 0 = на кораблі шкала ніколи не росте.
+# Setting type: Single
+# Default value: 1
+ShipOpenDoorRise = 1
+
+## Наскільки падає шкала за секунду, коли ти на кораблі або поруч з іншими.
+# Setting type: Single
+# Default value: 4
+FallPerSecond = 4
+
+## Мінімальна пауза (секунди) між автоматичними подіями: поки щось триває і ще стільки секунд після цього нові автоматичні події не стартують (захист від серії подій підряд). 0 = без паузи.
+# Setting type: Single
+# Default value: 20
+EventGapSeconds = 20
+
+[Radio]
+
+## З 0.14.1 ВИМКНЕНО за замовчуванням, поки не перевірено в грі. Увімкнути фальшиві радіопередачі: клац рації, статика, радіо-бурмотіння, що обривається, і субтитри. Лише в тебе на клієнті; голосовий чат гри не чіпається, мережею нічого не передається.
+# Setting type: Boolean
+# Default value: false
+Enabled = false
+
+## Чи спрацьовують передачі самі (за шкалою параної). Якщо false - лише вручну клавішею тесту.
+# Setting type: Boolean
+# Default value: true
+AutoTrigger = true
+
+## Скільки секунд після запуску гри передач не буде.
+# Setting type: Single
+# Default value: 180
+StartDelaySeconds = 180
+
+## Мінімальне значення шкали параної (0..100), з якого передача можлива. Окремі сценарії мають вищий поріг.
+# Setting type: Single
+# Default value: 30
+MinParanoia = 30
+
+## Мінімум секунд між двома передачами.
+# Setting type: Single
+# Default value: 420
+CooldownSeconds = 420
+
+## Базовий шанс щосекунди, коли всі умови виконані (росте разом зі шкалою).
+# Setting type: Single
+# Default value: 0.02
+ChancePerSecond = 0.02
+
+## Гучність передачі (0..1), додатково до загальної Audio.Volume.
+# Setting type: Single
+# Default value: 0.8
+SoundVolume = 0.8
+
+## Показувати текст передачі внизу екрана. Голос синтезований кодом і майже нерозбірливий, тож зміст передається субтитрами. Підпис - ім'я випадкового живого товариша по команді (або ???).
+# Setting type: Boolean
+# Default value: true
+Subtitles = true
+
+## Автоматичні передачі лише якщо в інвентарі є УВІМКНЕНА рація (інакше звідки радіо). Тестова клавіша працює завжди.
+# Setting type: Boolean
+# Default value: true
+RequireWalkie = true
+
+## Сценарії, які треба вимкнути, через |. Доступні: HelpMe, WhereAreYou, DontGoThere, Whisper, Static.
+# Setting type: String
+# Default value: 
+DisabledScenarios = 
+
+[RedLight]
+
+## Увімкнути подію "червоний ліхтарик".
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## true = під час події твій ліхтарик світить червоним. false = звичайний білий ліхтарик (для тесту: краще видно месника, анімації й справжній колір крові); подія, месник і кров працюють як завжди.
+# Setting type: Boolean
+# Default value: true
+RedBeam = true
+
+## Наскільки червоний промінь сильніший за справжній ліхтарик (1..6). Чистий червоний око бачить ~в 4 рази тьмянішим за біле світло тієї ж сили, тому 1 = помітно темніше за білий ліхтарик (так було до 2.2.1), 2 = трохи тьмяніше за білий (за замовчуванням з 2.3.2), 3 = приблизно як білий.
+# Setting type: Single
+# Default value: 2
+BeamBoost = 2
+
+## Чи запускається подія сама (за шкалою параної). Якщо false - лише вручну клавішею тесту.
+# Setting type: Boolean
+# Default value: true
+AutoTrigger = true
+
+## Мінімальне значення шкали параної (0..100), з якого подія взагалі можлива.
+# Setting type: Single
+# Default value: 60
+MinParanoia = 60
+
+## Мінімум секунд між подіями (і після запуску гри до першої).
+# Setting type: Single
+# Default value: 300
+CooldownSeconds = 300
+
+## Шанс, що в цей день (раунд) буде автоматичний червоний ліхтарик (0..1). Кидок раз на початку дня. 0.5 = у середньому раз на 2 дні; 0 = ніколи сам. Подія стартує, коли виконані умови нижче (шкала, сам, у комплексі, ліхтарик увімкнений); якщо за день умов не було, вона чекає наступного разу.
+# Setting type: Single
+# Default value: 0.5
+ChancePerRound = 0.5
+
+## Коли подію на сьогодні заплановано і всі умови виконані: шанс запуску щосекунди (0.04 = 4%).
+# Setting type: Single
+# Default value: 0.04
+ChancePerSecond = 0.04
+
+## Мінімальна тривалість події, секунд.
+# Setting type: Single
+# Default value: 12
+MinDurationSeconds = 12
+
+## Максимальна тривалість події, секунд.
+# Setting type: Single
+# Default value: 20
+MaxDurationSeconds = 20
+
+## Кут конуса (градуси від центру екрана), в якому проявляються сліди.
+# Setting type: Single
+# Default value: 40
+RevealConeDegrees = 40
+
+## Написи кров'ю на стінах через |. За замовчуванням лише англійська. Підтримуються великі літери латиниці та кирилиці, цифри ні, з розділових: ! ? . ' -. Інші символи пропускаються. Один напис = один рядок до ~14 літер, довші переносяться на два рядки.
+# Setting type: String
+# Default value: TURN AROUND|RUN|HE SEES YOU|YOU ARE NOT ALONE|BEHIND YOU|LEAVE|DONT LOOK BACK|HE IS HERE
+Messages = TURN AROUND|RUN|HE SEES YOU|YOU ARE NOT ALONE|BEHIND YOU|LEAVE|DONT LOOK BACK|HE IS HERE
+
+## Звуковий супровід події: гул, серцебиття, тріск ліхтарика, дихання за спиною, далекий грюк у кінці.
+# Setting type: Boolean
+# Default value: true
+Sounds = true
+
+## Гучність звуків цієї події (0..1), додатково до загальної Audio.Volume.
+# Setting type: Single
+# Default value: 0.8
+SoundVolume = 0.8
+
+## Скільки крові в комплексі: 1 = звичайно, 2 = вдвічі більше, 0.5 = вдвічі менше (0.2..3). Впливає на кількість слідів і на те, наскільки густо вони розкидані по карті.
+# Setting type: Single
+# Default value: 1
+BloodDensity = 1
+
+## Генерувати невидиму карту слідів по всьому комплексу (раз за раунд, коли заходиш усередину). Під час події промінь проявляє те, що вже лежить на карті. Якщо false, кров з'являється лише навколо тебе на початку події.
+# Setting type: Boolean
+# Default value: true
+BloodMap = true
+
+## Яскравість слідів у промені (0.2..3). 1 = темно-червона кров, яка в центрі променя читається як кров, а не чорна пляма; менше = темніше, більше = яскравіше. Якщо здається, що кров світиться, зменш; якщо чорна, збільш.
+# Setting type: Single
+# Default value: 1
+Brightness = 1
+
+## Під час події гасити все світло комплексу (лише в тебе на клієнті): лишається тільки червоний ліхтарик.
+# Setting type: Boolean
+# Default value: true
+Blackout = true
+
+[SoundPools]
+
+## Вага звуків самої гри при виборі звуку з пулу (чим більша вага джерела, тим частіше воно). Нуль вимикає джерело.
+# Setting type: Single
+# Default value: 3
+GameWeight = 3
+
+## Вага власних синтезованих звуків мода (виття, скрипи, кроки, крики).
+# Setting type: Single
+# Default value: 1.5
+SynthWeight = 1.5
+
+## Вага твоїх файлів з BepInEx/config/ParanoiaMod/sounds/... (лише якщо вони там є).
+# Setting type: Single
+# Default value: 3
+UserWeight = 3
+
+## Брати wav-файли з папки BepInEx/config/ParanoiaMod/sounds/ (папки створюються самі, там лежить README).
+# Setting type: Boolean
+# Default value: true
+UserSounds = true
+
+[Sounds]
+
+## Увімкнути фантомні звуки.
+# Setting type: Boolean
+# Default value: true
+Enabled = true
+
+## Чи грають звуки самі (за шкалою параної). Якщо false - лише вручну клавішами тесту.
+# Setting type: Boolean
+# Default value: true
+AutoTrigger = true
+
+## Скільки секунд після запуску гри звуки мовчать.
+# Setting type: Single
+# Default value: 90
+StartDelaySeconds = 90
+
+## Мінімум секунд між будь-якими двома фантомними звуками.
+# Setting type: Single
+# Default value: 35
+GlobalCooldownSeconds = 35
+
+## Гучність фантомних звуків (0..1), додатково до загальної Audio.Volume. Корисно, якщо кроки й гарчання здаються надто гучними.
+# Setting type: Single
+# Default value: 1
+Volume = 1
+
+## Шанс запуску звуку щосекунди при низькій шкалі (0.02 = 2%).
+# Setting type: Single
+# Default value: 0.02
+ChancePerSecondAtLowParanoia = 0.02
+
+## Шанс запуску звуку щосекунди при максимальній шкалі (0.10 = 10%).
+# Setting type: Single
+# Default value: 0.1
+ChancePerSecondAtMaxParanoia = 0.1
+
+## Події, які треба вимкнути, через |. Доступні: OutdoorMonster, FacilityMonster, FootstepsBehind, PassingSteps, ScreamIndoor, ScreamOutdoor, AmbientIndoor, AmbientOutdoor. Старі назви DistantGrowl і DistantScream вимикають відповідні нові події.
+# Setting type: String
+# Default value: 
+DisabledEvents = 
+
+## Чорний список кліпів через | (заповнюється клавішею F3, можна редагувати вручну). Ключі кліпів видно в логу: "Bush Wolf/BWCall3Far", "Ambient/Creak3", "Synth/FarHowl", "User/мій.wav"; працює й проста назва кліпа.
+# Setting type: String
+# Default value: 
+BannedClips = 
+
+## Надворі й на кораблі нічні звуки (монстри, крики, кроки) лунають, лише коли "небезпека доби" не менша за це число (0 = завжди, 1 = лише глибокої ночі). Сама небезпека росте від [Paranoia] OutdoorSafeUntil до OutdoorFullAt.
+# Setting type: Single
+# Default value: 0.5
+OutdoorNightDanger = 0.5
+
+## На кораблі нічні звуки монстрів ззовні лунають рідше: шанс за секунду множиться на це число (0 = на кораблі їх нема).
+# Setting type: Single
+# Default value: 0.5
+ShipChanceScale = 0.5
+
+## Тихий фоновий ембієнт (скрип, труби, вітер, птахи), окремо в комплексі й надворі. Лунає лише коли ти сам.
+# Setting type: Boolean
+# Default value: true
+AmbientEnabled = true
+
+## Найкоротша пауза між ембієнтними звуками (секунди; при високій шкалі паузи коротші).
+# Setting type: Single
+# Default value: 22
+AmbientMinSeconds = 22
+
+## Найдовша пауза між ембієнтними звуками (секунди).
+# Setting type: Single
+# Default value: 55
+AmbientMaxSeconds = 55
+
+## Гучність ембієнтних звуків (0..1), додатково до Sounds.Volume.
+# Setting type: Single
+# Default value: 0.5
+AmbientVolume = 0.5
+
+[Terminal]
+
+## Увімкнути подію "одержимий термінал" (разом із звуками від термінала, екстреним повідомленням, замиканням дверей корабля й світлом). З 0.14.1 ВИМКНЕНО за замовчуванням, поки не перевірено в грі.
+# Setting type: Boolean
+# Default value: false
+Enabled = false
+
+## Чи запускається подія сама. Якщо false - лише вручну клавішею тесту.
+# Setting type: Boolean
+# Default value: true
+AutoTrigger = true
+
+## Мінімальна "напруга чергування" (0..100), з якої подія можлива. Напруга росте, поки ти сам за терміналом на кораблі.
+# Setting type: Single
+# Default value: 30
+MinTension = 30
+
+## Наскільки росте напруга за секунду, поки ти сам за терміналом (інші гравці далі за Paranoia.AloneDistance).
+# Setting type: Single
+# Default value: 1
+TensionPerSecond = 1
+
+## Мінімум секунд між подіями (і після запуску гри до першої).
+# Setting type: Single
+# Default value: 240
+CooldownSeconds = 240
+
+## Базовий шанс запуску щосекунди, коли всі умови виконані (росте разом з напругою).
+# Setting type: Single
+# Default value: 0.04
+ChancePerSecond = 0.04
+
+## Яка частка подій - повідомлення "обернись" з пасткою: якщо різко розвернешся, за спиною щось пролунає (0..1).
+# Setting type: Single
+# Default value: 0.6
+TurnAroundChance = 0.6
+
+## Гучність звуків цієї події (0..1), додатково до загальної Audio.Volume.
+# Setting type: Single
+# Default value: 0.8
+SoundVolume = 0.8
+
+## Страшні звуки з боку термінала, коли ти сам на кораблі, але НЕ за терміналом (наприклад, дивишся камери).
+# Setting type: Boolean
+# Default value: true
+SoundsFromTerminal = true
+
+## Мінімальна напруга (0..100), з якої термінал може подати звук. Росте, поки ти сам на кораблі.
+# Setting type: Single
+# Default value: 25
+SoundsMinTension = 25
+
+## Наскільки росте ця напруга за секунду, поки ти сам на кораблі (екіпаж далі за Paranoia.AloneDistance).
+# Setting type: Single
+# Default value: 0.6
+SoundsTensionPerSecond = 0.6
+
+## Мінімум секунд між звуками термінала (і після запуску гри до першого).
+# Setting type: Single
+# Default value: 120
+SoundsCooldownSeconds = 120
+
+## Базовий шанс звуку щосекунди, коли всі умови виконані. Якщо дивишся прямо на термінал, шанс у 4 рази менший.
+# Setting type: Single
+# Default value: 0.05
+SoundsChancePerSecond = 0.05
+
+## Яка частка таких подій - "екстрене повідомлення": ворожа сирена, червоний напис WARNING на екрані термінала, лампа термінала пульсує червоним (0..1). Решта - клацання клавіш і стуки.
+# Setting type: Single
+# Default value: 0.7
+AlertShare = 0.7
+
+## Скільки секунд напис WARNING чекає, поки ти зайдеш у термінал. Сирена за цей час повторюється.
+# Setting type: Single
+# Default value: 90
+AlertSeconds = 90
+
+## Шанс, що в момент, коли ти заходиш у термінал, поки висів напис WARNING, гасне світло на кораблі (лише в тебе на клієнті) (0..1). 0 = ніколи. Світло вмикається ПІСЛЯ виходу з термінала, див. AlertLightsReturnSeconds.
+# Setting type: Single
+# Default value: 0.5
+AlertShipLightsChance = 0.5
+
+## Через скільки секунд ПІСЛЯ виходу з термінала світло на кораблі знову вмикається (мерехтить і вмикається). Реально від 0.75 до 1.35 від цього значення. 0 = одразу.
+# Setting type: Single
+# Default value: 8
+AlertLightsReturnSeconds = 8
+
+## Під час екстреного повідомлення двері корабля зачиняються (лише в тебе на клієнті) і не відкриваються кнопкою, тож вийти з корабля не вийде. Відкриваються через кілька секунд після того, як повернулось світло, або коли сигнал затих.
+# Setting type: Boolean
+# Default value: true
+AlertLocksShipDoors = true
+
+## Коли заходиш у термінал, поки висів напис WARNING, на екрані друкується повідомлення (можливо, з пасткою "обернись").
+# Setting type: Boolean
+# Default value: true
+AlertShowsMessage = true
+
+## Повідомлення "обернись" через |. Шрифт термінала гри не має кирилиці, тож пиши англійською.
+# Setting type: String
+# Default value: TURN AROUND|THEY ARE BEHIND YOU|LOOK BEHIND YOU|DON\'T LOOK AT THE SCREEN|HE IS STANDING BEHIND YOU
+TurnAroundMessages = TURN AROUND|THEY ARE BEHIND YOU|LOOK BEHIND YOU|DON\'T LOOK AT THE SCREEN|HE IS STANDING BEHIND YOU
+
+## Інші повідомлення через | (без пастки з поворотом).
+# Setting type: String
+# Default value: RUN|LEAVE THE SHIP|YOU ARE NOT ALONE ON BOARD|SIGNAL LOST|THE CREW IS ALREADY GONE|WHY ARE YOU STILL HERE
+OtherMessages = RUN|LEAVE THE SHIP|YOU ARE NOT ALONE ON BOARD|SIGNAL LOST|THE CREW IS ALREADY GONE|WHY ARE YOU STILL HERE
+
+[Tools]
+
+## Чи працюють тестові клавіші (F2-F7, F9-F12, Insert, Home). false = усі вони вимкнені (для звичайної гри, так за замовчуванням); true = для тестів; клавіша аварійного вимикача (General.KillSwitchKey) працює завжди. Будь-яку клавішу можна вимкнути окремо, виставивши None.
+# Setting type: Boolean
+# Default value: false
+TestKeysEnabled = false
+
+## Прихована комбінація: Ctrl+Shift+Alt+ця клавіша вмикає й вимикає тестові клавіші просто в грі, без правки конфігу (діє до перезапуску гри). None = комбінацію вимкнено.
+# Setting type: Key
+# Default value: F10
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+DevComboKey = F10
+
+## Показати поточне значення шкали параної підказкою на екрані (для тестів).
+# Setting type: Key
+# Default value: F10
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+ShowMeterKey = F10
+
+## Записати список усіх аудіо-кліпів гри у BepInEx/config/ParanoiaMod_AudioClips.txt.
+# Setting type: Key
+# Default value: F9
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+DumpAudioClipsKey = F9
+
+## Тест: кроки за спиною, що наближаються і замовкають, коли обернешся.
+# Setting type: Key
+# Default value: F6
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestFootstepsKey = F6
+
+## Тест: короткий звуковий сигнал (перевірка, що звук мода взагалі чути).
+# Setting type: Key
+# Default value: F7
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestBeepKey = F7
+
+## Тест: запустити/зупинити подію "червоний ліхтарик" (потрібен увімкнений ліхтарик: червоне світло = твій ліхтарик). З Shift - з Кривавим месником.
+# Setting type: Key
+# Default value: F5
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestRedLightKey = F5
+
+## Тест: запустити/зупинити подію "одержимий термінал" (спершу відкрий термінал на кораблі).
+# Setting type: Key
+# Default value: F11
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestTerminalKey = F11
+
+## Тест: найближчі двері (до 18 м) зникають на кілька секунд, навіть якщо дивишся на них. Працює в комплексі. Повторне натискання повертає двері.
+# Setting type: Key
+# Default value: F12
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestDoorKey = F12
+
+## Тест: фальшива радіопередача (наступний сценарій по колу). Працює завжди, навіть без рації в інвентарі. Повторне натискання під час передачі її перериває.
+# Setting type: Key
+# Default value: Home
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestRadioKey = Home
+
+## 2.4.0: тест подій по черзі (2.6.0: 11 штук): кліпання світла, серцебиття, стукіт у двері, фальшивий HUD, подих, стогін, лампи ланцюжком, чуже світло за рогом, предмет зрушив, ковток, тіло друга (у тесті можна й без далекого друга). У хоста глобальні розсилаються всім гравцям з модом (жертва = хост), у клієнта граються лише в нього.
+# Setting type: Key
+# Default value: Insert
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestWorldEventKey = Insert
+
+## Тест: запустити наступний фантомний звук з каталогу (ігнорує шкалу і кулдауни). Повторне натискання зупиняє.
+# Setting type: Key
+# Default value: F2
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+TestNextSoundKey = F2
+
+## Прослухати наступний кліп зі звукового банку (назва і теги показуються підказкою).
+# Setting type: Key
+# Default value: F4
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+AuditionNextClipKey = F4
+
+## Занести кліп, який щойно прослухав (F4), у чорний список: він більше не гратиме автоматично.
+# Setting type: Key
+# Default value: F3
+# Acceptable values: None, Space, Enter, Tab, Backquote, Quote, Semicolon, Comma, Period, Slash, Backslash, LeftBracket, RightBracket, Minus, Equals, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Digit1, Digit2, Digit3, Digit4, Digit5, Digit6, Digit7, Digit8, Digit9, Digit0, LeftShift, RightShift, LeftAlt, RightAlt, AltGr, LeftCtrl, RightCtrl, LeftMeta, LeftCommand, LeftWindows, LeftApple, RightApple, RightCommand, RightMeta, RightWindows, ContextMenu, Escape, LeftArrow, RightArrow, UpArrow, DownArrow, Backspace, PageDown, PageUp, Home, End, Insert, Delete, CapsLock, NumLock, PrintScreen, ScrollLock, Pause, NumpadEnter, NumpadDivide, NumpadMultiply, NumpadPlus, NumpadMinus, NumpadPeriod, NumpadEquals, Numpad0, Numpad1, Numpad2, Numpad3, Numpad4, Numpad5, Numpad6, Numpad7, Numpad8, Numpad9, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, OEM1, OEM2, OEM3, OEM4, OEM5, IMESelected, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24
+BanClipKey = F3
+
+
